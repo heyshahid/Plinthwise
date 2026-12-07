@@ -105,7 +105,7 @@
             <div class="flex justify-between items-start border-b-2 border-slate-900 pb-6 mb-8">
               <div>
                 <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-sm"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
+                  <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-sm"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F5F5F7"/><rect x="24" y="12" width="16" height="12" fill="#F5F5F7"/></svg></div>
                   <h1 class="text-2xl font-black tracking-tight text-slate-900">${escHTML(settings.companyName)}</h1>
                 </div>
                 <p class="text-xs text-slate-500 mt-1">${escHTML(settings.companyAddress)}</p>

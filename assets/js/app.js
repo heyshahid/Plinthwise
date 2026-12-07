@@ -103,19 +103,19 @@
       navLinks.forEach(link => {
         const target = link.getAttribute('data-view');
         if (target === viewName) {
-          link.classList.add('bg-white/10', 'text-white', 'font-bold', 'shadow-[inset_3px_0_0_#FFCC00]');
-          link.classList.remove('text-[#C9C4BC]', 'hover:bg-white/5', 'hover:text-white');
+          link.classList.add('pw-active', 'font-semibold');
+          
         } else {
-          link.classList.remove('bg-white/10', 'text-white', 'font-bold', 'shadow-[inset_3px_0_0_#FFCC00]');
-          link.classList.add('text-[#C9C4BC]', 'hover:bg-white/5', 'hover:text-white');
+          link.classList.remove('pw-active', 'font-semibold');
+          
         }
       });
 
       // Mobile bottom navigation active state
       document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
         const on = btn.getAttribute('data-view') === viewName;
-        btn.classList.toggle('text-[#FFCC00]', on);
-        btn.classList.toggle('text-[#C9C4BC]', !on);
+        btn.classList.toggle('text-[#1D1D1F]', on);
+        btn.classList.toggle('text-[#86868B]', !on);
         if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
       });
 
@@ -262,11 +262,11 @@
                 <span class="w-2.5 h-2.5 rounded-sm bg-[#FFCC00]"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Universal Estimating Studio</span>
               </div>
-              <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-slate-900 mt-0.5 leading-none">Welcome to Plinthwise</h1>
+              <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 mt-1 leading-[1.05]">Welcome to Plinthwise.</h1>
               <p class="text-xs sm:text-sm text-slate-500">Create your own construction project to start estimating, or load the sample villa to explore.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="min-h-[44px] px-4 rounded-xl bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition flex items-center space-x-1.5">
+              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="min-h-[44px] px-4 rounded-xl bg-[#FFCC00] text-[#1D1D1F] text-sm font-bold hover:bg-[#F2C200] transition flex items-center space-x-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 <span>Create your project</span>
               </button>
@@ -283,11 +283,11 @@
                 <span class="w-2.5 h-2.5 rounded-sm bg-[#FFCC00]"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active project</span>
               </div>
-              <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-slate-900 mt-0.5 leading-none">Your estimates</h1>
+              <h1 class="font-display text-4xl sm:text-5xl font-semibold tracking-tight text-slate-900 mt-1 leading-[1.05]">Your estimates.</h1>
               <p class="text-sm text-slate-500 mt-1">Current project: <strong class="text-slate-800">${activeProj ? escHTML(activeProj.name) : 'All Projects'}</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="min-h-[44px] px-4 rounded-xl bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition flex items-center space-x-1.5">
+              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="min-h-[44px] px-4 rounded-xl bg-[#FFCC00] text-[#1D1D1F] text-sm font-bold hover:bg-[#F2C200] transition flex items-center space-x-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
                 <span>New project</span>
               </button>

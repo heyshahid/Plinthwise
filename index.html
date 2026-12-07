@@ -9,7 +9,7 @@
   <meta name="description" content="Universal Construction Material Takeoff, Quantity Surveying, BOQ and Contractor Bid Management Platform. Measure accurately with regional civil engineering standards. 100% Offline PWA.">
   <meta name="keywords" content="construction calculator, concrete mix ratio 1:2:4, 1.54 dry factor, concrete takeoff, drywall calculator, framing calculator, contractor bid proposal, civil engineering takeoff, bill of quantities, BOQ builder, GCC metric construction">
   <meta name="author" content="Shahid Akram">
-  <meta name="theme-color" content="#1B1B1B">
+  <meta name="theme-color" content="#1D1D1F">
   <link rel="canonical" href="https://heyshahid.github.io/Plinthwise/">
 
   <!-- Open Graph / Facebook / WhatsApp -->
@@ -36,7 +36,7 @@
   <link rel="icon" type="image/svg+xml" href="./icons/icon.svg">
   <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
   
-  <!-- Google Fonts: Poppins (Calm & Expressive Typography) -->
+  <!-- Fonts: SF Pro on Apple devices, Inter (self-hosted) elsewhere -->
   <link rel="stylesheet" href="./assets/fonts/fonts.css">
 
   <!-- Schema.org JSON-LD -->
@@ -91,107 +91,118 @@
     }
     -webkit-tap-highlight-color: transparent;
     body {
-      font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Inter, "Segoe UI", Roboto, Arial, sans-serif;
+      -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
       letter-spacing: 0;
-      background: #F7F5F0;
-      color: #1B1B1B;
+      background: #F5F5F7;
+      color: #1D1D1F;
     }
     /* Site Tape theme basics */
-    h1, h2, .font-display { font-family: Poppins, system-ui, sans-serif; letter-spacing: -0.01em; }
+    h1, h2, .font-display { font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", Inter, "Segoe UI", sans-serif; letter-spacing: -0.022em; }
     .font-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
     .tabular-nums, table { font-variant-numeric: tabular-nums; }
-    .backdrop-blur-xs, .backdrop-blur-sm, .backdrop-blur-md { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
-    ::selection { background: #FFCC00; color: #1B1B1B; }
-    :focus-visible { outline: 2px solid #1B1B1B; outline-offset: 2px; }
-    /* ===== Motion layer ===== */
-    :root { --pw-ease: cubic-bezier(.2,.8,.2,1); }
+        ::selection { background: #FFCC00; color: #1D1D1F; }
+    :focus-visible { outline: 2px solid #1D1D1F; outline-offset: 2px; }
+    /* ===== Apple-style layer ===== */
+    :root { --pw-ease: cubic-bezier(.28,.11,.32,1); --pw-spring: cubic-bezier(.2,.9,.25,1.15); }
+    body { font-size: 15px; line-height: 1.47; letter-spacing: -0.011em; }
+
+    /* Soft light that drifts slowly behind everything */
+    body::before, body::after { content: ""; position: fixed; z-index: -1; pointer-events: none; border-radius: 50%; }
     body::before {
-      content: ""; position: fixed; inset: -64px; z-index: -1; pointer-events: none;
-      background-image:
-        linear-gradient(rgba(27,27,27,.045) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27,27,27,.045) 1px, transparent 1px),
-        linear-gradient(rgba(27,27,27,.025) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(27,27,27,.025) 1px, transparent 1px);
-      background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
-      animation: pw-grid 40s linear infinite;
+      width: 60vmax; height: 60vmax; right: -20vmax; top: -25vmax;
+      background: radial-gradient(closest-side, rgba(255,204,0,.13), rgba(255,204,0,0));
+      animation: pw-float-a 32s var(--pw-ease) infinite alternate;
     }
     body::after {
-      content: ""; position: fixed; z-index: -1; pointer-events: none;
-      width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; border-radius: 50%;
-      background: radial-gradient(closest-side, rgba(255,204,0,.20), rgba(255,204,0,0));
-      animation: pw-drift 26s ease-in-out infinite alternate;
+      width: 55vmax; height: 55vmax; left: -18vmax; bottom: -28vmax;
+      background: radial-gradient(closest-side, rgba(255,255,255,.9), rgba(255,255,255,0));
+      animation: pw-float-b 38s var(--pw-ease) infinite alternate;
     }
-    @keyframes pw-grid { to { transform: translate(64px, 64px); } }
-    @keyframes pw-drift {
-      0%   { transform: translate(0,0) scale(1); }
-      50%  { transform: translate(55vw, 30vh) scale(1.15); }
-      100% { transform: translate(85vw, 70vh) scale(.9); }
-    }
+    @keyframes pw-float-a { to { transform: translate(-30vw, 35vh) scale(1.2); } }
+    @keyframes pw-float-b { to { transform: translate(35vw, -30vh) scale(.9); } }
 
-    /* Logo: steps build up on load, lift on hover */
-    .pw-logo .pw-step { transform-box: fill-box; transform-origin: 50% 100%; animation: pw-build .55s var(--pw-ease) both; }
-    .pw-logo .pw-s1 { animation-delay: .05s; }
-    .pw-logo .pw-s2 { animation-delay: .2s; }
-    .pw-logo .pw-s3 { animation-delay: .35s; }
+    /* Frosted glass bars, like apple.com */
+    .pw-glass { background: rgba(245,245,247,.72) !important; -webkit-backdrop-filter: saturate(180%) blur(20px); backdrop-filter: saturate(180%) blur(20px); }
+    .pw-glass-side { background: rgba(251,251,253,.66); -webkit-backdrop-filter: saturate(180%) blur(30px); backdrop-filter: saturate(180%) blur(30px); }
+    nav.pw-glass { background: rgba(255,255,255,.78) !important; }
+    .sidebar-nav-link { transition: background-color .25s var(--pw-ease), color .25s; }
+    .sidebar-nav-link.pw-active { background: rgba(0,0,0,.07); }
+    .sidebar-nav-link.pw-active svg { color: #1D1D1F; opacity: 1; }
+    .pw-appicon { box-shadow: 0 2px 6px rgba(0,0,0,.18), inset 0 1px 0 rgba(255,255,255,.08); }
+
+    /* Headings: tight, sentence case */
+    .font-display { font-weight: 600; }
+    #appSidebar .uppercase, header .uppercase, .app-view:not(#view-quotations) .uppercase:not(.font-mono) { text-transform: none; letter-spacing: -0.005em; }
+    .app-view:not(#view-quotations) .uppercase.text-\[10px\], .app-view:not(#view-quotations) .uppercase.text-\[11px\], .app-view:not(#view-quotations) .uppercase.text-xs { font-size: 12px; }
+
+    /* Logo: steps build up on load, hop on hover */
+    .pw-logo .pw-step { transform-box: fill-box; transform-origin: 50% 100%; animation: pw-build .7s var(--pw-spring) both; }
+    .pw-logo .pw-s1 { animation-delay: .1s; } .pw-logo .pw-s2 { animation-delay: .25s; } .pw-logo .pw-s3 { animation-delay: .4s; }
     @keyframes pw-build { from { transform: translateY(14px) scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
-    a:hover .pw-logo .pw-step, .group:hover .pw-logo .pw-step { animation: pw-hop .6s var(--pw-ease) both; }
-    a:hover .pw-logo .pw-s2, .group:hover .pw-logo .pw-s2 { animation-delay: .08s; }
-    a:hover .pw-logo .pw-s3, .group:hover .pw-logo .pw-s3 { animation-delay: .16s; }
+    a:hover .pw-logo .pw-step { animation: pw-hop .6s var(--pw-ease) both; }
+    a:hover .pw-logo .pw-s2 { animation-delay: .08s; } a:hover .pw-logo .pw-s3 { animation-delay: .16s; }
     @keyframes pw-hop { 0%,100% { transform: none; } 40% { transform: translateY(-5px); } }
 
-    /* Screens slide in, their blocks follow one by one */
-    .app-view:not(.hidden) { animation: pw-view .38s var(--pw-ease) both; }
-    .app-view:not(.hidden) > * { animation: pw-up .5s var(--pw-ease) both; }
-    .app-view:not(.hidden) > *:nth-child(2) { animation-delay: .06s; }
-    .app-view:not(.hidden) > *:nth-child(3) { animation-delay: .12s; }
-    .app-view:not(.hidden) > *:nth-child(4) { animation-delay: .18s; }
-    .app-view:not(.hidden) > *:nth-child(n+5) { animation-delay: .24s; }
-    .app-view .grid > * { animation: pw-up .5s var(--pw-ease) both; }
-    .app-view .grid > *:nth-child(2) { animation-delay: .05s; }
-    .app-view .grid > *:nth-child(3) { animation-delay: .1s; }
-    .app-view .grid > *:nth-child(4) { animation-delay: .15s; }
-    .app-view .grid > *:nth-child(n+5) { animation-delay: .2s; }
-    @keyframes pw-view { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes pw-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    tbody tr { animation: pw-fade .4s ease both; }
-    @keyframes pw-fade { from { opacity: 0; } to { opacity: 1; } }
+    /* Screen change: quick fade with a slight zoom */
+    .app-view:not(.hidden) { animation: pw-view .6s var(--pw-ease) both; }
+    @keyframes pw-view { from { opacity: 0; transform: scale(.992); } to { opacity: 1; transform: none; } }
 
-    /* Cards lift a little under the pointer */
-    .app-view .grid > [class*="bg-white"][class*="border"],
-    .app-view .grid > [class*="bg-[#1B1B1B]"] { transition: transform .22s var(--pw-ease), border-color .22s, box-shadow .22s; }
-    .app-view .grid > [class*="bg-white"][class*="border"]:hover,
-    .app-view .grid > [class*="bg-[#1B1B1B]"]:hover { transform: translateY(-3px); border-color: #1B1B1B; box-shadow: 0 6px 0 -2px #FFCC00; }
+    /* Scroll reveal: blocks rise in as they come into view */
+    .pw-js .pw-r { opacity: 0; transform: translateY(30px); transition: opacity .9s var(--pw-ease), transform 1s var(--pw-ease); }
+    .pw-js .pw-r.pw-in { opacity: 1; transform: none; }
+    .pw-js .grid > .pw-r:nth-child(2) { transition-delay: .07s; }
+    .pw-js .grid > .pw-r:nth-child(3) { transition-delay: .14s; }
+    .pw-js .grid > .pw-r:nth-child(4) { transition-delay: .21s; }
+    .pw-js .grid > .pw-r:nth-child(n+5) { transition-delay: .28s; }
 
-    /* Buttons press and lift */
-    button, a[role="button"], .mobile-nav-btn { transition: transform .15s var(--pw-ease), background-color .2s, color .2s, border-color .2s, box-shadow .2s; }
-    button:not(:disabled):hover { transform: translateY(-1px); }
-    button:not(:disabled):active, a[role="button"]:active { transform: translateY(0) scale(.97); }
-    .bg-\[\#FFCC00\] { background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); background-size: 250% 100%; background-position: 150% 0; background-repeat: no-repeat; }
-    button.bg-\[\#FFCC00\]:hover, a.bg-\[\#FFCC00\]:hover { animation: pw-shine .7s ease; }
-    @keyframes pw-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+    /* Cards: white, soft shadow, no hard border; grow gently on hover */
+    .app-view:not(#view-quotations) > div[class*="bg-white"][class*="border"],
+    .app-view .grid > div[class*="bg-white"][class*="border"],
+    .app-view .grid > button[class*="bg-white"][class*="border"],
+    .app-view .grid > a[class*="bg-white"][class*="border"] {
+      border-color: transparent !important; border-radius: 18px;
+      box-shadow: 0 2px 12px rgba(0,0,0,.05), 0 0 0 1px rgba(0,0,0,.03);
+    }
+    .app-view .grid > div[class*="bg-white"], .app-view .grid > button[class*="bg-white"], .app-view .grid > a[class*="bg-white"], .app-view .grid > div[class*="bg-[#1D1D1F]"] {
+      will-change: transform;
+    }
+    .app-view .grid > .pw-r.pw-in:hover { transform: scale(1.02); box-shadow: 0 12px 40px rgba(0,0,0,.10), 0 0 0 1px rgba(0,0,0,.03); transition: transform .45s var(--pw-ease), box-shadow .45s var(--pw-ease); transition-delay: 0s; }
+    .app-view .grid > div[class*="bg-[#1D1D1F]"] { border-radius: 18px; border-color: transparent; }
 
-    /* Sidebar links slide, active marker grows in */
-    .nav-link, #appSidebar nav a, #mobileSidebarDrawer nav a { transition: background-color .2s, color .2s, box-shadow .25s var(--pw-ease); }
-    #appSidebar nav a svg, #mobileSidebarDrawer nav a svg { transition: transform .2s var(--pw-ease); }
-    #appSidebar nav a:hover svg, #mobileSidebarDrawer nav a:hover svg { transform: translateX(3px); }
-    .mobile-nav-btn[aria-current="page"] svg { animation: pw-bump .4s var(--pw-ease); }
-    @keyframes pw-bump { 40% { transform: translateY(-4px) scale(1.12); } }
+    /* Buttons: Apple pill shape, gentle press */
+    header button, header a[class*="bg-"], .app-view button:not(.text-left):not([role="tab"]), .app-view a[class*="px-"][class*="bg-"], .fixed.inset-0 button { border-radius: 980px !important; }
+    button, a[class*="bg-"] { transition: background-color .25s var(--pw-ease), color .25s, border-color .25s, box-shadow .25s, transform .2s var(--pw-ease), opacity .25s; }
+    button:not(:disabled):active, a[class*="bg-"]:active { transform: scale(.96); }
+    .bg-\[\#FFCC00\]:hover { filter: brightness(1.03); box-shadow: 0 4px 14px rgba(255,204,0,.35); }
+    button.bg-slate-900:hover, a.bg-slate-900:hover, button.bg-\[\#1D1D1F\]:hover { background-color: #3A3A3C !important; }
 
-    /* Dialogs and drawers pop in */
-    .fixed.inset-0:not(.hidden) { animation: pw-view .2s ease both; }
-    .fixed.inset-0:not(.hidden) > div { animation: pw-pop .3s var(--pw-ease) both; }
-    @keyframes pw-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
-
-    /* Inputs glow tape-yellow on focus */
+    /* Inputs: rounded, soft focus ring */
+    .app-view input[type="text"], .app-view input[type="number"], .app-view input[type="search"], .app-view input[type="email"], .app-view input[type="tel"], .app-view input[type="date"], .app-view select, .app-view textarea, .fixed.inset-0 input, .fixed.inset-0 select, .fixed.inset-0 textarea { border-radius: 12px; }
     input, select, textarea { transition: border-color .2s, box-shadow .2s; }
-    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(255,204,0,.45); border-color: #1B1B1B; outline: none; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 4px rgba(255,204,0,.35); border-color: #1D1D1F; outline: none; }
+
+    /* Dialogs: blur behind, sheet rises */
+    .fixed.inset-0:not(.hidden) { animation: pw-fade .3s ease both; }
+    .fixed.inset-0:not(.hidden) > div { animation: pw-sheet .5s var(--pw-ease) both; }
+    .fixed.inset-0[class*="bg-slate-900"] { -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px); }
+    @keyframes pw-fade { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pw-sheet { from { opacity: 0; transform: translateY(24px) scale(.98); } to { opacity: 1; transform: none; } }
+    .fixed.inset-0 > div[class*="bg-white"] { border-radius: 22px; }
+
+    /* Mobile tab bar: active icon pops */
+    .mobile-nav-btn { transition: color .25s var(--pw-ease); }
+    .mobile-nav-btn[aria-current="page"] svg { animation: pw-pop .45s var(--pw-spring); }
+    @keyframes pw-pop { 50% { transform: scale(1.15); } }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
+      .pw-js .pw-r { opacity: 1 !important; transform: none !important; }
     }
     @media print {
       body::before, body::after { display: none !important; }
       * { animation: none !important; }
+      .pw-r { opacity: 1 !important; transform: none !important; }
     }
 
 
@@ -313,210 +324,210 @@
     }
   </style>
 </head>
-<body class="bg-[#F7F5F0] text-[#1B1B1B] min-h-screen antialiased selection:bg-[#1B1B1B] selection:text-white">
+<body class="bg-[#F5F5F7] text-[#1D1D1F] min-h-screen antialiased selection:bg-[#1D1D1F] selection:text-white">
 
   <!-- Master App Container with Desktop Sidebar & Content Column -->
   <div class="no-print flex min-h-screen w-full">
     
     <!-- LEFT SIDEBAR NAVIGATION (Desktop) -->
-    <aside id="appSidebar" class="no-print hidden md:flex flex-col w-64 bg-[#1B1B1B] border-r border-black shrink-0 sticky top-0 h-screen select-none z-30 justify-between">
+    <aside id="appSidebar" class="no-print hidden md:flex flex-col w-64 pw-glass-side border-r border-black/5 shrink-0 sticky top-0 h-screen select-none z-30 justify-between">
       <div class="flex flex-col h-full overflow-hidden">
         <!-- App Logo & Branding -->
-        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0 bg-[#1B1B1B]">
+        <div class="h-16 flex items-center px-6 border-b border-black/5 shrink-0">
           <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard')" class="flex items-center space-x-3 group">
-            <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:bg-[#1B1B1B] transition-colors">
-              <svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg>
+            <div class="w-9 h-9 rounded-[10px] bg-[#1D1D1F] pw-appicon flex items-center justify-center text-white font-black text-sm shadow-sm transition-colors">
+              <svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F5F5F7"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F5F5F7"/></svg>
             </div>
             <div>
-              <span class="block font-display font-extrabold text-xl text-white tracking-wide leading-none uppercase">Plinthwise</span>
-              <span class="text-[10px] font-semibold text-[#A39E96] uppercase tracking-wider">Estimates &amp; quotes</span>
+              <span class="block font-display font-semibold text-[19px] text-[#1D1D1F] tracking-tight leading-none">Plinthwise</span>
+              <span class="text-[11px] font-medium text-[#86868B]">Estimates &amp; quotes</span>
             </div>
           </a>
         </div>
 
         <!-- Active Project Badge Card -->
-        <div class="p-3 border-b border-white/10 bg-[#26241F]">
+        <div class="p-3 border-b border-black/5 bg-transparent">
           <div id="activeProjectBadge"></div>
         </div>
 
         <!-- 14 Navigation Modules -->
         <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5 scrollbar-none no-scrollbar text-sm font-medium">
-          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 py-1 tracking-wider">Work</div>
-          <a href="#dashboard" data-view="dashboard" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <div class="text-[11px] font-semibold text-[#86868B] px-3 pt-3 pb-1">Work</div>
+          <a href="#dashboard" data-view="dashboard" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             <span>Dashboard</span>
           </a>
-          <a href="#projects" data-view="projects" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#projects" data-view="projects" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             <span>Projects Studio</span>
           </a>
-          <a href="#takeoffs" data-view="takeoffs" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#takeoffs" data-view="takeoffs" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             <span>Takeoff Tools</span>
           </a>
-          <a href="#drawing-takeoff" data-view="drawing-takeoff" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#drawing-takeoff" data-view="drawing-takeoff" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
             <span>Drawing Takeoff</span>
             <span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full ml-auto">CAD</span>
           </a>
-          <a href="#boq" data-view="boq" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#boq" data-view="boq" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
             <span>BOQ Builder</span>
           </a>
-          <a href="#cost-estimator" data-view="cost-estimator" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#cost-estimator" data-view="cost-estimator" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Cost Estimator</span>
           </a>
-          <a href="#quotations" data-view="quotations" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#quotations" data-view="quotations" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             <span>Quotations & Bids</span>
           </a>
 
-          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Rates &amp; suppliers</div>
-          <a href="#materials" data-view="materials" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <div class="text-[10px] uppercase font-bold text-[#86868B] px-3 pt-3 pb-1 tracking-wider">Rates &amp; suppliers</div>
+          <a href="#materials" data-view="materials" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             <span>Material Library</span>
           </a>
-          <a href="#labour" data-view="labour" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#labour" data-view="labour" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             <span>Labour & Equipment</span>
           </a>
-          <a href="#suppliers" data-view="suppliers" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#suppliers" data-view="suppliers" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             <span>Suppliers</span>
           </a>
 
-          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Records</div>
-          <a href="#history" data-view="history" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <div class="text-[10px] uppercase font-bold text-[#86868B] px-3 pt-3 pb-1 tracking-wider">Records</div>
+          <a href="#history" data-view="history" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Saved Estimates</span>
           </a>
-          <a href="#reports" data-view="reports" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#reports" data-view="reports" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span>Executive Reports</span>
           </a>
 
-          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">More</div>
-          <a href="#regional" data-view="regional" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <div class="text-[10px] uppercase font-bold text-[#86868B] px-3 pt-3 pb-1 tracking-wider">More</div>
+          <a href="#regional" data-view="regional" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Regional Standards</span>
           </a>
-          <a href="#apps" data-view="apps" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#apps" data-view="apps" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
             <span>Get the App</span>
           </a>
-          <a href="#help" data-view="help" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#help" data-view="help" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Help & Manual</span>
           </a>
-          <a href="#settings" data-view="settings" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+          <a href="#settings" data-view="settings" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
             <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>Workspace Settings</span>
           </a>
         </nav>
 
         <!-- Footer -->
-        <div class="p-3 border-t border-white/10 bg-[#1B1B1B] text-[11px] text-[#A39E96] flex items-center justify-between">
+        <div class="p-3 border-t border-black/5 text-[11px] text-[#86868B] flex items-center justify-between">
           <span class="font-medium">Works offline</span>
-          <span class="font-mono text-[#A39E96]">v2.8</span>
+          <span class="font-mono text-[#86868B]">v2.9</span>
         </div>
       </div>
     </aside>
 
     <!-- MOBILE SIDEBAR BACKDROP & DRAWER (Accessible via Hamburger Menu on Mobile) -->
     <div id="mobileSidebarBackdrop" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden transition-opacity duration-200" onclick="BuildEstimateApp.toggleMobileSidebar(false)">
-      <div id="mobileSidebarDrawer" class="w-72 max-w-[85vw] h-full bg-[#1B1B1B] flex flex-col justify-between -translate-x-full transition-transform duration-200 ease-in-out shadow-2xl overflow-y-auto" onclick="event.stopPropagation()">
+      <div id="mobileSidebarDrawer" class="w-72 max-w-[85vw] h-full bg-[#FBFBFD] flex flex-col justify-between -translate-x-full transition-transform duration-200 ease-in-out shadow-2xl overflow-y-auto" onclick="event.stopPropagation()">
         <div class="flex flex-col h-full overflow-hidden">
           <!-- Mobile Drawer Header -->
-          <div class="h-16 flex items-center justify-between px-5 border-b border-white/10 shrink-0 bg-[#1B1B1B]">
+          <div class="h-16 flex items-center justify-between px-5 border-b border-black/5 shrink-0">
             <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm"><svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
+              <div class="w-9 h-9 rounded-[10px] bg-[#1D1D1F] pw-appicon flex items-center justify-center text-white font-black text-sm"><svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F5F5F7"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F5F5F7"/></svg></div>
               <div>
-                <span class="block font-display font-extrabold text-xl text-white tracking-wide leading-none uppercase">Plinthwise</span>
-                <span class="text-[10px] font-semibold text-[#A39E96] uppercase tracking-wider">Estimates &amp; quotes</span>
+                <span class="block font-display font-semibold text-[19px] text-[#1D1D1F] tracking-tight leading-none">Plinthwise</span>
+                <span class="text-[11px] font-medium text-[#86868B]">Estimates &amp; quotes</span>
               </div>
             </a>
-            <button onclick="BuildEstimateApp.toggleMobileSidebar(false)" class="p-2 rounded-lg text-[#C9C4BC] hover:text-white hover:bg-white/10 transition" aria-label="Close menu">
+            <button onclick="BuildEstimateApp.toggleMobileSidebar(false)" class="p-2 rounded-lg text-[#6E6E73] hover:text-[#1D1D1F] hover:bg-black/5 transition" aria-label="Close menu">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
 
           <!-- Mobile Active Project Badge -->
-          <div class="p-3 border-b border-white/10 bg-[#26241F]">
+          <div class="p-3 border-b border-black/5 bg-transparent">
             <div id="mobileActiveProjectBadge"></div>
           </div>
 
           <!-- Mobile Navigation Links -->
           <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5 text-xs font-semibold scrollbar-none no-scrollbar">
-            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 py-1 tracking-wider">Work</div>
-            <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <div class="text-[11px] font-semibold text-[#86868B] px-3 pt-3 pb-1">Work</div>
+            <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
               <span>Dashboard</span>
             </a>
-            <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
               <span>Projects Studio</span>
             </a>
-            <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
               <span>Takeoff Tools</span>
             </a>
-            <a href="#drawing-takeoff" data-view="drawing-takeoff" onclick="BuildEstimateApp.switchView('drawing-takeoff'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#drawing-takeoff" data-view="drawing-takeoff" onclick="BuildEstimateApp.switchView('drawing-takeoff'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
               <span>Drawing Takeoff</span>
               <span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full ml-auto">CAD</span>
             </a>
-            <a href="#boq" data-view="boq" onclick="BuildEstimateApp.switchView('boq'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#boq" data-view="boq" onclick="BuildEstimateApp.switchView('boq'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
               <span>BOQ Builder</span>
             </a>
-            <a href="#cost-estimator" data-view="cost-estimator" onclick="BuildEstimateApp.switchView('cost-estimator'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#cost-estimator" data-view="cost-estimator" onclick="BuildEstimateApp.switchView('cost-estimator'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Cost Estimator</span>
             </a>
-            <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
               <span>Quotations & Bids</span>
             </a>
 
-            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Rates &amp; suppliers</div>
-            <a href="#materials" data-view="materials" onclick="BuildEstimateApp.switchView('materials'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <div class="text-[10px] uppercase font-bold text-[#86868B] px-3 pt-3 pb-1 tracking-wider">Rates &amp; suppliers</div>
+            <a href="#materials" data-view="materials" onclick="BuildEstimateApp.switchView('materials'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
               <span>Material Library</span>
             </a>
-            <a href="#labour" data-view="labour" onclick="BuildEstimateApp.switchView('labour'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#labour" data-view="labour" onclick="BuildEstimateApp.switchView('labour'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               <span>Labour & Equipment</span>
             </a>
-            <a href="#suppliers" data-view="suppliers" onclick="BuildEstimateApp.switchView('suppliers'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#suppliers" data-view="suppliers" onclick="BuildEstimateApp.switchView('suppliers'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
               <span>Suppliers Directory</span>
             </a>
 
-            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Records</div>
-            <a href="#history" data-view="history" onclick="BuildEstimateApp.switchView('history'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <div class="text-[10px] uppercase font-bold text-[#86868B] px-3 pt-3 pb-1 tracking-wider">Records</div>
+            <a href="#history" data-view="history" onclick="BuildEstimateApp.switchView('history'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Saved Estimates</span>
             </a>
-            <a href="#reports" data-view="reports" onclick="BuildEstimateApp.switchView('reports'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#reports" data-view="reports" onclick="BuildEstimateApp.switchView('reports'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
               <span>Executive Reports</span>
             </a>
 
-            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">More</div>
-            <a href="#regional" data-view="regional" onclick="BuildEstimateApp.switchView('regional'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <div class="text-[10px] uppercase font-bold text-[#86868B] px-3 pt-3 pb-1 tracking-wider">More</div>
+            <a href="#regional" data-view="regional" onclick="BuildEstimateApp.switchView('regional'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Regional Standards</span>
             </a>
-            <a href="#apps" data-view="apps" onclick="BuildEstimateApp.switchView('apps'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#apps" data-view="apps" onclick="BuildEstimateApp.switchView('apps'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
               <span>Get the App</span>
             </a>
-            <a href="#help" data-view="help" onclick="BuildEstimateApp.switchView('help'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#help" data-view="help" onclick="BuildEstimateApp.switchView('help'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Help & Manual</span>
             </a>
-            <a href="#settings" data-view="settings" onclick="BuildEstimateApp.switchView('settings'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <a href="#settings" data-view="settings" onclick="BuildEstimateApp.switchView('settings'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-[10px] text-[#1D1D1F] hover:bg-black/5 transition">
               <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               <span>Workspace Settings</span>
             </a>
@@ -529,7 +540,7 @@
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
       
       <!-- TOP HEADER (Clean Technical Light Theme) -->
-      <header class="no-print sticky top-0 z-30 bg-[#F7F5F0] border-b border-[#DDD8CF] px-4 sm:px-6 h-16 flex items-center justify-between shrink-0 shadow-2xs">
+      <header class="no-print sticky top-0 z-30 pw-glass border-b border-black/5 px-4 sm:px-6 h-16 flex items-center justify-between shrink-0">
         <div class="flex items-center space-x-3">
           <!-- Mobile Hamburger Toggle -->
           <button type="button" onclick="BuildEstimateApp.toggleMobileSidebar(true)" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
@@ -537,7 +548,7 @@
           </button>
           
           <div>
-            <h1 id="headerPageTitle" class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-[#1B1B1B] leading-none">Dashboard</h1>
+            <h1 id="headerPageTitle" class="font-display text-xl sm:text-[26px] font-semibold tracking-tight text-[#1D1D1F] leading-none">Dashboard</h1>
           </div>
         </div>
 
@@ -556,7 +567,7 @@
             <span class="hidden sm:inline">Install App</span>
           </button>
           
-          <button onclick="exportPdf()" class="text-sm bg-[#FFCC00] hover:bg-[#F2C200] text-[#1B1B1B] font-bold px-3.5 py-2 rounded-xl flex items-center space-x-1.5 transition shadow-2xs shrink-0 whitespace-nowrap">
+          <button onclick="exportPdf()" class="text-sm bg-[#FFCC00] hover:bg-[#F2C200] text-[#1D1D1F] font-bold px-3.5 py-2 rounded-xl flex items-center space-x-1.5 transition shadow-2xs shrink-0 whitespace-nowrap">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
             <span class="hidden sm:inline">Export PDF</span>
           </button>
@@ -582,7 +593,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="BuildEstimateApp.openCreateProjectModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition flex items-center space-x-1.5 shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>+ New Project</span>
+                <span>New Project</span>
               </button>
               <button onclick="BuildEstimateApp.switchView('takeoffs'); switchTab('concrete');" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center space-x-1.5 shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
@@ -607,8 +618,8 @@
               <span id="dashKpiActiveProjects" class="text-2xl font-black text-emerald-600 block mt-1">0</span>
               <span class="text-[10px] text-slate-500 font-semibold mt-0.5 block">In Progress</span>
             </div>
-            <div class="bg-[#1B1B1B] p-4 rounded-2xl border border-black col-span-2 sm:col-span-1 lg:col-span-2">
-              <span class="block text-[11px] font-bold text-[#A39E96] uppercase tracking-wider">Estimated Project Value</span>
+            <div class="bg-[#1D1D1F] p-4 rounded-2xl border border-black col-span-2 sm:col-span-1 lg:col-span-2">
+              <span class="block text-[11px] font-bold text-[#86868B] uppercase tracking-wider">Estimated Project Value</span>
               <span id="dashKpiTotalValue" class="font-display text-4xl font-extrabold text-[#FFCC00] block mt-1">$0</span>
               <span class="text-[10px] text-[#C9C4BC] font-semibold mt-0.5 block">Total active bid value</span>
             </div>
@@ -723,7 +734,7 @@
             </div>
             <button onclick="BuildEstimateApp.openCreateProjectModal()" class="px-4 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition flex items-center space-x-1.5 shadow-sm shrink-0">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-              <span>+ Create Project</span>
+              <span>Create Project</span>
             </button>
           </div>
 
@@ -2203,7 +2214,7 @@
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="BuildEstimateSuppliers.openAddModal()" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition flex items-center space-x-1.5 shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>+ Add Local Supplier</span>
+                <span>Add Local Supplier</span>
               </button>
               <button onclick="BuildEstimateStorage.loadSampleSuppliers()" class="px-3.5 py-2.5 rounded-xl bg-amber-50 text-amber-900 border border-amber-300 text-xs font-bold hover:bg-amber-100 transition flex items-center space-x-1.5 shadow-sm" title="Populate example supplier templates">
                 <span>Load Sample Templates (Demo)</span>
@@ -2288,46 +2299,46 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4">
             <div data-platform="android" class="app-dl-card bg-white border border-slate-200 rounded-xl p-5 flex flex-col gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-md bg-[#1B1B1B] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3h-2v-3h-4v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1v6H4zM19 9h1v6h-1zM7.5 4.5l1 1.6A6 6 0 0 1 12 5a6 6 0 0 1 3.5 1.1l1-1.6.8.5-1 1.6A5 5 0 0 1 18 8H6a5 5 0 0 1 1.7-1.9l-1-1.6z"/></svg></div>
+                <div class="w-11 h-11 rounded-md bg-[#1D1D1F] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 9h12v8a1 1 0 0 1-1 1h-1v3h-2v-3h-4v3H8v-3H7a1 1 0 0 1-1-1zM4 9h1v6H4zM19 9h1v6h-1zM7.5 4.5l1 1.6A6 6 0 0 1 12 5a6 6 0 0 1 3.5 1.1l1-1.6.8.5-1 1.6A5 5 0 0 1 18 8H6a5 5 0 0 1 1.7-1.9l-1-1.6z"/></svg></div>
                 <div>
                   <h3 class="text-base font-black text-slate-900">Android</h3>
                   <p class="text-xs text-slate-500">Phones and tablets (APK)</p>
                 </div>
               </div>
-              <a href="https://github.com/heyshahid/Plinthwise/releases/latest/download/Plinthwise-Android.apk" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition">Download APK</a>
+              <a href="https://github.com/heyshahid/Plinthwise/releases/latest/download/Plinthwise-Android.apk" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#FFCC00] text-[#1D1D1F] text-sm font-bold hover:bg-[#F2C200] transition">Download APK</a>
               <p class="text-xs text-slate-500 leading-relaxed">Open the file after download. If Android asks, allow &ldquo;Install unknown apps&rdquo; for your browser.</p>
             </div>
             <div data-platform="windows" class="app-dl-card bg-white border border-slate-200 rounded-xl p-5 flex flex-col gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-md bg-[#1B1B1B] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l7.5-1v7.5H3zM11.5 3.9L21 2.5v9h-9.5zM3 12.5h7.5V20L3 19zM11.5 12.5H21v9l-9.5-1.4z"/></svg></div>
+                <div class="w-11 h-11 rounded-md bg-[#1D1D1F] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3 5l7.5-1v7.5H3zM11.5 3.9L21 2.5v9h-9.5zM3 12.5h7.5V20L3 19zM11.5 12.5H21v9l-9.5-1.4z"/></svg></div>
                 <div>
                   <h3 class="text-base font-black text-slate-900">Windows</h3>
                   <p class="text-xs text-slate-500">Windows 10 and 11 installer</p>
                 </div>
               </div>
-              <a href="https://github.com/heyshahid/Plinthwise/releases/latest/download/Plinthwise-Windows-Setup.exe" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition">Download for Windows</a>
+              <a href="https://github.com/heyshahid/Plinthwise/releases/latest/download/Plinthwise-Windows-Setup.exe" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#FFCC00] text-[#1D1D1F] text-sm font-bold hover:bg-[#F2C200] transition">Download for Windows</a>
               <p class="text-xs text-slate-500 leading-relaxed">If Windows shows &ldquo;protected your PC&rdquo;, click More info, then Run anyway. The app is not code-signed yet.</p>
             </div>
             <div data-platform="mac" class="app-dl-card bg-white border border-slate-200 rounded-xl p-5 flex flex-col gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-md bg-[#1B1B1B] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div>
+                <div class="w-11 h-11 rounded-md bg-[#1D1D1F] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/></svg></div>
                 <div>
                   <h3 class="text-base font-black text-slate-900">macOS</h3>
                   <p class="text-xs text-slate-500">Apple Silicon and Intel Macs</p>
                 </div>
               </div>
-              <a href="https://github.com/heyshahid/Plinthwise/releases/latest/download/Plinthwise-macOS.dmg" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition">Download for Mac</a>
+              <a href="https://github.com/heyshahid/Plinthwise/releases/latest/download/Plinthwise-macOS.dmg" target="_blank" rel="noopener" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#FFCC00] text-[#1D1D1F] text-sm font-bold hover:bg-[#F2C200] transition">Download for Mac</a>
               <p class="text-xs text-slate-500 leading-relaxed">Drag Plinthwise to Applications. The first time, right-click the app and choose Open, because it is not notarized yet.</p>
             </div>
             <div data-platform="web" class="app-dl-card bg-white border border-slate-200 rounded-xl p-5 flex flex-col gap-3">
               <div class="flex items-center gap-3">
-                <div class="w-11 h-11 rounded-md bg-[#1B1B1B] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
+                <div class="w-11 h-11 rounded-md bg-[#1D1D1F] text-[#FFCC00] flex items-center justify-center shrink-0"><svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></div>
                 <div>
                   <h3 class="text-base font-black text-slate-900">Web app</h3>
                   <p class="text-xs text-slate-500">Any browser, nothing to download</p>
                 </div>
               </div>
-              <button type="button" onclick="installApp()" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#1B1B1B] text-white text-sm font-bold hover:bg-black transition">Install from browser</button>
+              <button type="button" onclick="installApp()" class="inline-flex justify-center items-center gap-2 px-4 py-2.5 rounded-md bg-[#1D1D1F] text-white text-sm font-bold hover:bg-black transition">Install from browser</button>
               <p class="text-xs text-slate-500 leading-relaxed">Or open <a class="font-semibold underline" href="https://heyshahid.github.io/Plinthwise/" target="_blank" rel="noopener">heyshahid.github.io/Plinthwise</a> and use your browser&rsquo;s &ldquo;Install app&rdquo; or &ldquo;Add to Home screen&rdquo;.</p>
             </div>
           </div>
@@ -2856,24 +2867,24 @@
 
   <!-- Mobile Bottom Tab Navigation Bar (Sticky at Bottom) -->
   <!-- MOBILE BOTTOM NAVIGATION (main sections) -->
-  <nav aria-label="Main" class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1B1B1B] border-t border-black px-2 flex items-stretch justify-around" style="padding-bottom: env(safe-area-inset-bottom)">
-    <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+  <nav aria-label="Main" class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 pw-glass border-t border-black/10 px-2 flex items-stretch justify-around" style="padding-bottom: env(safe-area-inset-bottom)">
+    <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#86868B] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
       <span class="text-[11px]">Home</span>
     </a>
-    <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+    <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#86868B] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v13H3zM8 7V4h8v3"/></svg>
       <span class="text-[11px]">Projects</span>
     </a>
-    <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+    <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#86868B] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path stroke-linecap="round" d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg>
       <span class="text-[11px]">Estimate</span>
     </a>
-    <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+    <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#86868B] font-medium">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg>
       <span class="text-[11px]">Quotes</span>
     </a>
-    <button type="button" onclick="BuildEstimateApp.toggleMobileSidebar(true)" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold" aria-label="More sections">
+    <button type="button" onclick="BuildEstimateApp.toggleMobileSidebar(true)" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#86868B] font-medium" aria-label="More sections">
       <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
       <span class="text-[11px]">More</span>
     </button>
@@ -5306,7 +5317,7 @@
     // PWA Service Worker Registration
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=15').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=16').then(reg => {
           console.log('Plinthwise service worker registered with scope:', reg.scope);
         }).catch(err => {
           console.log('SW registration failed:', err);
@@ -5402,7 +5413,7 @@
 
   <script>
     (function(){ var ua=navigator.userAgent; var p=/Android/i.test(ua)?'android':/Windows/i.test(ua)?'windows':/Macintosh|Mac OS X/i.test(ua)?'mac':null;
-      document.addEventListener('DOMContentLoaded',function(){ if(!p) return; var c=document.querySelector('.app-dl-card[data-platform="'+p+'"]'); if(c){ c.classList.remove('border-slate-200'); c.classList.add('border-[#1B1B1B]','ring-2','ring-[#FFCC00]'); } }); })();
+      document.addEventListener('DOMContentLoaded',function(){ if(!p) return; var c=document.querySelector('.app-dl-card[data-platform="'+p+'"]'); if(c){ c.classList.remove('border-slate-200'); c.classList.add('border-[#1D1D1F]','ring-2','ring-[#FFCC00]'); } }); })();
   </script>
 <script>
 /* Count big numbers up from zero when a screen opens */
@@ -5438,6 +5449,38 @@
     setTimeout(function () { run(app.currentView || 'dashboard'); }, 60);
   }
   if (document.readyState === 'complete') hook(); else window.addEventListener('load', hook);
+})();
+</script>
+<script>
+/* Apple-style scroll reveal: blocks rise in when they enter the screen */
+(function () {
+  if (!('IntersectionObserver' in window)) return;
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  document.documentElement.classList.add('pw-js');
+  var io = new IntersectionObserver(function (entries) {
+    entries.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('pw-in'); io.unobserve(e.target); } });
+  }, { rootMargin: '0px 0px -5% 0px', threshold: 0.06 });
+  var SEL = '.app-view > *, .app-view .grid > *';
+  function scan() {
+    document.querySelectorAll(SEL).forEach(function (el) {
+      if (el.__pw) return; el.__pw = 1;
+      if (el.closest('#view-quotations .print-area, .print-only')) return;
+      el.classList.add('pw-r'); io.observe(el);
+    });
+  }
+  var queued = false;
+  function queue() { if (queued) return; queued = true; requestAnimationFrame(function () { queued = false; scan(); }); }
+  function start() {
+    scan();
+    new MutationObserver(queue).observe(document.querySelector('main') || document.body, { childList: true, subtree: true });
+    /* safety: anything still hidden after 2.5 s on screen is shown */
+    setInterval(function () {
+      document.querySelectorAll('.pw-r:not(.pw-in)').forEach(function (el) {
+        var r = el.getBoundingClientRect(); if (r.height && r.top < innerHeight && r.bottom > 0) el.classList.add('pw-in');
+      });
+    }, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
 })();
 </script>
 </body>
