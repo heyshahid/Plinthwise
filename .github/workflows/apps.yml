@@ -56,7 +56,7 @@ jobs:
         with: { name: windows, path: desktop/dist/Plinthwise-Windows-Setup.exe }
 
   mac:
-    runs-on: macos-latest
+    runs-on: macos-14
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
@@ -72,7 +72,7 @@ jobs:
         with: { name: mac, path: desktop/dist/Plinthwise-macOS.dmg }
 
   release:
-    needs: [android, windows, mac]
+    needs: [android, windows]
     runs-on: ubuntu-latest
     steps:
       - uses: actions/download-artifact@v4
@@ -87,8 +87,18 @@ jobs:
             Plinthwise apps for testing.
             - Android: Plinthwise-Android.apk (allow "Install unknown apps")
             - Windows: Plinthwise-Windows-Setup.exe (not code-signed yet: More info > Run anyway)
-            - macOS: Plinthwise-macOS.dmg (not notarized yet: right-click > Open the first time)
+            - macOS: Plinthwise-macOS.dmg (not notarized yet: right-click > Open the first time). Added when the Mac build finishes.
           files: |
             out/Plinthwise-Android.apk
             out/Plinthwise-Windows-Setup.exe
-            out/Plinthwise-macOS.dmg
+
+  release-mac:
+    needs: [release, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { name: mac, path: out }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          files: out/Plinthwise-macOS.dmg
