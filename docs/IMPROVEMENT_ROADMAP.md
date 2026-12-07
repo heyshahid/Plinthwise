@@ -3,7 +3,7 @@
 **Document:** Phased Engineering Implementation Roadmap  
 **Target Release:** BuildEstimate Pro v2.0.0  
 **Branch:** `v2-development`  
-**Deployment Target:** GitHub Pages (`https://heyshahid.github.io/buildestimate-app/`)  
+**Deployment Target:** GitHub Pages (`https://heyshahid.github.io/Plinthwise/`)  
 **Design System:** Technical Construction SaaS (#14213D Navy, #2563EB Blue, #F7F9FC Background, Inter Typography)  
 
 ---

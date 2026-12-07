@@ -1,0 +1,6 @@
+{
+  "appId": "com.plinthwise.app",
+  "appName": "Plinthwise",
+  "webDir": "www",
+  "android": { "allowMixedContent": false }
+}

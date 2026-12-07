@@ -1,0 +1,28 @@
+{
+  "name": "plinthwise-desktop",
+  "productName": "Plinthwise",
+  "version": "2.6.0",
+  "description": "Plinthwise: construction estimates, BOQ and quotations",
+  "author": "Shahid Akram",
+  "license": "MIT",
+  "main": "main.js",
+  "scripts": {
+    "prepare-web": "node ../scripts/copy-web.js app",
+    "start": "npm run prepare-web && electron .",
+    "dist:win": "npm run prepare-web && electron-builder --win nsis --publish never",
+    "dist:mac": "npm run prepare-web && electron-builder --mac dmg --universal --publish never"
+  },
+  "devDependencies": {
+    "electron": "^33.2.1",
+    "electron-builder": "^25.1.8"
+  },
+  "build": {
+    "appId": "com.plinthwise.app",
+    "productName": "Plinthwise",
+    "directories": { "output": "dist", "buildResources": "build" },
+    "files": ["main.js", "app/**/*"],
+    "win": { "target": "nsis", "icon": "build/icon.png", "artifactName": "Plinthwise-Windows-Setup.${ext}" },
+    "nsis": { "oneClick": false, "allowToChangeInstallationDirectory": true, "createDesktopShortcut": true, "shortcutName": "Plinthwise" },
+    "mac": { "target": "dmg", "category": "public.app-category.business", "icon": "build/icon.png", "identity": null, "artifactName": "Plinthwise-macOS.${ext}" }
+  }
+}

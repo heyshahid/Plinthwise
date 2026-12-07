@@ -128,6 +128,7 @@
           'reports': 'Executive Reports & Purchasing',
           'suppliers': 'Verified Local Suppliers Directory',
           'regional': 'Regional Construction Standards',
+          'apps': 'Get the App',
           'help': 'Help, Field Manual & Formulas',
           'settings': 'Workspace & Company Settings'
         };

@@ -1,0 +1,94 @@
+# Builds the Plinthwise apps and publishes them to GitHub Releases.
+# Run it from the Actions tab ("Build apps" > Run workflow) or by pushing a tag like v2.6.0.
+# Download links in the app point to releases/latest/download/<file>, so the newest release is always served.
+name: Build apps
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag (for example v2.6.0)'
+        required: true
+        default: 'v2.6.0'
+
+permissions:
+  contents: write
+
+jobs:
+  android:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: '21' }
+      - name: Install Capacitor
+        run: npm install --no-save @capacitor/core@7 @capacitor/cli@7 @capacitor/android@7 @capacitor/assets@3
+      - name: Copy web app
+        run: node scripts/copy-web.js www
+      - name: Create Android project
+        run: |
+          npx cap add android
+          npx @capacitor/assets generate --android --iconBackgroundColor '#1B1B1B' --splashBackgroundColor '#1B1B1B' --splashBackgroundColorDark '#1B1B1B'
+          npx cap sync android
+      - name: Build APK
+        working-directory: android
+        run: ./gradlew assembleDebug --no-daemon
+      - run: cp android/app/build/outputs/apk/debug/app-debug.apk Plinthwise-Android.apk
+      - uses: actions/upload-artifact@v4
+        with: { name: android, path: Plinthwise-Android.apk }
+
+  windows:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Build Windows installer
+        working-directory: desktop
+        run: |
+          npm install
+          npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with: { name: windows, path: desktop/dist/Plinthwise-Windows-Setup.exe }
+
+  mac:
+    runs-on: macos-latest
+    env:
+      CSC_IDENTITY_AUTO_DISCOVERY: 'false'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: Build macOS app
+        working-directory: desktop
+        run: |
+          npm install
+          npm run dist:mac
+      - uses: actions/upload-artifact@v4
+        with: { name: mac, path: desktop/dist/Plinthwise-macOS.dmg }
+
+  release:
+    needs: [android, windows, mac]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          name: Plinthwise ${{ github.event.inputs.tag || github.ref_name }}
+          target_commitish: ${{ github.sha }}
+          make_latest: true
+          body: |
+            Plinthwise apps for testing.
+            - Android: Plinthwise-Android.apk (allow "Install unknown apps")
+            - Windows: Plinthwise-Windows-Setup.exe (not code-signed yet: More info > Run anyway)
+            - macOS: Plinthwise-macOS.dmg (not notarized yet: right-click > Open the first time)
+          files: |
+            out/Plinthwise-Android.apk
+            out/Plinthwise-Windows-Setup.exe
+            out/Plinthwise-macOS.dmg

@@ -153,7 +153,7 @@
             <!-- Cost Summary Breakdown -->
             <div class="mb-8">
               <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 mb-2">Cost Breakdown & Investment Summary</h3>
-              <table class="w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
+              <div class="overflow-x-auto"><table class="w-full text-xs text-left border border-slate-200 rounded-xl overflow-hidden">
                 <thead class="bg-slate-100 text-slate-700 font-bold uppercase text-[10px] border-b border-slate-200">
                   <tr>
                     <th class="py-2.5 px-4">Cost Category</th>
@@ -199,7 +199,7 @@
                     <td class="py-3 px-4 text-right">${currSym}${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
                   </tr>
                 </tbody>
-              </table>
+              </table></div>
             </div>
 
             <!-- Signatures Block -->

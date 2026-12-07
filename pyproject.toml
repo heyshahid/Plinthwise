@@ -33,8 +33,8 @@ dev = [
 buildestimate = "core.cli:main"
 
 [project.urls]
-"Homepage" = "https://heyshahid.github.io/buildestimate-app/"
-"Bug Tracker" = "https://github.com/heyshahid/buildestimate-app/issues"
+"Homepage" = "https://heyshahid.github.io/Plinthwise/"
+"Bug Tracker" = "https://github.com/heyshahid/Plinthwise/issues"
 "Author Portfolio" = "https://byshahid.vercel.app/"
 
 [tool.setuptools]

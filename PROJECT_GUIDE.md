@@ -4,8 +4,8 @@
 Construction cost estimation web application and PWA for contractors, builders, and clients. Computes material takeoffs, labor rates, contingency budgets, and instant cost estimations.
 
 - **Type**: Interactive Web Application / PWA
-- **Live URL**: https://heyshahid.github.io/buildestimate-app/
-- **GitHub Repository**: https://github.com/heyshahid/buildestimate-app
+- **Live URL**: https://heyshahid.github.io/Plinthwise/
+- **GitHub Repository**: https://github.com/heyshahid/Plinthwise
 - **Branch**: main
 
 ## Project Structure

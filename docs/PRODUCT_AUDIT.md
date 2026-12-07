@@ -2,8 +2,8 @@
 
 **Product Name:** BUILD ESTIMATE PRO  
 **Version Audited:** v1.0.0 / v2.4.0 Engine  
-**Live URL:** [https://heyshahid.github.io/buildestimate-app/](https://heyshahid.github.io/buildestimate-app/)  
-**Repository:** [https://github.com/heyshahid/buildestimate-app](https://github.com/heyshahid/buildestimate-app)  
+**Live URL:** [https://heyshahid.github.io/Plinthwise/](https://heyshahid.github.io/Plinthwise/)  
+**Repository:** [https://github.com/heyshahid/Plinthwise](https://github.com/heyshahid/Plinthwise)  
 **Audit Date:** November 2026  
 **Auditor:** Senior Software Architect & Civil Estimating Specialist
 

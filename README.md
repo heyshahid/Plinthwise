@@ -1,11 +1,11 @@
 # BuildEstimate Pro 2.0
 
-[![Live App](https://img.shields.io/badge/Live_App-heyshahid.github.io%2Fbuildestimate--app-EA580C?style=for-the-badge&logo=googlechrome&logoColor=white)](https://heyshahid.github.io/buildestimate-app/)
-[![PWA Ready](https://img.shields.io/badge/PWA-Installable_Offline-10B981?style=for-the-badge&logo=pwa&logoColor=white)](https://heyshahid.github.io/buildestimate-app/)
+[![Live App](https://img.shields.io/badge/Live_App-heyshahid.github.io%2FPlinthwise-EA580C?style=for-the-badge&logo=googlechrome&logoColor=white)](https://heyshahid.github.io/Plinthwise/)
+[![PWA Ready](https://img.shields.io/badge/PWA-Installable_Offline-10B981?style=for-the-badge&logo=pwa&logoColor=white)](https://heyshahid.github.io/Plinthwise/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-F59E0B?style=for-the-badge)](LICENSE)
 [![Author: Shahid Akram](https://img.shields.io/badge/Author-Shahid_Akram-1E293B?style=for-the-badge&logo=github&logoColor=white)](https://github.com/heyshahid)
-[![GitHub Stars](https://img.shields.io/github/stars/heyshahid/buildestimate-app?style=for-the-badge&logo=github&color=F59E0B)](https://github.com/heyshahid/buildestimate-app/stargazers)
-[![GitHub Forks](https://img.shields.io/github/forks/heyshahid/buildestimate-app?style=for-the-badge&logo=github&color=3B82F6)](https://github.com/heyshahid/buildestimate-app/network/members)
+[![GitHub Stars](https://img.shields.io/github/stars/heyshahid/Plinthwise?style=for-the-badge&logo=github&color=F59E0B)](https://github.com/heyshahid/Plinthwise/stargazers)
+[![GitHub Forks](https://img.shields.io/github/forks/heyshahid/Plinthwise?style=for-the-badge&logo=github&color=3B82F6)](https://github.com/heyshahid/Plinthwise/network/members)
 [![Tests: 16 Passing](https://img.shields.io/badge/Tests-16_Passing-10B981?style=for-the-badge&logo=pytest&logoColor=white)](tests/)
 
 > **Universal Construction Takeoff, Cost Estimation, BOQ & Contractor Bidding Platform**  
@@ -16,7 +16,7 @@
 ---
 
 ## 🌟 Live Web Application
-Launch Tool: [https://heyshahid.github.io/buildestimate-app/](https://heyshahid.github.io/buildestimate-app/)  
+Launch Tool: [https://heyshahid.github.io/Plinthwise/](https://heyshahid.github.io/Plinthwise/)  
 *(Installable as a native desktop or mobile app via Chrome, Edge, and Safari).*
 
 ---
@@ -137,4 +137,4 @@ uv run --with pytest --with pydantic pytest tests/
 ## 📄 License & Attribution
 - **License:** MIT License. Free for commercial and personal construction estimating use.
 - **Author:** [Shahid Akram](https://github.com/heyshahid)
-- **Star on GitHub:** If you like BuildEstimate Pro, please star the repository at [heyshahid/buildestimate-app](https://github.com/heyshahid/buildestimate-app)!
+- **Star on GitHub:** If you like BuildEstimate Pro, please star the repository at [heyshahid/Plinthwise](https://github.com/heyshahid/Plinthwise)!
