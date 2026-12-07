@@ -37,9 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
   
   <!-- Google Fonts: Poppins (Calm & Expressive Typography) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -93,18 +91,109 @@
     }
     -webkit-tap-highlight-color: transparent;
     body {
-      font-family: Barlow, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-family: Poppins, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
       letter-spacing: 0;
       background: #F7F5F0;
       color: #1B1B1B;
     }
     /* Site Tape theme basics */
-    h1, h2, .font-display { font-family: "Barlow Condensed", Barlow, sans-serif; letter-spacing: 0.01em; }
+    h1, h2, .font-display { font-family: Poppins, system-ui, sans-serif; letter-spacing: -0.01em; }
     .font-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
     .tabular-nums, table { font-variant-numeric: tabular-nums; }
     .backdrop-blur-xs, .backdrop-blur-sm, .backdrop-blur-md { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
     ::selection { background: #FFCC00; color: #1B1B1B; }
     :focus-visible { outline: 2px solid #1B1B1B; outline-offset: 2px; }
+    /* ===== Motion layer ===== */
+    :root { --pw-ease: cubic-bezier(.2,.8,.2,1); }
+    body::before {
+      content: ""; position: fixed; inset: -64px; z-index: -1; pointer-events: none;
+      background-image:
+        linear-gradient(rgba(27,27,27,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27,27,27,.045) 1px, transparent 1px),
+        linear-gradient(rgba(27,27,27,.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(27,27,27,.025) 1px, transparent 1px);
+      background-size: 64px 64px, 64px 64px, 16px 16px, 16px 16px;
+      animation: pw-grid 40s linear infinite;
+    }
+    body::after {
+      content: ""; position: fixed; z-index: -1; pointer-events: none;
+      width: 46vmax; height: 46vmax; left: -12vmax; top: -14vmax; border-radius: 50%;
+      background: radial-gradient(closest-side, rgba(255,204,0,.20), rgba(255,204,0,0));
+      animation: pw-drift 26s ease-in-out infinite alternate;
+    }
+    @keyframes pw-grid { to { transform: translate(64px, 64px); } }
+    @keyframes pw-drift {
+      0%   { transform: translate(0,0) scale(1); }
+      50%  { transform: translate(55vw, 30vh) scale(1.15); }
+      100% { transform: translate(85vw, 70vh) scale(.9); }
+    }
+
+    /* Logo: steps build up on load, lift on hover */
+    .pw-logo .pw-step { transform-box: fill-box; transform-origin: 50% 100%; animation: pw-build .55s var(--pw-ease) both; }
+    .pw-logo .pw-s1 { animation-delay: .05s; }
+    .pw-logo .pw-s2 { animation-delay: .2s; }
+    .pw-logo .pw-s3 { animation-delay: .35s; }
+    @keyframes pw-build { from { transform: translateY(14px) scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
+    a:hover .pw-logo .pw-step, .group:hover .pw-logo .pw-step { animation: pw-hop .6s var(--pw-ease) both; }
+    a:hover .pw-logo .pw-s2, .group:hover .pw-logo .pw-s2 { animation-delay: .08s; }
+    a:hover .pw-logo .pw-s3, .group:hover .pw-logo .pw-s3 { animation-delay: .16s; }
+    @keyframes pw-hop { 0%,100% { transform: none; } 40% { transform: translateY(-5px); } }
+
+    /* Screens slide in, their blocks follow one by one */
+    .app-view:not(.hidden) { animation: pw-view .38s var(--pw-ease) both; }
+    .app-view:not(.hidden) > * { animation: pw-up .5s var(--pw-ease) both; }
+    .app-view:not(.hidden) > *:nth-child(2) { animation-delay: .06s; }
+    .app-view:not(.hidden) > *:nth-child(3) { animation-delay: .12s; }
+    .app-view:not(.hidden) > *:nth-child(4) { animation-delay: .18s; }
+    .app-view:not(.hidden) > *:nth-child(n+5) { animation-delay: .24s; }
+    .app-view .grid > * { animation: pw-up .5s var(--pw-ease) both; }
+    .app-view .grid > *:nth-child(2) { animation-delay: .05s; }
+    .app-view .grid > *:nth-child(3) { animation-delay: .1s; }
+    .app-view .grid > *:nth-child(4) { animation-delay: .15s; }
+    .app-view .grid > *:nth-child(n+5) { animation-delay: .2s; }
+    @keyframes pw-view { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes pw-up { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
+    tbody tr { animation: pw-fade .4s ease both; }
+    @keyframes pw-fade { from { opacity: 0; } to { opacity: 1; } }
+
+    /* Cards lift a little under the pointer */
+    .app-view .grid > [class*="bg-white"][class*="border"],
+    .app-view .grid > [class*="bg-[#1B1B1B]"] { transition: transform .22s var(--pw-ease), border-color .22s, box-shadow .22s; }
+    .app-view .grid > [class*="bg-white"][class*="border"]:hover,
+    .app-view .grid > [class*="bg-[#1B1B1B]"]:hover { transform: translateY(-3px); border-color: #1B1B1B; box-shadow: 0 6px 0 -2px #FFCC00; }
+
+    /* Buttons press and lift */
+    button, a[role="button"], .mobile-nav-btn { transition: transform .15s var(--pw-ease), background-color .2s, color .2s, border-color .2s, box-shadow .2s; }
+    button:not(:disabled):hover { transform: translateY(-1px); }
+    button:not(:disabled):active, a[role="button"]:active { transform: translateY(0) scale(.97); }
+    .bg-\[\#FFCC00\] { background-image: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.55) 50%, transparent 65%); background-size: 250% 100%; background-position: 150% 0; background-repeat: no-repeat; }
+    button.bg-\[\#FFCC00\]:hover, a.bg-\[\#FFCC00\]:hover { animation: pw-shine .7s ease; }
+    @keyframes pw-shine { from { background-position: 150% 0; } to { background-position: -50% 0; } }
+
+    /* Sidebar links slide, active marker grows in */
+    .nav-link, #appSidebar nav a, #mobileSidebarDrawer nav a { transition: background-color .2s, color .2s, box-shadow .25s var(--pw-ease); }
+    #appSidebar nav a svg, #mobileSidebarDrawer nav a svg { transition: transform .2s var(--pw-ease); }
+    #appSidebar nav a:hover svg, #mobileSidebarDrawer nav a:hover svg { transform: translateX(3px); }
+    .mobile-nav-btn[aria-current="page"] svg { animation: pw-bump .4s var(--pw-ease); }
+    @keyframes pw-bump { 40% { transform: translateY(-4px) scale(1.12); } }
+
+    /* Dialogs and drawers pop in */
+    .fixed.inset-0:not(.hidden) { animation: pw-view .2s ease both; }
+    .fixed.inset-0:not(.hidden) > div { animation: pw-pop .3s var(--pw-ease) both; }
+    @keyframes pw-pop { from { opacity: 0; transform: translateY(10px) scale(.98); } to { opacity: 1; transform: none; } }
+
+    /* Inputs glow tape-yellow on focus */
+    input, select, textarea { transition: border-color .2s, box-shadow .2s; }
+    input:focus, select:focus, textarea:focus { box-shadow: 0 0 0 3px rgba(255,204,0,.45); border-color: #1B1B1B; outline: none; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+    }
+    @media print {
+      body::before, body::after { display: none !important; }
+      * { animation: none !important; }
+    }
+
 
     /* Print Stylesheet for 1-Page Official Bid PDF - High Contrast & Crisp */
     @page {
@@ -236,7 +325,7 @@
         <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0 bg-[#1B1B1B]">
           <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard')" class="flex items-center space-x-3 group">
             <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:bg-[#1B1B1B] transition-colors">
-              <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg>
+              <svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg>
             </div>
             <div>
               <span class="block font-display font-extrabold text-xl text-white tracking-wide leading-none uppercase">Plinthwise</span>
@@ -329,7 +418,7 @@
         <!-- Footer -->
         <div class="p-3 border-t border-white/10 bg-[#1B1B1B] text-[11px] text-[#A39E96] flex items-center justify-between">
           <span class="font-medium">Works offline</span>
-          <span class="font-mono text-[#A39E96]">v2.7</span>
+          <span class="font-mono text-[#A39E96]">v2.8</span>
         </div>
       </div>
     </aside>
@@ -341,7 +430,7 @@
           <!-- Mobile Drawer Header -->
           <div class="h-16 flex items-center justify-between px-5 border-b border-white/10 shrink-0 bg-[#1B1B1B]">
             <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
+              <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm"><svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
               <div>
                 <span class="block font-display font-extrabold text-xl text-white tracking-wide leading-none uppercase">Plinthwise</span>
                 <span class="text-[10px] font-semibold text-[#A39E96] uppercase tracking-wider">Estimates &amp; quotes</span>
@@ -5217,7 +5306,7 @@
     // PWA Service Worker Registration
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=14').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=15').then(reg => {
           console.log('Plinthwise service worker registered with scope:', reg.scope);
         }).catch(err => {
           console.log('SW registration failed:', err);
@@ -5315,6 +5404,42 @@
     (function(){ var ua=navigator.userAgent; var p=/Android/i.test(ua)?'android':/Windows/i.test(ua)?'windows':/Macintosh|Mac OS X/i.test(ua)?'mac':null;
       document.addEventListener('DOMContentLoaded',function(){ if(!p) return; var c=document.querySelector('.app-dl-card[data-platform="'+p+'"]'); if(c){ c.classList.remove('border-slate-200'); c.classList.add('border-[#1B1B1B]','ring-2','ring-[#FFCC00]'); } }); })();
   </script>
+<script>
+/* Count big numbers up from zero when a screen opens */
+(function () {
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var RX = /^([^\d\-]*)(-?[\d,]*\.?\d+)([^\d]*)$/;
+  function countUp(el) {
+    var text = el.textContent.trim(), m = text.match(RX);
+    if (!m || el.children.length) return;
+    var target = parseFloat(m[2].replace(/,/g, ''));
+    if (!isFinite(target) || target === 0) return;
+    var dec = (m[2].split('.')[1] || '').length, comma = m[2].indexOf(',') > -1 || Math.abs(target) >= 1000;
+    var fmt = function (v) { return m[1] + v.toLocaleString('en-US', { minimumFractionDigits: dec, maximumFractionDigits: dec, useGrouping: comma }) + m[3]; };
+    var t0 = performance.now(), dur = 700, last = null;
+    (function step(now) {
+      if (last !== null && el.textContent !== last) return; // app re-rendered it, stop
+      var k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      last = k < 1 ? fmt(target * e) : text;
+      el.textContent = last;
+      if (k < 1) requestAnimationFrame(step);
+    })(t0);
+  }
+  function run(viewName) {
+    var v = document.getElementById('view-' + viewName); if (!v) return;
+    v.querySelectorAll('.text-2xl, .text-3xl, .text-4xl, .text-5xl').forEach(countUp);
+  }
+  function hook() {
+    var app = window.BuildEstimateApp;
+    if (!app || !app.switchView || app.__pwCount) return;
+    var orig = app.switchView;
+    app.switchView = function (name) { var r = orig.apply(this, arguments); setTimeout(function () { run(name); }, 30); return r; };
+    app.__pwCount = true;
+    setTimeout(function () { run(app.currentView || 'dashboard'); }, 60);
+  }
+  if (document.readyState === 'complete') hook(); else window.addEventListener('load', hook);
+})();
+</script>
 </body>
 </html>
 

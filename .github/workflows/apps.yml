@@ -11,7 +11,7 @@ on:
       tag:
         description: 'Release tag (for example v2.6.0)'
         required: true
-        default: 'v2.7.0'
+        default: 'v2.8.0'
 
 permissions:
   contents: write

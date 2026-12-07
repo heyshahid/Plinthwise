@@ -1,9 +1,17 @@
-const CACHE_NAME = 'plinthwise-v2.7';
+const CACHE_NAME = 'plinthwise-v2.8';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
   './assets/css/app.css',
+  './assets/fonts/fonts.css',
+  './assets/fonts/poppins-latin-400-normal.woff2',
+  './assets/fonts/poppins-latin-500-normal.woff2',
+  './assets/fonts/poppins-latin-600-normal.woff2',
+  './assets/fonts/poppins-latin-700-normal.woff2',
+  './assets/fonts/poppins-latin-800-normal.woff2',
+  './assets/fonts/ibm-plex-mono-latin-500-normal.woff2',
+  './assets/fonts/ibm-plex-mono-latin-600-normal.woff2',
   './favicon.ico',
   './icons/icon-192.png',
   './icons/logo.png',
