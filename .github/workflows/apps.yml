@@ -56,7 +56,7 @@ jobs:
         with: { name: windows, path: desktop/dist/Plinthwise-Windows-Setup.exe }
 
   mac:
-    runs-on: macos-14
+    runs-on: macos-15
     env:
       CSC_IDENTITY_AUTO_DISCOVERY: 'false'
     steps:
