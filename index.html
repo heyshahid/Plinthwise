@@ -37,7 +37,7 @@
   <link rel="apple-touch-icon" sizes="192x192" href="./icons/icon-192.png">
   
   <!-- Fonts: SF Pro on Apple devices, Inter (self-hosted) elsewhere -->
-  <link rel="stylesheet" href="./assets/fonts/fonts.css">
+  <link rel="stylesheet" href="./assets/fonts/fonts.css?v=2.9.1">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -61,7 +61,7 @@
   </script>
 
   <!-- Tailwind CSS (built locally: npm run build:css) -->
-  <link rel="stylesheet" href="./assets/css/app.css">
+  <link rel="stylesheet" href="./assets/css/app.css?v=2.9.1">
   <script>
     // Safe output helpers. Any user or imported text must pass through escHTML before going into innerHTML.
     window.escHTML = function (v) {
@@ -136,13 +136,20 @@
     #appSidebar .uppercase, header .uppercase, .app-view:not(#view-quotations) .uppercase:not(.font-mono) { text-transform: none; letter-spacing: -0.005em; }
     .app-view:not(#view-quotations) .uppercase.text-\[10px\], .app-view:not(#view-quotations) .uppercase.text-\[11px\], .app-view:not(#view-quotations) .uppercase.text-xs { font-size: 12px; }
 
-    /* Logo: steps build up on load, hop on hover */
-    .pw-logo .pw-step { transform-box: fill-box; transform-origin: 50% 100%; animation: pw-build .7s var(--pw-spring) both; }
-    .pw-logo .pw-s1 { animation-delay: .1s; } .pw-logo .pw-s2 { animation-delay: .25s; } .pw-logo .pw-s3 { animation-delay: .4s; }
+    /* Logo: tile with plinth steps. Steps build on load, then every few seconds
+       they hop one after another and a light sweeps across the tile */
+    .pw-appicon { border-radius: 10px; box-shadow: 0 2px 8px rgba(0,0,0,.18); }
+    .pw-logo .pw-step { transform-box: fill-box; transform-origin: 50% 100%;
+      animation: pw-build .7s var(--pw-spring) both, pw-idle 5s var(--pw-ease) infinite; }
+    .pw-logo .pw-s1 { animation-delay: .1s, 1.6s; }
+    .pw-logo .pw-s2 { animation-delay: .25s, 1.72s; }
+    .pw-logo .pw-s3 { animation-delay: .4s, 1.84s; }
+    .pw-logo .pw-shine { transform-box: fill-box; transform-origin: center; transform: rotate(20deg); animation: pw-sweep 5s var(--pw-ease) 1.3s infinite; }
     @keyframes pw-build { from { transform: translateY(14px) scaleY(0); opacity: 0; } to { transform: none; opacity: 1; } }
-    a:hover .pw-logo .pw-step { animation: pw-hop .6s var(--pw-ease) both; }
-    a:hover .pw-logo .pw-s2 { animation-delay: .08s; } a:hover .pw-logo .pw-s3 { animation-delay: .16s; }
-    @keyframes pw-hop { 0%,100% { transform: none; } 40% { transform: translateY(-5px); } }
+    @keyframes pw-idle { 0%, 14%, 100% { transform: none; } 6% { transform: translateY(-5px); } 10% { transform: translateY(1px); } }
+    @keyframes pw-sweep { 0% { transform: rotate(20deg) translateX(0); } 22%, 100% { transform: rotate(20deg) translateX(110px); } }
+    a:hover .pw-logo { transform: scale(1.06); }
+    .pw-logo { transition: transform .4s var(--pw-spring); }
 
     /* Screen change: quick fade with a slight zoom */
     .app-view:not(.hidden) { animation: pw-view .6s var(--pw-ease) both; }
@@ -194,6 +201,20 @@
     .mobile-nav-btn { transition: color .25s var(--pw-ease); }
     .mobile-nav-btn[aria-current="page"] svg { animation: pw-pop .45s var(--pw-spring); }
     @keyframes pw-pop { 50% { transform: scale(1.15); } }
+
+    /* Legibility: crisp solid bars, darker and larger small text */
+    .pw-glass-side { background: #FBFBFD !important; -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    .pw-glass { background: rgba(245,245,247,.94) !important; }
+    nav.pw-glass { background: rgba(255,255,255,.96) !important; }
+    body { color: #1D1D1F; text-rendering: optimizeLegibility; }
+    body::after { display: none; }
+    body::before { opacity: .7; }
+    .sidebar-nav-link { color: #1D1D1F !important; font-size: 14.5px; font-weight: 500; }
+    .sidebar-nav-link svg { opacity: .75; }
+    .sidebar-nav-link.pw-active { font-weight: 600; }
+    .text-\[10px\], .text-\[11px\] { font-size: 12px !important; line-height: 1.35; }
+    .text-slate-400, .text-\[\#86868B\] { color: #6E6E73 !important; }
+    .text-slate-500 { color: #5E5E63 !important; }
 
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after { animation: none !important; transition: none !important; }
@@ -335,9 +356,7 @@
         <!-- App Logo & Branding -->
         <div class="h-16 flex items-center px-6 border-b border-black/5 shrink-0">
           <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard')" class="flex items-center space-x-3 group">
-            <div class="w-9 h-9 rounded-[10px] bg-[#1D1D1F] pw-appicon flex items-center justify-center text-white font-black text-sm shadow-sm transition-colors">
-              <svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F5F5F7"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F5F5F7"/></svg>
-            </div>
+            <svg class="pw-logo pw-appicon shrink-0" width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Plinthwise logo"><defs><clipPath id="pwClipA"><rect width="64" height="64" rx="15"/></clipPath><linearGradient id="pwShineA" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#pwClipA)"><rect width="64" height="64" fill="#1D1D1F"/><rect class="pw-step pw-s1" x="11" y="41" width="42" height="10" rx="2" fill="#FFCC00"/><rect class="pw-step pw-s2" x="19" y="28" width="26" height="10" rx="2" fill="#FFFFFF"/><rect class="pw-step pw-s3" x="26" y="15" width="12" height="10" rx="2" fill="#FFFFFF"/><rect class="pw-shine" x="-24" y="-10" width="20" height="84" fill="url(#pwShineA)" transform="rotate(20 32 32)"/></g></svg>
             <div>
               <span class="block font-display font-semibold text-[19px] text-[#1D1D1F] tracking-tight leading-none">Plinthwise</span>
               <span class="text-[11px] font-medium text-[#86868B]">Estimates &amp; quotes</span>
@@ -429,7 +448,7 @@
         <!-- Footer -->
         <div class="p-3 border-t border-black/5 text-[11px] text-[#86868B] flex items-center justify-between">
           <span class="font-medium">Works offline</span>
-          <span class="font-mono text-[#86868B]">v2.9</span>
+          <span class="font-mono text-[#86868B]">v2.9.1</span>
         </div>
       </div>
     </aside>
@@ -441,7 +460,7 @@
           <!-- Mobile Drawer Header -->
           <div class="h-16 flex items-center justify-between px-5 border-b border-black/5 shrink-0">
             <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-[10px] bg-[#1D1D1F] pw-appicon flex items-center justify-center text-white font-black text-sm"><svg class="pw-logo" width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect class="pw-step pw-s1" x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect class="pw-step pw-s2" x="14" y="28" width="36" height="12" fill="#F5F5F7"/><rect class="pw-step pw-s3" x="24" y="12" width="16" height="12" fill="#F5F5F7"/></svg></div>
+              <svg class="pw-logo pw-appicon shrink-0" width="38" height="38" viewBox="0 0 64 64" role="img" aria-label="Plinthwise logo"><defs><clipPath id="pwClipB"><rect width="64" height="64" rx="15"/></clipPath><linearGradient id="pwShineB" x1="0" x2="1"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".35"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs><g clip-path="url(#pwClipB)"><rect width="64" height="64" fill="#1D1D1F"/><rect class="pw-step pw-s1" x="11" y="41" width="42" height="10" rx="2" fill="#FFCC00"/><rect class="pw-step pw-s2" x="19" y="28" width="26" height="10" rx="2" fill="#FFFFFF"/><rect class="pw-step pw-s3" x="26" y="15" width="12" height="10" rx="2" fill="#FFFFFF"/><rect class="pw-shine" x="-24" y="-10" width="20" height="84" fill="url(#pwShineB)" transform="rotate(20 32 32)"/></g></svg>
               <div>
                 <span class="block font-display font-semibold text-[19px] text-[#1D1D1F] tracking-tight leading-none">Plinthwise</span>
                 <span class="text-[11px] font-medium text-[#86868B]">Estimates &amp; quotes</span>
@@ -552,26 +571,6 @@
           </div>
         </div>
 
-        <!-- Global Selectors & PWA Install Button -->
-        <div class="flex items-center space-x-1.5 sm:space-x-2 shrink-0">
-          
-          <!-- Quick Settings Action -->
-          <button type="button" onclick="BuildEstimateApp.switchView('settings')" class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 transition border border-slate-200 shadow-2xs text-xs font-bold" title="Workspace, Regional & Currency Settings">
-            <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-            <span class="hidden xl:inline">Settings & Region</span>
-          </button>
-
-          <!-- PWA Install Button -->
-          <button id="pwaInstallBtn" type="button" onclick="installApp()" class="flex text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1.5 rounded-xl items-center space-x-1.5 transition font-bold shrink-0 shadow-2xs cursor-pointer">
-            <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
-            <span class="hidden sm:inline">Install App</span>
-          </button>
-          
-          <button onclick="exportPdf()" class="text-sm bg-[#FFCC00] hover:bg-[#F2C200] text-[#1D1D1F] font-bold px-3.5 py-2 rounded-xl flex items-center space-x-1.5 transition shadow-2xs shrink-0 whitespace-nowrap">
-            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
-            <span class="hidden sm:inline">Export PDF</span>
-          </button>
-        </div>
       </header>
 
 
@@ -5317,7 +5316,7 @@
     // PWA Service Worker Registration
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=16').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=18').then(reg => {
           console.log('Plinthwise service worker registered with scope:', reg.scope);
         }).catch(err => {
           console.log('SW registration failed:', err);
@@ -5395,14 +5394,14 @@
   </div>
 
   <!-- Plinthwise Modular Architecture Scripts -->
-  <script src="assets/js/engine.js"></script>
-  <script src="assets/js/storage.js"></script>
-  <script src="assets/js/boq.js"></script>
-  <script src="assets/js/materials.js"></script>
-  <script src="assets/js/suppliers.js"></script>
-  <script src="assets/js/takeoff-canvas.js"></script>
-  <script src="assets/js/quotations.js"></script>
-  <script src="assets/js/app.js"></script>
+  <script src="./assets/js/engine.js?v=2.9.1"></script>
+  <script src="./assets/js/storage.js?v=2.9.1"></script>
+  <script src="./assets/js/boq.js?v=2.9.1"></script>
+  <script src="./assets/js/materials.js?v=2.9.1"></script>
+  <script src="./assets/js/suppliers.js?v=2.9.1"></script>
+  <script src="./assets/js/takeoff-canvas.js?v=2.9.1"></script>
+  <script src="./assets/js/quotations.js?v=2.9.1"></script>
+  <script src="./assets/js/app.js?v=2.9.1"></script>
   <script>
     window.addEventListener('DOMContentLoaded', () => {
       if (window.BuildEstimateApp) {

@@ -1,10 +1,10 @@
-const CACHE_NAME = 'plinthwise-v2.9';
+const CACHE_NAME = 'plinthwise-v2.9.2';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
-  './assets/css/app.css',
-  './assets/fonts/fonts.css',
+  './assets/css/app.css?v=2.9.1',
+  './assets/fonts/fonts.css?v=2.9.1',
   './assets/fonts/inter-latin-400-normal.woff2',
   './assets/fonts/inter-latin-500-normal.woff2',
   './assets/fonts/inter-latin-600-normal.woff2',
@@ -21,20 +21,20 @@ const ASSETS_TO_CACHE = [
   './icons/icon.svg',
   './assets/images/construction_hero.webp',
   './assets/images/construction_hero.jpg',
-  './assets/js/engine.js',
-  './assets/js/storage.js',
-  './assets/js/boq.js',
-  './assets/js/materials.js',
-  './assets/js/suppliers.js',
-  './assets/js/takeoff-canvas.js',
-  './assets/js/quotations.js',
-  './assets/js/app.js'
+  './assets/js/engine.js?v=2.9.1',
+  './assets/js/storage.js?v=2.9.1',
+  './assets/js/boq.js?v=2.9.1',
+  './assets/js/materials.js?v=2.9.1',
+  './assets/js/suppliers.js?v=2.9.1',
+  './assets/js/takeoff-canvas.js?v=2.9.1',
+  './assets/js/quotations.js?v=2.9.1',
+  './assets/js/app.js?v=2.9.1'
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
-      return cache.addAll(ASSETS_TO_CACHE);
+      return cache.addAll(ASSETS_TO_CACHE.map((u) => new Request(u, { cache: 'reload' })));
     })
   );
   self.skipWaiting();
