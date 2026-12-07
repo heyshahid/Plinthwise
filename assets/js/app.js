@@ -103,34 +103,42 @@
       navLinks.forEach(link => {
         const target = link.getAttribute('data-view');
         if (target === viewName) {
-          link.classList.add('bg-blue-50', 'text-blue-600', 'font-bold');
-          link.classList.remove('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+          link.classList.add('bg-white/10', 'text-white', 'font-bold', 'shadow-[inset_3px_0_0_#FFCC00]');
+          link.classList.remove('text-[#C9C4BC]', 'hover:bg-white/5', 'hover:text-white');
         } else {
-          link.classList.remove('bg-blue-50', 'text-blue-600', 'font-bold');
-          link.classList.add('text-slate-600', 'hover:bg-slate-50', 'hover:text-slate-900');
+          link.classList.remove('bg-white/10', 'text-white', 'font-bold', 'shadow-[inset_3px_0_0_#FFCC00]');
+          link.classList.add('text-[#C9C4BC]', 'hover:bg-white/5', 'hover:text-white');
         }
+      });
+
+      // Mobile bottom navigation active state
+      document.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+        const on = btn.getAttribute('data-view') === viewName;
+        btn.classList.toggle('text-[#FFCC00]', on);
+        btn.classList.toggle('text-[#C9C4BC]', !on);
+        if (on) btn.setAttribute('aria-current', 'page'); else btn.removeAttribute('aria-current');
       });
 
       // Update Header Title
       const pageTitleEl = document.getElementById('headerPageTitle');
       if (pageTitleEl) {
         const titleMap = {
-          'dashboard': 'Executive Dashboard',
-          'projects': 'Project Management Studio',
-          'takeoffs': 'Construction Takeoff Tools',
-          'drawing-takeoff': 'Digital Blueprint & Drawing Takeoff',
-          'materials': 'Material Library & Prices',
-          'labour': 'Labour & Equipment Rates',
-          'cost-estimator': 'Master Cost Estimator',
-          'boq': 'Bill of Quantities (BOQ)',
-          'quotations': 'Contractor Quotations & Bids',
-          'history': 'Saved Estimates & Revisions',
-          'reports': 'Executive Reports & Purchasing',
-          'suppliers': 'Verified Local Suppliers Directory',
-          'regional': 'Regional Construction Standards',
+          'dashboard': 'Dashboard',
+          'projects': 'Projects',
+          'takeoffs': 'Takeoff tools',
+          'drawing-takeoff': 'Drawing takeoff',
+          'materials': 'Materials',
+          'labour': 'Labour & equipment',
+          'cost-estimator': 'Cost estimator',
+          'boq': 'BOQ',
+          'quotations': 'Quotations',
+          'history': 'Saved estimates',
+          'reports': 'Reports',
+          'suppliers': 'Suppliers',
+          'regional': 'Regional standards',
           'apps': 'Get the App',
-          'help': 'Help, Field Manual & Formulas',
-          'settings': 'Workspace & Company Settings'
+          'help': 'Help',
+          'settings': 'Settings'
         };
         pageTitleEl.innerText = titleMap[viewName] || 'Plinthwise';
       }
@@ -251,18 +259,18 @@
           welcomeBanner.innerHTML = `
             <div>
               <div class="flex items-center space-x-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#FFCC00]"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Universal Estimating Studio</span>
               </div>
-              <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">Welcome to Plinthwise</h1>
+              <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-slate-900 mt-0.5 leading-none">Welcome to Plinthwise</h1>
               <p class="text-xs sm:text-sm text-slate-500">Create your own construction project to start estimating, or load the sample villa to explore.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="px-4 py-2.5 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition flex items-center space-x-1.5 shadow-sm">
+              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="min-h-[44px] px-4 rounded-xl bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition flex items-center space-x-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>+ Create Your Project</span>
+                <span>Create your project</span>
               </button>
-              <button onclick="BuildEstimateStorage.loadDemoProject()" class="px-3.5 py-2.5 rounded-xl bg-amber-500 text-slate-950 text-xs font-bold hover:bg-amber-600 transition flex items-center space-x-1.5 shadow-sm">
+              <button onclick="BuildEstimateStorage.loadDemoProject()" class="min-h-[44px] px-4 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-bold hover:border-slate-900 transition flex items-center space-x-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
                 <span>Load Sample Villa (Demo)</span>
               </button>
@@ -272,22 +280,22 @@
           welcomeBanner.innerHTML = `
             <div>
               <div class="flex items-center space-x-2">
-                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 animate-pulse"></span>
-                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Workspace</span>
+                <span class="w-2.5 h-2.5 rounded-sm bg-[#FFCC00]"></span>
+                <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active project</span>
               </div>
-              <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">Construction Intelligence Dashboard</h1>
-              <p class="text-xs sm:text-sm text-slate-500">Current Project: <strong class="text-slate-800">${activeProj ? escHTML(activeProj.name) : 'All Projects'}</strong></p>
+              <h1 class="font-display text-3xl sm:text-4xl font-extrabold uppercase tracking-wide text-slate-900 mt-0.5 leading-none">Your estimates</h1>
+              <p class="text-sm text-slate-500 mt-1">Current project: <strong class="text-slate-800">${activeProj ? escHTML(activeProj.name) : 'All Projects'}</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition flex items-center space-x-1.5 shadow-sm">
+              <button onclick="BuildEstimateApp.openCreateProjectModal()" class="min-h-[44px] px-4 rounded-xl bg-[#FFCC00] text-[#1B1B1B] text-sm font-bold hover:bg-[#F2C200] transition flex items-center space-x-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
-                <span>+ New Project</span>
+                <span>New project</span>
               </button>
               <button onclick="BuildEstimateApp.switchView('takeoffs'); switchTab('concrete');" class="px-3.5 py-2 rounded-xl bg-slate-900 text-white text-xs font-bold hover:bg-slate-800 transition flex items-center space-x-1.5 shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
                 <span>Concrete Takeoff</span>
               </button>
-              <button onclick="BuildEstimateApp.switchView('quotations')" class="px-3.5 py-2 rounded-xl bg-purple-600 text-white text-xs font-bold hover:bg-purple-700 transition flex items-center space-x-1.5 shadow-sm">
+              <button onclick="BuildEstimateApp.switchView('quotations')" class="min-h-[44px] px-4 rounded-xl bg-white border border-slate-300 text-slate-900 text-sm font-bold hover:border-slate-900 transition flex items-center space-x-1.5">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
                 <span>Contractor Bid</span>
               </button>
@@ -484,11 +492,11 @@
               </div>
               <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-1" title="${escHTML(p.name)}">${escHTML(p.name)}</h3>
               <p class="text-xs text-slate-500 mt-0.5 flex items-center space-x-1">
-                <span>👤 ${escHTML(p.clientName || 'Direct Client')}</span>
+                <span><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg> ${escHTML(p.clientName || 'Direct Client')}</span>
                 <span>•</span>
                 <span>${escHTML(p.projectType || 'General')}</span>
               </p>
-              ${p.address ? `<p class="text-[11px] text-slate-400 mt-1 truncate">📍 ${escHTML(p.address)}</p>` : ''}
+              ${p.address ? `<p class="text-[11px] text-slate-400 mt-1 truncate"><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> ${escHTML(p.address)}</p>` : ''}
               
               <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
                 <div class="bg-slate-50 p-2 rounded-lg">

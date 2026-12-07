@@ -1,4 +1,4 @@
-const CACHE_NAME = 'plinthwise-v2.6';
+const CACHE_NAME = 'plinthwise-v2.7';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',

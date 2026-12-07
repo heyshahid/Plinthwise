@@ -27,7 +27,7 @@
     companyEmail: 'contact@apexbuilt.com',
     companyPhone: '+1 (555) 019-2834',
     taxRegistrationNumber: 'TRN-984729104',
-    brandColor: '#2563EB',
+    brandColor: '#1B1B1B',
     defaultCurrency: 'USD',
     defaultRegion: 'us',
     defaultLanguage: 'en',

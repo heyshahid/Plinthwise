@@ -86,7 +86,7 @@
         const isSearch = this.searchQuery || this.currentCategory !== 'ALL';
         container.innerHTML = `
           <div class="col-span-full p-10 text-center bg-white rounded-2xl border-2 border-dashed border-slate-200">
-            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3 text-xl font-bold">🏪</div>
+            <div class="w-12 h-12 rounded-2xl bg-blue-50 text-blue-600 flex items-center justify-center mx-auto mb-3 text-xl font-bold"><svg class="inline-block w-5 h-5 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10M3 10l2-6h14l2 6zM9 20v-6h6v6"/></svg></div>
             <h3 class="text-base font-bold text-slate-900">${isSearch ? 'No Matching Suppliers Found' : 'No Local Suppliers Added Yet'}</h3>
             <p class="text-xs text-slate-500 mt-1 max-w-md mx-auto">
               ${isSearch 
@@ -134,25 +134,25 @@
               <div class="mt-3 space-y-1.5 text-xs text-slate-600">
                 ${s.contactPerson ? `
                   <div class="flex items-center space-x-2">
-                    <span class="text-slate-400">👤</span>
+                    <span class="text-slate-400"><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4 4.5-6 8-6s7 2 8 6"/></svg></span>
                     <span class="font-medium">${escHTML(s.contactPerson)}</span>
                   </div>
                 ` : ''}
                 ${s.phone ? `
                   <div class="flex items-center space-x-2">
-                    <span class="text-slate-400">📞</span>
+                    <span class="text-slate-400"><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a12 12 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg></span>
                     <a href="tel:${escHTML(s.phone)}" class="font-bold text-blue-600 hover:underline">${escHTML(s.phone)}</a>
                   </div>
                 ` : ''}
                 ${s.email ? `
                   <div class="flex items-center space-x-2">
-                    <span class="text-slate-400">✉️</span>
+                    <span class="text-slate-400"><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM3 6l9 7 9-7"/></svg></span>
                     <a href="mailto:${escHTML(s.email)}" class="text-slate-600 hover:underline truncate">${escHTML(s.email)}</a>
                   </div>
                 ` : ''}
                 ${s.location ? `
                   <div class="flex items-center space-x-2">
-                    <span class="text-slate-400">📍</span>
+                    <span class="text-slate-400"><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg></span>
                     <span class="text-slate-600">${escHTML(s.location)}</span>
                   </div>
                 ` : ''}

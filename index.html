@@ -39,7 +39,7 @@
   <!-- Google Fonts: Poppins (Calm & Expressive Typography) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;500;600;700&family=Barlow+Condensed:wght@600;700;800&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
 
   <!-- Schema.org JSON-LD -->
   <script type="application/ld+json">
@@ -93,9 +93,18 @@
     }
     -webkit-tap-highlight-color: transparent;
     body {
-      font-family: 'Poppins', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-      letter-spacing: -0.01em;
+      font-family: Barlow, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      letter-spacing: 0;
+      background: #F7F5F0;
+      color: #1B1B1B;
     }
+    /* Site Tape theme basics */
+    h1, h2, .font-display { font-family: "Barlow Condensed", Barlow, sans-serif; letter-spacing: 0.01em; }
+    .font-mono { font-family: "IBM Plex Mono", ui-monospace, monospace; }
+    .tabular-nums, table { font-variant-numeric: tabular-nums; }
+    .backdrop-blur-xs, .backdrop-blur-sm, .backdrop-blur-md { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+    ::selection { background: #FFCC00; color: #1B1B1B; }
+    :focus-visible { outline: 2px solid #1B1B1B; outline-offset: 2px; }
 
     /* Print Stylesheet for 1-Page Official Bid PDF - High Contrast & Crisp */
     @page {
@@ -215,211 +224,211 @@
     }
   </style>
 </head>
-<body class="bg-[#F7F9FC] text-[#172033] min-h-screen antialiased selection:bg-[#2563EB] selection:text-white">
+<body class="bg-[#F7F5F0] text-[#1B1B1B] min-h-screen antialiased selection:bg-[#1B1B1B] selection:text-white">
 
   <!-- Master App Container with Desktop Sidebar & Content Column -->
   <div class="no-print flex min-h-screen w-full">
     
     <!-- LEFT SIDEBAR NAVIGATION (Desktop) -->
-    <aside id="appSidebar" class="no-print hidden md:flex flex-col w-64 bg-white border-r border-[#E2E8F0] shrink-0 sticky top-0 h-screen select-none z-30 justify-between">
+    <aside id="appSidebar" class="no-print hidden md:flex flex-col w-64 bg-[#1B1B1B] border-r border-black shrink-0 sticky top-0 h-screen select-none z-30 justify-between">
       <div class="flex flex-col h-full overflow-hidden">
         <!-- App Logo & Branding -->
-        <div class="h-16 flex items-center px-6 border-b border-[#E2E8F0] shrink-0 bg-white">
+        <div class="h-16 flex items-center px-6 border-b border-white/10 shrink-0 bg-[#1B1B1B]">
           <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard')" class="flex items-center space-x-3 group">
-            <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:bg-[#2563EB] transition-colors">
+            <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:bg-[#1B1B1B] transition-colors">
               <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg>
             </div>
             <div>
-              <span class="block font-black text-sm text-[#14213D] tracking-tight leading-tight">Plinthwise</span>
-              <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Estimates &amp; quotes</span>
+              <span class="block font-display font-extrabold text-xl text-white tracking-wide leading-none uppercase">Plinthwise</span>
+              <span class="text-[10px] font-semibold text-[#A39E96] uppercase tracking-wider">Estimates &amp; quotes</span>
             </div>
           </a>
         </div>
 
         <!-- Active Project Badge Card -->
-        <div class="p-3 border-b border-slate-100 bg-slate-50/70">
+        <div class="p-3 border-b border-white/10 bg-[#26241F]">
           <div id="activeProjectBadge"></div>
         </div>
 
         <!-- 14 Navigation Modules -->
-        <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5 scrollbar-none no-scrollbar text-xs font-semibold">
-          <div class="text-[10px] uppercase font-bold text-slate-400 px-3 py-1 tracking-wider">Core Workspace</div>
-          <a href="#dashboard" data-view="dashboard" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+        <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5 scrollbar-none no-scrollbar text-sm font-medium">
+          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 py-1 tracking-wider">Work</div>
+          <a href="#dashboard" data-view="dashboard" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
             <span>Dashboard</span>
           </a>
-          <a href="#projects" data-view="projects" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+          <a href="#projects" data-view="projects" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
             <span>Projects Studio</span>
           </a>
-          <a href="#takeoffs" data-view="takeoffs" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <a href="#takeoffs" data-view="takeoffs" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             <span>Takeoff Tools</span>
           </a>
-          <a href="#drawing-takeoff" data-view="drawing-takeoff" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+          <a href="#drawing-takeoff" data-view="drawing-takeoff" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
             <span>Drawing Takeoff</span>
             <span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full ml-auto">CAD</span>
           </a>
-          <a href="#boq" data-view="boq" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+          <a href="#boq" data-view="boq" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
             <span>BOQ Builder</span>
           </a>
-          <a href="#cost-estimator" data-view="cost-estimator" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <a href="#cost-estimator" data-view="cost-estimator" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Cost Estimator</span>
           </a>
-          <a href="#quotations" data-view="quotations" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+          <a href="#quotations" data-view="quotations" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
             <span>Quotations & Bids</span>
           </a>
 
-          <div class="text-[10px] uppercase font-bold text-slate-400 px-3 pt-3 pb-1 tracking-wider">Resources & Rates</div>
-          <a href="#materials" data-view="materials" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Rates &amp; suppliers</div>
+          <a href="#materials" data-view="materials" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
             <span>Material Library</span>
           </a>
-          <a href="#labour" data-view="labour" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+          <a href="#labour" data-view="labour" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
             <span>Labour & Equipment</span>
           </a>
-          <a href="#suppliers" data-view="suppliers" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+          <a href="#suppliers" data-view="suppliers" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
             <span>Suppliers</span>
           </a>
 
-          <div class="text-[10px] uppercase font-bold text-slate-400 px-3 pt-3 pb-1 tracking-wider">Records & Output</div>
-          <a href="#history" data-view="history" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Records</div>
+          <a href="#history" data-view="history" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Saved Estimates</span>
           </a>
-          <a href="#reports" data-view="reports" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <a href="#reports" data-view="reports" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
             <span>Executive Reports</span>
           </a>
 
-          <div class="text-[10px] uppercase font-bold text-slate-400 px-3 pt-3 pb-1 tracking-wider">Preferences</div>
-          <a href="#regional" data-view="regional" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">More</div>
+          <a href="#regional" data-view="regional" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Regional Standards</span>
           </a>
-          <a href="#apps" data-view="apps" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+          <a href="#apps" data-view="apps" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
             <span>Get the App</span>
           </a>
-          <a href="#help" data-view="help" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+          <a href="#help" data-view="help" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <span>Help & Manual</span>
           </a>
-          <a href="#settings" data-view="settings" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-            <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+          <a href="#settings" data-view="settings" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+            <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
             <span>Workspace Settings</span>
           </a>
         </nav>
 
         <!-- Footer -->
-        <div class="p-3 border-t border-[#E2E8F0] bg-slate-50 text-[11px] text-slate-500 flex items-center justify-between">
-          <span class="flex items-center space-x-1.5 font-medium"><span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>MIT Open-Source</span></span>
-          <span class="font-mono bg-white px-1.5 py-0.5 border border-slate-200 rounded">v2.5.0</span>
+        <div class="p-3 border-t border-white/10 bg-[#1B1B1B] text-[11px] text-[#A39E96] flex items-center justify-between">
+          <span class="font-medium">Works offline</span>
+          <span class="font-mono text-[#A39E96]">v2.7</span>
         </div>
       </div>
     </aside>
 
     <!-- MOBILE SIDEBAR BACKDROP & DRAWER (Accessible via Hamburger Menu on Mobile) -->
     <div id="mobileSidebarBackdrop" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden transition-opacity duration-200" onclick="BuildEstimateApp.toggleMobileSidebar(false)">
-      <div id="mobileSidebarDrawer" class="w-72 max-w-[85vw] h-full bg-white flex flex-col justify-between -translate-x-full transition-transform duration-200 ease-in-out shadow-2xl overflow-y-auto" onclick="event.stopPropagation()">
+      <div id="mobileSidebarDrawer" class="w-72 max-w-[85vw] h-full bg-[#1B1B1B] flex flex-col justify-between -translate-x-full transition-transform duration-200 ease-in-out shadow-2xl overflow-y-auto" onclick="event.stopPropagation()">
         <div class="flex flex-col h-full overflow-hidden">
           <!-- Mobile Drawer Header -->
-          <div class="h-16 flex items-center justify-between px-5 border-b border-[#E2E8F0] shrink-0 bg-white">
+          <div class="h-16 flex items-center justify-between px-5 border-b border-white/10 shrink-0 bg-[#1B1B1B]">
             <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="flex items-center space-x-3">
               <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
               <div>
-                <span class="block font-black text-sm text-[#14213D] leading-tight">Plinthwise</span>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Estimates &amp; quotes</span>
+                <span class="block font-display font-extrabold text-xl text-white tracking-wide leading-none uppercase">Plinthwise</span>
+                <span class="text-[10px] font-semibold text-[#A39E96] uppercase tracking-wider">Estimates &amp; quotes</span>
               </div>
             </a>
-            <button onclick="BuildEstimateApp.toggleMobileSidebar(false)" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+            <button onclick="BuildEstimateApp.toggleMobileSidebar(false)" class="p-2 rounded-lg text-[#C9C4BC] hover:text-white hover:bg-white/10 transition" aria-label="Close menu">
               <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
             </button>
           </div>
 
           <!-- Mobile Active Project Badge -->
-          <div class="p-3 border-b border-slate-100 bg-slate-50/70">
+          <div class="p-3 border-b border-white/10 bg-[#26241F]">
             <div id="mobileActiveProjectBadge"></div>
           </div>
 
           <!-- Mobile Navigation Links -->
           <nav class="flex-1 overflow-y-auto px-3 py-3 space-y-0.5 text-xs font-semibold scrollbar-none no-scrollbar">
-            <div class="text-[10px] uppercase font-bold text-slate-400 px-3 py-1 tracking-wider">Core Workspace</div>
-            <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
+            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 py-1 tracking-wider">Work</div>
+            <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/></svg>
               <span>Dashboard</span>
             </a>
-            <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
+            <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
               <span>Projects Studio</span>
             </a>
-            <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
               <span>Takeoff Tools</span>
             </a>
-            <a href="#drawing-takeoff" data-view="drawing-takeoff" onclick="BuildEstimateApp.switchView('drawing-takeoff'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
+            <a href="#drawing-takeoff" data-view="drawing-takeoff" onclick="BuildEstimateApp.switchView('drawing-takeoff'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17V7m0 10a2 2 0 01-2 2H5a2 2 0 01-2-2V7a2 2 0 012-2h2a2 2 0 012 2m0 10a2 2 0 002 2h2a2 2 0 002-2M9 7a2 2 0 012-2h2a2 2 0 012 2m0 10V7m0 10a2 2 0 002 2h2a2 2 0 002-2V7a2 2 0 00-2-2h-2a2 2 0 00-2 2"/></svg>
               <span>Drawing Takeoff</span>
               <span class="text-[9px] font-bold bg-amber-100 text-amber-800 px-1.5 py-0.5 rounded-full ml-auto">CAD</span>
             </a>
-            <a href="#boq" data-view="boq" onclick="BuildEstimateApp.switchView('boq'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
+            <a href="#boq" data-view="boq" onclick="BuildEstimateApp.switchView('boq'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01"/></svg>
               <span>BOQ Builder</span>
             </a>
-            <a href="#cost-estimator" data-view="cost-estimator" onclick="BuildEstimateApp.switchView('cost-estimator'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <a href="#cost-estimator" data-view="cost-estimator" onclick="BuildEstimateApp.switchView('cost-estimator'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Cost Estimator</span>
             </a>
-            <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+            <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
               <span>Quotations & Bids</span>
             </a>
 
-            <div class="text-[10px] uppercase font-bold text-slate-400 px-3 pt-3 pb-1 tracking-wider">Resources & Rates</div>
-            <a href="#materials" data-view="materials" onclick="BuildEstimateApp.switchView('materials'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Rates &amp; suppliers</div>
+            <a href="#materials" data-view="materials" onclick="BuildEstimateApp.switchView('materials'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
               <span>Material Library</span>
             </a>
-            <a href="#labour" data-view="labour" onclick="BuildEstimateApp.switchView('labour'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+            <a href="#labour" data-view="labour" onclick="BuildEstimateApp.switchView('labour'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
               <span>Labour & Equipment</span>
             </a>
-            <a href="#suppliers" data-view="suppliers" onclick="BuildEstimateApp.switchView('suppliers'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
+            <a href="#suppliers" data-view="suppliers" onclick="BuildEstimateApp.switchView('suppliers'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4"/></svg>
               <span>Suppliers Directory</span>
             </a>
 
-            <div class="text-[10px] uppercase font-bold text-slate-400 px-3 pt-3 pb-1 tracking-wider">Records & Output</div>
-            <a href="#history" data-view="history" onclick="BuildEstimateApp.switchView('history'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">Records</div>
+            <a href="#history" data-view="history" onclick="BuildEstimateApp.switchView('history'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Saved Estimates</span>
             </a>
-            <a href="#reports" data-view="reports" onclick="BuildEstimateApp.switchView('reports'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+            <a href="#reports" data-view="reports" onclick="BuildEstimateApp.switchView('reports'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
               <span>Executive Reports</span>
             </a>
 
-            <div class="text-[10px] uppercase font-bold text-slate-400 px-3 pt-3 pb-1 tracking-wider">Preferences</div>
-            <a href="#regional" data-view="regional" onclick="BuildEstimateApp.switchView('regional'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <div class="text-[10px] uppercase font-bold text-[#8A847C] px-3 pt-3 pb-1 tracking-wider">More</div>
+            <a href="#regional" data-view="regional" onclick="BuildEstimateApp.switchView('regional'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Regional Standards</span>
             </a>
-            <a href="#apps" data-view="apps" onclick="BuildEstimateApp.switchView('apps'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
+            <a href="#apps" data-view="apps" onclick="BuildEstimateApp.switchView('apps'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v12m0 0l-4-4m4 4l4-4M5 20h14"/></svg>
               <span>Get the App</span>
             </a>
-            <a href="#help" data-view="help" onclick="BuildEstimateApp.switchView('help'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <a href="#help" data-view="help" onclick="BuildEstimateApp.switchView('help'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
               <span>Help & Manual</span>
             </a>
-            <a href="#settings" data-view="settings" onclick="BuildEstimateApp.switchView('settings'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-slate-600 hover:bg-slate-50 hover:text-slate-900 transition">
-              <svg class="w-4 h-4 text-slate-500 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            <a href="#settings" data-view="settings" onclick="BuildEstimateApp.switchView('settings'); BuildEstimateApp.toggleMobileSidebar(false);" class="sidebar-nav-link flex items-center space-x-3 px-3 py-2 rounded-lg text-[#C9C4BC] hover:bg-white/5 hover:text-white transition">
+              <svg class="w-4 h-4 shrink-0 opacity-80" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
               <span>Workspace Settings</span>
             </a>
           </nav>
@@ -431,7 +440,7 @@
     <div class="flex-1 flex flex-col min-w-0 min-h-screen">
       
       <!-- TOP HEADER (Clean Technical Light Theme) -->
-      <header class="no-print sticky top-0 z-30 bg-white/95 backdrop-blur-md border-b border-[#E2E8F0] px-4 sm:px-6 h-16 flex items-center justify-between shrink-0 shadow-2xs">
+      <header class="no-print sticky top-0 z-30 bg-[#F7F5F0] border-b border-[#DDD8CF] px-4 sm:px-6 h-16 flex items-center justify-between shrink-0 shadow-2xs">
         <div class="flex items-center space-x-3">
           <!-- Mobile Hamburger Toggle -->
           <button type="button" onclick="BuildEstimateApp.toggleMobileSidebar(true)" class="md:hidden p-2 rounded-lg text-slate-600 hover:bg-slate-100 focus:outline-none">
@@ -439,8 +448,7 @@
           </button>
           
           <div>
-            <h1 id="headerPageTitle" class="text-base font-bold text-slate-900 leading-tight">Executive Dashboard</h1>
-            <p class="text-[11px] text-slate-500 hidden sm:block">Plinthwise · Civil Engineering & Quantity Surveying</p>
+            <h1 id="headerPageTitle" class="font-display text-xl sm:text-2xl font-extrabold uppercase tracking-wide text-[#1B1B1B] leading-none">Dashboard</h1>
           </div>
         </div>
 
@@ -453,29 +461,13 @@
             <span class="hidden xl:inline">Settings & Region</span>
           </button>
 
-          <!-- Shahid Growth Lab Branding & GitHub Buttons -->
-          <div class="hidden lg:flex items-center space-x-2 pl-2 border-l border-slate-200">
-            <span class="inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-bold">
-              <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              <span>Shahid Growth Lab</span>
-            </span>
-            <a href="https://github.com/heyshahid" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-bold transition shadow-2xs" title="Follow Shahid Akram on GitHub">
-              <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
-              <span>Follow @heyshahid</span>
-            </a>
-            <a href="https://github.com/heyshahid/Plinthwise" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition shadow-2xs" title="Star Plinthwise on GitHub">
-              <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.399 8.169-7.333-3.856-7.333 3.856 1.399-8.169-5.934-5.784 8.2-1.192zm0 5.702l-2.232 4.522-4.991.725 3.612 3.521-.852 4.972 4.463-2.347 4.463 2.347-.852-4.972 3.612-3.521-4.991-.725z"/></svg>
-              <span>Star</span>
-            </a>
-          </div>
-
           <!-- PWA Install Button -->
           <button id="pwaInstallBtn" type="button" onclick="installApp()" class="flex text-xs bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 px-2.5 py-1.5 rounded-xl items-center space-x-1.5 transition font-bold shrink-0 shadow-2xs cursor-pointer">
-            <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            <svg class="w-4 h-4 text-amber-700 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
             <span class="hidden sm:inline">Install App</span>
           </button>
           
-          <button onclick="exportPdf()" class="text-xs bg-blue-600 hover:bg-blue-700 text-white font-bold px-3 py-1.5 rounded-xl flex items-center space-x-1.5 transition shadow-2xs shrink-0 whitespace-nowrap">
+          <button onclick="exportPdf()" class="text-sm bg-[#FFCC00] hover:bg-[#F2C200] text-[#1B1B1B] font-bold px-3.5 py-2 rounded-xl flex items-center space-x-1.5 transition shadow-2xs shrink-0 whitespace-nowrap">
             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4H7v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
             <span class="hidden sm:inline">Export PDF</span>
           </button>
@@ -483,7 +475,7 @@
       </header>
 
 
-      <main class="no-print flex-1 p-4 sm:p-6 max-w-7xl w-full mx-auto space-y-6">
+      <main class="no-print flex-1 p-4 pb-24 sm:p-6 md:pb-6 max-w-7xl w-full mx-auto space-y-6">
         
         <!-- VIEW 1: EXECUTIVE DASHBOARD -->
         <div id="view-dashboard" class="app-view space-y-6">
@@ -526,10 +518,10 @@
               <span id="dashKpiActiveProjects" class="text-2xl font-black text-emerald-600 block mt-1">0</span>
               <span class="text-[10px] text-slate-500 font-semibold mt-0.5 block">In Progress</span>
             </div>
-            <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs col-span-2 sm:col-span-1 lg:col-span-2">
-              <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider">Estimated Project Value</span>
-              <span id="dashKpiTotalValue" class="text-2xl font-black text-blue-600 block mt-1">$0</span>
-              <span class="text-[10px] text-slate-500 font-semibold mt-0.5 block">Total Active Bid Value</span>
+            <div class="bg-[#1B1B1B] p-4 rounded-2xl border border-black col-span-2 sm:col-span-1 lg:col-span-2">
+              <span class="block text-[11px] font-bold text-[#A39E96] uppercase tracking-wider">Estimated Project Value</span>
+              <span id="dashKpiTotalValue" class="font-display text-4xl font-extrabold text-[#FFCC00] block mt-1">$0</span>
+              <span class="text-[10px] text-[#C9C4BC] font-semibold mt-0.5 block">Total active bid value</span>
             </div>
             <div class="bg-white p-4 rounded-2xl border border-slate-200 shadow-2xs">
               <span class="block text-[11px] font-bold text-slate-400 uppercase tracking-wider">Direct Materials</span>
@@ -547,7 +539,7 @@
           <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
             <button onclick="BuildEstimateApp.openCreateProjectModal()" class="flex items-center space-x-3 p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-xs transition text-left group">
               <div class="w-9 h-9 rounded-lg bg-blue-50 text-blue-600 flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-blue-600 group-hover:text-white transition">
-                🚀
+                <svg class="inline-block w-5 h-5 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
               </div>
               <div>
                 <span class="block text-xs font-bold text-slate-900 leading-tight">Create Project</span>
@@ -555,8 +547,8 @@
               </div>
             </button>
             <button onclick="BuildEstimateApp.switchView('takeoffs'); switchTab('concrete');" class="flex items-center space-x-3 p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-xs transition text-left group">
-              <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
-                🏗️
+              <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-700 flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-amber-500 group-hover:text-slate-950 transition">
+                <svg class="inline-block w-5 h-5 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M5 21V10l7-5 7 5v11M9 21v-6h6v6"/></svg>
               </div>
               <div>
                 <span class="block text-xs font-bold text-slate-900 leading-tight">Concrete & Slabs</span>
@@ -565,7 +557,7 @@
             </button>
             <button onclick="BuildEstimateApp.switchView('takeoffs'); switchTab('framing');" class="flex items-center space-x-3 p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-xs transition text-left group">
               <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-emerald-600 group-hover:text-white transition">
-                🧱
+                <svg class="inline-block w-5 h-5 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 12h18M9 6v6M15 12v6"/></svg>
               </div>
               <div>
                 <span class="block text-xs font-bold text-slate-900 leading-tight">Framing & Brick</span>
@@ -574,7 +566,7 @@
             </button>
             <button onclick="BuildEstimateApp.switchView('boq')" class="flex items-center space-x-3 p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-xs transition text-left group">
               <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-indigo-600 group-hover:text-white transition">
-                📋
+                <svg class="inline-block w-5 h-5 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4h6v3H9zM6 5h3M15 5h3v16H6V5M9 11h6M9 15h6"/></svg>
               </div>
               <div>
                 <span class="block text-xs font-bold text-slate-900 leading-tight">BOQ Builder</span>
@@ -583,7 +575,7 @@
             </button>
             <button onclick="BuildEstimateApp.switchView('quotations')" class="flex items-center space-x-3 p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-400 hover:shadow-xs transition text-left group">
               <div class="w-9 h-9 rounded-lg bg-purple-50 text-purple-600 flex items-center justify-center font-bold text-sm shrink-0 group-hover:bg-purple-600 group-hover:text-white transition">
-                📄
+                <svg class="inline-block w-5 h-5 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg>
               </div>
               <div>
                 <span class="block text-xs font-bold text-slate-900 leading-tight">Contractor Bid</span>
@@ -626,20 +618,6 @@
                 </div>
               </div>
 
-              <div class="bg-slate-50 p-4 rounded-xl border border-slate-200 mt-4 text-xs text-slate-600 space-y-2">
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-slate-700">Civil Engineering Standards:</span>
-                  <span class="font-mono bg-white px-1.5 py-0.5 rounded border border-slate-200 font-semibold text-slate-800">ACI 318 / Eurocode</span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-slate-700">1.54 Dry Factor Shrinkage:</span>
-                  <span class="text-emerald-700 font-bold">Active & Verified</span>
-                </div>
-                <div class="flex items-center justify-between">
-                  <span class="font-bold text-slate-700">Offline PWA Cache:</span>
-                  <span class="text-blue-700 font-bold">Enabled (v2.0)</span>
-                </div>
-              </div>
             </div>
           </div>
         </div>
@@ -1520,19 +1498,19 @@
           <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-100 border border-slate-200 p-2.5 rounded-xl shadow-2xs">
             <div class="flex flex-wrap items-center gap-1.5">
               <button type="button" onclick="BuildEstimateDrawing.setMode('pan')" data-tool="pan" class="takeoff-tool-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-blue-600 text-white shadow-2xs transition">
-                ✋ Pan & Navigate
+                <svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M12 3l-3 3M12 3l3 3M12 21l-3-3M12 21l3-3M3 12l3-3M3 12l3 3M21 12l-3-3M21 12l-3 3"/></svg> Pan & Navigate
               </button>
               <button type="button" onclick="BuildEstimateDrawing.setMode('calibrate')" data-tool="calibrate" class="takeoff-tool-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-                📐 Calibrate Scale
+                <svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V4l16 16zM4 14h3M4 9h2M9 20v-3M14 20v-2"/></svg> Calibrate Scale
               </button>
               <button type="button" onclick="BuildEstimateDrawing.setMode('area')" data-tool="area" class="takeoff-tool-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
                 ⬛ Area Polygon (SF / m²)
               </button>
               <button type="button" onclick="BuildEstimateDrawing.setMode('linear')" data-tool="linear" class="takeoff-tool-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-                📏 Linear Run (LF / m)
+                <svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 15l12-12 6 6-12 12zM7 11l2 2M10 8l2 2M13 5l2 2"/></svg> Linear Run (LF / m)
               </button>
               <button type="button" onclick="BuildEstimateDrawing.setMode('count')" data-tool="count" class="takeoff-tool-btn px-3 py-1.5 rounded-lg text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition">
-                📍 Count Stamp
+                <svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/></svg> Count Stamp
               </button>
             </div>
 
@@ -1674,7 +1652,7 @@
 
           <!-- Industry Benchmark Pricing Disclosure -->
           <div class="p-3.5 bg-amber-50/90 border border-amber-200/90 rounded-xl text-xs text-amber-900 flex items-start space-x-2.5">
-            <svg class="w-4 h-4 text-amber-600 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+            <svg class="w-4 h-4 text-amber-700 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
             <div>
               <span class="font-extrabold">Engineering Pricing Disclosure:</span> Benchmark rates shown are standard industry reference averages (2026). Actual jobsite pricing fluctuates based on batch volumes, supplier contracts, regional transport, and fuel surcharges. Click any unit price to input your actual supplier quotes before finalizing tender bids.
             </div>
@@ -1789,7 +1767,7 @@
             <div class="flex items-center space-x-2">
               <button onclick="BuildEstimateApp.pushParametricToBOQ()" class="px-4 py-2.5 rounded-xl bg-purple-600 hover:bg-purple-700 text-white text-xs font-bold transition flex items-center space-x-1.5 shadow-sm">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                <span>⚡ Push Feasibility to BOQ</span>
+                <span><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Push Feasibility to BOQ</span>
               </button>
               <button onclick="BuildEstimateApp.switchView('boq')" class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-bold transition">
                 Open BOQ Studio →
@@ -1915,7 +1893,7 @@
                 + Add Line Item
               </button>
               <button type="button" onclick="BuildEstimateBOQ.importFromTakeoffs()" class="px-3.5 py-2 rounded-xl bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition shadow-2xs">
-                ⚡ Import from Takeoffs
+                <svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Import from Takeoffs
               </button>
               <button type="button" onclick="BuildEstimateBOQ.exportCsv()" class="px-3.5 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 text-xs font-bold transition shadow-2xs">
                 Export CSV
@@ -1938,7 +1916,7 @@
             </div>
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
               <span class="block text-[10px] text-slate-400 font-bold uppercase">Labour Subtotal</span>
-              <span id="boqKpiLaborSubtotal" class="text-sm sm:text-base font-bold text-amber-600">$9,200.00</span>
+              <span id="boqKpiLaborSubtotal" class="text-sm sm:text-base font-bold text-amber-700">$9,200.00</span>
             </div>
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
               <span class="block text-[10px] text-slate-400 font-bold uppercase">Equipment Subtotal</span>
@@ -1984,7 +1962,7 @@
             </div>
             <div id="boqEmptyState" class="hidden p-8 text-center bg-slate-50">
               <p class="text-sm font-semibold text-slate-700">No BOQ items in this view</p>
-              <p class="text-xs text-slate-500 mt-1">Add items manually or use "⚡ Import from Takeoffs" to transfer your concrete, framing, and drywall calculations.</p>
+              <p class="text-xs text-slate-500 mt-1">Add items manually or use "<svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg> Import from Takeoffs" to transfer your concrete, framing, and drywall calculations.</p>
             </div>
           </div>
         </div>
@@ -2150,7 +2128,7 @@
 
           <!-- Transparency & Authenticity Notice -->
           <div class="p-3.5 bg-blue-50/70 border border-blue-200/80 rounded-xl text-xs text-blue-900 flex items-start space-x-2.5">
-            <span class="text-base leading-none">🛡️</span>
+            <span class="text-base leading-none"><svg class="inline-block w-4 h-4 align-[-3px] shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/></svg></span>
             <div>
               <span class="font-bold">Verified Local Contractor Directory:</span>
               Plinthwise does not invent or connect to unverified third-party websites. All supplier records, telephone contacts, delivery zones, and credit terms are stored securely and privately on your device. Sample cards are explicitly marked as templates.
@@ -2194,7 +2172,7 @@
               <p class="text-[11px] text-slate-500 mt-0.5">Cubic Yards, 2x4 16" OC, 4x8 Drywall, USD</p>
             </div>
             <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-2xs">
-              <span class="text-xs font-bold text-amber-600">GCC & Middle East</span>
+              <span class="text-xs font-bold text-amber-700">GCC & Middle East</span>
               <p class="text-xs text-slate-700 mt-1 font-semibold">BS 8110 / ACI Metric</p>
               <p class="text-[11px] text-slate-500 mt-0.5">Cubic Meters, 50kg Bags, AED / SAR / QAR</p>
             </div>
@@ -2284,7 +2262,7 @@
               <p class="text-xs text-slate-500">Accounts for 30-35% void space between coarse aggregates and 20% void space in sand when water is mixed.</p>
             </div>
             <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-2xs space-y-2">
-              <span class="text-xs font-bold text-amber-600 uppercase">Contractor Markup vs Profit Margin</span>
+              <span class="text-xs font-bold text-amber-700 uppercase">Contractor Markup vs Profit Margin</span>
               <p class="text-xs text-slate-700 leading-relaxed font-mono bg-slate-50 p-2.5 rounded-lg border border-slate-200">
                 Markup on Cost: Price = Cost × (1 + Markup%)<br>
                 Margin on Price: Price = Cost / (1 - Margin%)<br>
@@ -2641,8 +2619,8 @@
 
         <div class="grid grid-cols-2 gap-3">
           <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Client Name *</label>
-            <input type="text" id="projFormClient" placeholder="e.g. John Doe / Apex Corp" required class="w-full text-xs font-semibold border border-slate-300 rounded-xl p-2.5 bg-slate-50 focus:outline-none focus:border-blue-500">
+            <label class="block text-xs font-bold text-slate-700 mb-1">Client name <span class="font-normal text-slate-500">(optional)</span></label>
+            <input type="text" id="projFormClient" placeholder="e.g. John Doe / Apex Corp" class="w-full text-xs font-semibold border border-slate-300 rounded-xl p-2.5 bg-slate-50 focus:outline-none focus:border-blue-500">
           </div>
           <div>
             <label class="block text-xs font-bold text-slate-700 mb-1">Client Contact</label>
@@ -2788,28 +2766,29 @@
 
 
   <!-- Mobile Bottom Tab Navigation Bar (Sticky at Bottom) -->
-  <div class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 py-1.5 px-3 flex items-center justify-around shadow-lg">
-    <button onclick="switchTab('concrete')" class="mobile-tab-btn flex flex-col items-center p-1 text-blue-600 font-bold transition" data-target="concrete">
-      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/></svg>
-      <span class="text-[10px]" data-i18n="nav_concrete">Concrete</span>
+  <!-- MOBILE BOTTOM NAVIGATION (main sections) -->
+  <nav aria-label="Main" class="no-print md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#1B1B1B] border-t border-black px-2 flex items-stretch justify-around" style="padding-bottom: env(safe-area-inset-bottom)">
+    <a href="#dashboard" data-view="dashboard" onclick="BuildEstimateApp.switchView('dashboard'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>
+      <span class="text-[11px]">Home</span>
+    </a>
+    <a href="#projects" data-view="projects" onclick="BuildEstimateApp.switchView('projects'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 7h18v13H3zM8 7V4h8v3"/></svg>
+      <span class="text-[11px]">Projects</span>
+    </a>
+    <a href="#takeoffs" data-view="takeoffs" onclick="BuildEstimateApp.switchView('takeoffs'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="1"/><path stroke-linecap="round" d="M8 7h8M8 11h2M12 11h2M8 15h2M12 15h2"/></svg>
+      <span class="text-[11px]">Estimate</span>
+    </a>
+    <a href="#quotations" data-view="quotations" onclick="BuildEstimateApp.switchView('quotations'); return false;" class="mobile-nav-btn flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M6 2h9l5 5v15H6zM14 2v6h6M9 13h8M9 17h6"/></svg>
+      <span class="text-[11px]">Quotes</span>
+    </a>
+    <button type="button" onclick="BuildEstimateApp.toggleMobileSidebar(true)" class="flex flex-col items-center justify-center min-w-[56px] min-h-[48px] text-[#C9C4BC] font-semibold" aria-label="More sections">
+      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      <span class="text-[11px]">More</span>
     </button>
-    <button onclick="switchTab('framing')" class="mobile-tab-btn flex flex-col items-center p-1 text-slate-500 font-medium transition" data-target="framing">
-      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 5a1 1 0 011-1h14a1 1 0 011 1v2a1 1 0 01-1 1H5a1 1 0 01-1-1V5zM4 13a1 1 0 011-1h6a1 1 0 011 1v6a1 1 0 01-1 1H5a1 1 0 01-1-1v-6zM16 13a1 1 0 011-1h2a1 1 0 011 1v6a1 1 0 01-1 1h-2a1 1 0 01-1-1v-6z"/></svg>
-      <span class="text-[10px]" data-i18n="nav_framing">Walls</span>
-    </button>
-    <button onclick="switchTab('paint')" class="mobile-tab-btn flex flex-col items-center p-1 text-slate-500 font-medium transition" data-target="paint">
-      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4 5 5 0 011.66-3.8 9.94 9.94 0 016.34-2.2 9.94 9.94 0 016.34 2.2A5 5 0 0119 17a4 4 0 01-4 4H7z"/></svg>
-      <span class="text-[10px]" data-i18n="nav_paint">Paint</span>
-    </button>
-    <button onclick="switchTab('bid')" class="mobile-tab-btn flex flex-col items-center p-1 text-slate-500 font-medium transition" data-target="bid">
-      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
-      <span class="text-[10px]" data-i18n="nav_bid">Bid</span>
-    </button>
-    <button onclick="switchTab('history')" class="mobile-tab-btn flex flex-col items-center p-1 text-slate-500 font-medium transition" data-target="history">
-      <svg class="w-5 h-5 mb-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-      <span class="text-[10px]" data-i18n="nav_history">History</span>
-    </button>
-  </div>
+  </nav>
 
 
   <!-- 1-PAGE OFFICIAL CONTRACTOR BID PROPOSAL PDF TEMPLATE (Strictly Print Only) -->
@@ -5238,7 +5217,7 @@
     // PWA Service Worker Registration
     if ('serviceWorker' in navigator && location.protocol.indexOf('http') === 0) {
       window.addEventListener('load', () => {
-        navigator.serviceWorker.register('./sw.js?v=13').then(reg => {
+        navigator.serviceWorker.register('./sw.js?v=14').then(reg => {
           console.log('Plinthwise service worker registered with scope:', reg.scope);
         }).catch(err => {
           console.log('SW registration failed:', err);

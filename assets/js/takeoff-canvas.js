@@ -30,7 +30,7 @@
     
     // Completed measurements list
     measurements: [
-      { id: 'm-01', name: 'Main Foundation Slab', type: 'area', color: '#2563EB', valueSqFt: 1200, valueSqM: 111.48, points: [] },
+      { id: 'm-01', name: 'Main Foundation Slab', type: 'area', color: '#1B1B1B', valueSqFt: 1200, valueSqM: 111.48, points: [] },
       { id: 'm-02', name: 'Exterior 2x6 Framing Perimeter', type: 'linear', color: '#EA580C', valueLF: 140, valueM: 42.67, points: [] },
       { id: 'm-03', name: 'Interior Partition Walls', type: 'linear', color: '#16A34A', valueLF: 95, valueM: 28.96, points: [] },
       { id: 'm-04', name: 'Structural Column Footings', type: 'count', color: '#7C3AED', count: 6, points: [] }
@@ -261,7 +261,7 @@
           id: 'm-' + Date.now(),
           name: name,
           type: 'area',
-          color: '#2563EB',
+          color: '#1B1B1B',
           valueSqFt: Math.round(realAreaSqFt * 10) / 10,
           valueSqM: Math.round(realAreaSqM * 10) / 10,
           points: [...this.activePoints]
@@ -438,7 +438,7 @@
       }
 
       // Exterior Walls (White double line)
-      ctx.strokeStyle = '#E2E8F0';
+      ctx.strokeStyle = '#DDD8CF';
       ctx.lineWidth = 4;
       ctx.strokeRect(100, 100, 750, 450);
 
