@@ -3,26 +3,26 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>BuildEstimate Pro 2.0 - Universal Construction Takeoff, BOQ & Cost Estimator</title>
+  <title>Plinthwise - Universal Construction Takeoff, BOQ & Cost Estimator</title>
   
   <!-- Meta & SEO Tags -->
   <meta name="description" content="Universal Construction Material Takeoff, Quantity Surveying, BOQ and Contractor Bid Management Platform. Measure accurately with regional civil engineering standards. 100% Offline PWA.">
   <meta name="keywords" content="construction calculator, concrete mix ratio 1:2:4, 1.54 dry factor, concrete takeoff, drywall calculator, framing calculator, contractor bid proposal, civil engineering takeoff, bill of quantities, BOQ builder, GCC metric construction">
   <meta name="author" content="Shahid Akram">
-  <meta name="theme-color" content="#14213D">
+  <meta name="theme-color" content="#1B1B1B">
   <link rel="canonical" href="https://heyshahid.github.io/buildestimate-app/">
 
   <!-- Open Graph / Facebook / WhatsApp -->
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heyshahid.github.io/buildestimate-app/">
-  <meta property="og:title" content="BuildEstimate Pro 2.0 - Universal Construction Takeoff, BOQ & Cost Estimator">
+  <meta property="og:title" content="Plinthwise - Universal Construction Takeoff, BOQ & Cost Estimator">
   <meta property="og:description" content="Universal Construction Material Takeoff, Quantity Surveying, BOQ and Contractor Bid Management Platform. Measure Accurately. Estimate Confidently. Build Smarter.">
   <meta property="og:image" content="https://heyshahid.github.io/buildestimate-app/assets/images/construction_hero.jpg">
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:url" content="https://heyshahid.github.io/buildestimate-app/">
-  <meta name="twitter:title" content="BuildEstimate Pro 2.0 - Universal Construction Takeoff, BOQ & Cost Estimator">
+  <meta name="twitter:title" content="Plinthwise - Universal Construction Takeoff, BOQ & Cost Estimator">
   <meta name="twitter:description" content="Universal Construction Material Takeoff, Quantity Surveying, BOQ and Contractor Bid Management Platform. 100% Offline PWA.">
   <meta name="twitter:image" content="https://heyshahid.github.io/buildestimate-app/assets/images/construction_hero.jpg">
   
@@ -46,7 +46,7 @@
   {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "BuildEstimate Pro",
+    "name": "Plinthwise",
     "operatingSystem": "All",
     "applicationCategory": "BusinessApplication",
     "offers": {
@@ -62,29 +62,22 @@
   }
   </script>
 
-  <!-- Tailwind CSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Tailwind CSS (built locally: npm run build:css) -->
+  <link rel="stylesheet" href="./assets/css/app.css">
   <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', 'Poppins', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#fffbeb',
-              100: '#fef3c7',
-              400: '#fbbf24',
-              500: '#f59e0b', // Safety Amber
-              600: '#d97706',
-              700: '#b45309',
-            }
-          }
-        }
-      }
-    }
+    // Safe output helpers. Any user or imported text must pass through escHTML before going into innerHTML.
+    window.escHTML = function (v) {
+      if (v === null || v === undefined) return '';
+      return String(v).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+    };
+    // IDs end up inside onclick="fn('id')", so only plain id characters are allowed.
+    window.safeId = function (v) { return String(v === null || v === undefined ? '' : v).replace(/[^A-Za-z0-9_-]/g, ''); };
+    // CSV cell: quoted, and protected against spreadsheet formula injection.
+    window.csvCell = function (v) {
+      var t = String(v === null || v === undefined ? '' : v);
+      if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+      return '"' + t.replace(/"/g, '""') + '"';
+    };
   </script>
   
   <style>
@@ -233,12 +226,12 @@
         <!-- App Logo & Branding -->
         <div class="h-16 flex items-center px-6 border-b border-[#E2E8F0] shrink-0 bg-white">
           <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard')" class="flex items-center space-x-3 group">
-            <div class="w-9 h-9 rounded-xl bg-[#14213D] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:bg-[#2563EB] transition-colors">
-              BE
+            <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm shadow-sm group-hover:bg-[#2563EB] transition-colors">
+              <svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg>
             </div>
             <div>
-              <span class="block font-black text-sm text-[#14213D] tracking-tight leading-tight">BuildEstimate<span class="text-[#2563EB]">Pro</span></span>
-              <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">v2.5 Universal</span>
+              <span class="block font-black text-sm text-[#14213D] tracking-tight leading-tight">Plinthwise</span>
+              <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Estimates &amp; quotes</span>
             </div>
           </a>
         </div>
@@ -335,10 +328,10 @@
           <!-- Mobile Drawer Header -->
           <div class="h-16 flex items-center justify-between px-5 border-b border-[#E2E8F0] shrink-0 bg-white">
             <a href="#dashboard" onclick="BuildEstimateApp.switchView('dashboard'); BuildEstimateApp.toggleMobileSidebar(false);" class="flex items-center space-x-3">
-              <div class="w-9 h-9 rounded-xl bg-[#14213D] flex items-center justify-center text-white font-black text-sm">BE</div>
+              <div class="w-9 h-9 rounded-md bg-[#1B1B1B] flex items-center justify-center text-white font-black text-sm"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
               <div>
-                <span class="block font-black text-sm text-[#14213D] leading-tight">BuildEstimate<span class="text-[#2563EB]">Pro</span></span>
-                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">v2.5 Universal</span>
+                <span class="block font-black text-sm text-[#14213D] leading-tight">Plinthwise</span>
+                <span class="text-[10px] font-semibold text-slate-500 uppercase tracking-wider">Estimates &amp; quotes</span>
               </div>
             </a>
             <button onclick="BuildEstimateApp.toggleMobileSidebar(false)" class="p-2 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
@@ -439,7 +432,7 @@
           
           <div>
             <h1 id="headerPageTitle" class="text-base font-bold text-slate-900 leading-tight">Executive Dashboard</h1>
-            <p class="text-[11px] text-slate-500 hidden sm:block">BuildEstimate Pro · Civil Engineering & Quantity Surveying</p>
+            <p class="text-[11px] text-slate-500 hidden sm:block">Plinthwise · Civil Engineering & Quantity Surveying</p>
           </div>
         </div>
 
@@ -462,7 +455,7 @@
               <svg class="w-3.5 h-3.5 text-white" fill="currentColor" viewBox="0 0 24 24"><path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z"/></svg>
               <span>Follow @heyshahid</span>
             </a>
-            <a href="https://github.com/heyshahid/buildestimate-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition shadow-2xs" title="Star BuildEstimate Pro on GitHub">
+            <a href="https://github.com/heyshahid/buildestimate-app" target="_blank" rel="noopener noreferrer" class="inline-flex items-center space-x-1.5 px-2.5 py-1.5 rounded-lg bg-amber-50 hover:bg-amber-100 text-amber-900 border border-amber-300 text-xs font-bold transition shadow-2xs" title="Star Plinthwise on GitHub">
               <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 24 24"><path d="M12 .587l3.668 7.431 8.2 1.192-5.934 5.784 1.399 8.169-7.333-3.856-7.333 3.856 1.399-8.169-5.934-5.784 8.2-1.192zm0 5.702l-2.232 4.522-4.991.725 3.612 3.521-.852 4.972 4.463-2.347 4.463 2.347-.852-4.972 3.612-3.521-4.991-.725z"/></svg>
               <span>Star</span>
             </a>
@@ -2152,7 +2145,7 @@
             <span class="text-base leading-none">🛡️</span>
             <div>
               <span class="font-bold">Verified Local Contractor Directory:</span>
-              BuildEstimate Pro does not invent or connect to unverified third-party websites. All supplier records, telephone contacts, delivery zones, and credit terms are stored securely and privately on your device. Sample cards are explicitly marked as templates.
+              Plinthwise does not invent or connect to unverified third-party websites. All supplier records, telephone contacts, delivery zones, and credit terms are stored securely and privately on your device. Sample cards are explicitly marked as templates.
             </div>
           </div>
 
@@ -2234,7 +2227,7 @@
                 Margin on Price: Price = Cost / (1 - Margin%)<br>
                 Example: 20% Margin on $10,000 cost = $12,500 (Profit: $2,500)
               </p>
-              <p class="text-xs text-slate-500">A 20% markup yields only a 16.67% true margin. BuildEstimate Pro allows toggling both to protect contractor margins.</p>
+              <p class="text-xs text-slate-500">A 20% markup yields only a 16.67% true margin. Plinthwise allows toggling both to protect contractor margins.</p>
             </div>
           </div>
         </div>
@@ -2401,7 +2394,7 @@
                   <svg class="w-4 h-4 text-slate-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"/></svg>
                   <span>Restore from Backup File</span>
                 </span>
-                <span class="block text-[11px] text-slate-500 mt-1">Select a previously saved BuildEstimate JSON backup file to restore.</span>
+                <span class="block text-[11px] text-slate-500 mt-1">Select a previously saved Plinthwise JSON backup file to restore.</span>
                 <input type="file" accept=".json,application/json" onchange="const f = this.files[0]; if(f){ const r = new FileReader(); r.onload = (e) => BuildEstimateStorage.restoreFromBackup(e.target.result); r.readAsText(f); }" class="hidden">
               </label>
             </div>
@@ -2761,7 +2754,7 @@
     <div class="flex justify-between items-start border-b-2 border-black pb-2 mb-3">
       <div>
         <h1 class="text-lg font-black uppercase tracking-tight text-black" data-i18n="pdf_header_title">Project Estimate & Bid Proposal</h1>
-        <p class="text-[11px] text-gray-700">BuildEstimate Pro · Universal Civil Engineering & Quantity Surveying</p>
+        <p class="text-[11px] text-gray-700">Plinthwise · Universal Civil Engineering & Quantity Surveying</p>
         <p id="printStandardLine" class="text-[10px] text-gray-500 font-medium">Standard: North America (ACI 318) · Imperial Units</p>
       </div>
       <div class="text-right text-[11px] text-gray-800">
@@ -5151,8 +5144,8 @@
         return `
           <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
             <div>
-              <h4 class="font-bold text-slate-900 text-base">${item.projectName || 'Untitled Project'}</h4>
-              <p class="text-xs text-slate-500">Client: ${item.clientName || 'General Client'} · ${new Date(item.date).toLocaleDateString()}</p>
+              <h4 class="font-bold text-slate-900 text-base">${escHTML(item.projectName || 'Untitled Project')}</h4>
+              <p class="text-xs text-slate-500">Client: ${escHTML(item.clientName || 'General Client')} · ${new Date(item.date).toLocaleDateString()}</p>
             </div>
             <div class="flex items-center space-x-3">
               <span class="text-lg font-extrabold text-blue-600">${formattedPrice}</span>
@@ -5183,7 +5176,7 @@
     if ('serviceWorker' in navigator) {
       window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js?v=12').then(reg => {
-          console.log('BuildEstimate Service Worker registered with scope:', reg.scope);
+          console.log('Plinthwise service worker registered with scope:', reg.scope);
         }).catch(err => {
           console.log('SW registration failed:', err);
         });
@@ -5242,14 +5235,14 @@
   <div id="installModal" class="no-print fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs hidden items-center justify-center p-4">
     <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-200 transform transition-all text-slate-800">
       <div class="flex items-center space-x-3 mb-4">
-        <img src="icons/logo.png" class="w-12 h-12 rounded-xl bg-amber-500/10 p-0.5 border border-amber-500/20 shadow-md" alt="BuildEstimate Pro">
+        <img src="icons/logo.png" class="w-12 h-12 rounded-xl bg-amber-500/10 p-0.5 border border-amber-500/20 shadow-md" alt="Plinthwise">
         <div>
-          <h3 class="font-extrabold text-base text-slate-900">Install BuildEstimate Pro</h3>
+          <h3 class="font-extrabold text-base text-slate-900">Install Plinthwise</h3>
           <p class="text-xs text-slate-500">Universal Construction Suite · Offline Capable</p>
         </div>
       </div>
       <div class="space-y-2.5 text-xs text-slate-600 bg-slate-50 p-4 rounded-xl border border-slate-200/80 mb-5">
-        <p><strong>Desktop (Chrome & Edge):</strong> Click the <em>Install</em> icon in your browser address bar (top-right), or open Chrome/Edge menu (...) &gt; <em>"Install BuildEstimate Pro"</em> to install as a standalone desktop app.</p>
+        <p><strong>Desktop (Chrome & Edge):</strong> Click the <em>Install</em> icon in your browser address bar (top-right), or open Chrome/Edge menu (...) &gt; <em>"Install Plinthwise"</em> to install as a standalone desktop app.</p>
         <p><strong>Android:</strong> Tap the 3 dots in Chrome &gt; select <em>"Add to Home screen"</em> or <em>"Install app"</em>.</p>
         <p><strong>iPhone / iPad (Safari):</strong> Tap the <em>Share</em> button at the bottom of Safari &gt; select <em>"Add to Home Screen"</em>.</p>
       </div>
@@ -5259,7 +5252,7 @@
     </div>
   </div>
 
-  <!-- BuildEstimate Pro 2.0 Modular Architecture Scripts -->
+  <!-- Plinthwise Modular Architecture Scripts -->
   <script src="assets/js/engine.js"></script>
   <script src="assets/js/storage.js"></script>
   <script src="assets/js/boq.js"></script>

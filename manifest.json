@@ -1,13 +1,13 @@
 {
-  "name": "BuildEstimate Pro - Universal Construction Takeoff & BOQ Platform",
-  "short_name": "BuildEstimate Pro",
+  "name": "Plinthwise: Construction Estimates, BOQ and Quotations",
+  "short_name": "Plinthwise",
   "description": "Universal Construction Material Takeoff, Quantity Surveying, BOQ and Contractor Bid Management Platform.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
-  "background_color": "#14213D",
-  "theme_color": "#14213D",
+  "background_color": "#1B1B1B",
+  "theme_color": "#1B1B1B",
   "icons": [
     {
       "src": "icons/icon-192.png",
@@ -22,5 +22,9 @@
       "purpose": "any maskable"
     }
   ],
-  "categories": ["business", "productivity", "utilities"]
+  "categories": [
+    "business",
+    "productivity",
+    "utilities"
+  ]
 }

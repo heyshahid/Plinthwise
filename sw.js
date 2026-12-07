@@ -1,8 +1,9 @@
-const CACHE_NAME = 'buildestimate-v2.2';
+const CACHE_NAME = 'plinthwise-v2.6';
 const ASSETS_TO_CACHE = [
   './',
   './index.html',
   './manifest.json',
+  './assets/css/app.css',
   './favicon.ico',
   './icons/icon-192.png',
   './icons/logo.png',

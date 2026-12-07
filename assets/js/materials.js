@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - Material Library, Labour/Equipment & Unit Converter
+ * Plinthwise - Material Library, Labour/Equipment & Unit Converter
  * 
  * Provides standard civil engineering material databases, live unit conversion,
  * crew rates, equipment rates, and price book exports.
@@ -149,35 +149,35 @@
         return `
           <tr class="hover:bg-blue-50/30 transition border-b border-slate-100 group">
             <td class="py-3 px-4 font-mono font-bold text-slate-700 text-xs">
-              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">${m.code || 'MAT'}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-100 border border-slate-200">${escHTML(m.code || 'MAT')}</span>
             </td>
             <td class="py-3 px-4">
-              <span class="block font-bold text-slate-900 text-xs">${m.name}</span>
-              <span class="text-[10px] text-slate-500 font-semibold">${m.spec || ''}</span>
+              <span class="block font-bold text-slate-900 text-xs">${escHTML(m.name)}</span>
+              <span class="text-[10px] text-slate-500 font-semibold">${escHTML(m.spec || '')}</span>
             </td>
             <td class="py-3 px-4">
-              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${catBadge}">${m.category}</span>
+              <span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded border ${catBadge}">${escHTML(m.category)}</span>
             </td>
             <td class="py-3 px-4 text-xs font-semibold text-slate-600">
-              per <span class="font-bold text-slate-800">${m.unit}</span>
+              per <span class="font-bold text-slate-800">${escHTML(m.unit)}</span>
             </td>
             <td class="py-3 px-4 text-right">
               <div class="inline-flex items-center space-x-1">
                 <span class="text-xs font-bold text-slate-500">$</span>
-                <input type="number" step="0.01" value="${m.price.toFixed(2)}" onchange="BuildEstimateMaterials.updatePrice('${m.id}', this.value)" class="w-20 text-xs font-extrabold text-slate-900 text-right bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-300 focus:border-blue-500 rounded px-1.5 py-0.5 focus:outline-none transition">
+                <input type="number" step="0.01" value="${m.price.toFixed(2)}" onchange="BuildEstimateMaterials.updatePrice('${safeId(m.id)}', this.value)" class="w-20 text-xs font-extrabold text-slate-900 text-right bg-transparent hover:bg-white focus:bg-white border border-transparent hover:border-slate-300 focus:border-blue-500 rounded px-1.5 py-0.5 focus:outline-none transition">
               </div>
             </td>
             <td class="py-3 px-4 text-center text-xs font-semibold text-slate-600">
               ${m.waste}%
             </td>
             <td class="py-3 px-4 text-xs text-slate-500 truncate max-w-[150px]">
-              ${m.supplier || 'Standard Distributor'}
+              ${escHTML(m.supplier || 'Standard Distributor')}
             </td>
             <td class="py-3 px-4 text-right space-x-1 shrink-0">
-              <button onclick="BuildEstimateMaterials.openEditModal('${m.id}')" title="Edit Material" class="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition">
+              <button onclick="BuildEstimateMaterials.openEditModal('${safeId(m.id)}')" title="Edit Material" class="p-1 rounded text-slate-400 hover:text-blue-600 hover:bg-blue-50 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
               </button>
-              <button onclick="BuildEstimateMaterials.deleteMaterial('${m.id}')" title="Delete Material" class="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+              <button onclick="BuildEstimateMaterials.deleteMaterial('${safeId(m.id)}')" title="Delete Material" class="p-1 rounded text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                 <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
               </button>
             </td>
@@ -354,8 +354,8 @@
       if (crewTable) {
         crewTable.innerHTML = CREW_BENCHMARKS.map(c => `
           <tr class="hover:bg-slate-50 transition border-b border-slate-100 text-xs">
-            <td class="py-3 px-4 font-bold text-slate-900">${c.title}</td>
-            <td class="py-3 px-4 text-slate-500 font-semibold">${c.trade}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${escHTML(c.title)}</td>
+            <td class="py-3 px-4 text-slate-500 font-semibold">${escHTML(c.trade)}</td>
             <td class="py-3 px-4 text-right font-semibold text-slate-700">$${c.baseRate.toFixed(2)}/hr</td>
             <td class="py-3 px-4 text-center text-slate-500 font-semibold">+${c.burdenPct}%</td>
             <td class="py-3 px-4 text-right font-extrabold text-blue-600">$${c.billableRate.toFixed(2)}/hr</td>
@@ -367,10 +367,10 @@
       if (equipTable) {
         equipTable.innerHTML = EQUIPMENT_BENCHMARKS.map(e => `
           <tr class="hover:bg-slate-50 transition border-b border-slate-100 text-xs">
-            <td class="py-3 px-4 font-bold text-slate-900">${e.name}</td>
+            <td class="py-3 px-4 font-bold text-slate-900">${escHTML(e.name)}</td>
             <td class="py-3 px-4 text-right font-extrabold text-slate-900">$${e.daily.toFixed(2)}</td>
             <td class="py-3 px-4 text-right font-semibold text-slate-700">$${e.weekly.toFixed(2)}</td>
-            <td class="py-3 px-4 text-center font-semibold text-slate-600">${e.unit}</td>
+            <td class="py-3 px-4 text-center font-semibold text-slate-600">${escHTML(e.unit)}</td>
             <td class="py-3 px-4 text-center">
               <span class="px-2 py-0.5 rounded text-[10px] font-bold ${e.operatorIncluded ? 'bg-emerald-100 text-emerald-800' : 'bg-slate-100 text-slate-600'}">
                 ${e.operatorIncluded ? 'Operator Included' : 'Bare Rental'}
@@ -385,13 +385,13 @@
       let csv = 'Code,Name,Category,Specification,Unit,Price,Currency,WastePercent,Supplier\n';
       this.materials.forEach(m => {
         const row = [
-          `"${m.code || ''}"`,
+          `"${escHTML(m.code || '')}"`,
           `"${(m.name || '').replace(/"/g, '""')}"`,
-          `"${m.category || ''}"`,
+          `"${escHTML(m.category || '')}"`,
           `"${(m.spec || '').replace(/"/g, '""')}"`,
-          `"${m.unit || ''}"`,
+          `"${escHTML(m.unit || '')}"`,
           m.price,
-          `"${m.currency || 'USD'}"`,
+          `"${escHTML(m.currency || 'USD')}"`,
           m.waste,
           `"${(m.supplier || '').replace(/"/g, '""')}"`
         ];

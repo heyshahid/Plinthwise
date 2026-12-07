@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - Digital Blueprint & Drawing Takeoff Canvas Engine
+ * Plinthwise - Digital Blueprint & Drawing Takeoff Canvas Engine
  * 
  * Provides interactive CAD/PDF plan measurement, scale calibration,
  * polygon area calculation, polyline wall run takeoff, and direct integration
@@ -348,7 +348,7 @@
           const cy = m.points.reduce((s, p) => s + p.y, 0) / m.points.length;
           ctx.fillStyle = '#FFFFFF';
           ctx.font = `bold ${12 / this.zoom}px sans-serif`;
-          ctx.fillText(`${m.name}: ${m.valueSqFt} SF`, cx - 30, cy);
+          ctx.fillText(`${escHTML(m.name)}: ${m.valueSqFt} SF`, cx - 30, cy);
         } else if (m.type === 'linear' && m.points && m.points.length > 1) {
           ctx.beginPath();
           ctx.moveTo(m.points[0].x, m.points[0].y);
@@ -528,7 +528,7 @@
             <button onclick="BuildEstimateDrawing.pushToConcrete(${m.valueSqFt})" title="Send Area to Concrete Slab Calculator" class="px-2 py-0.5 rounded bg-blue-50 text-blue-700 hover:bg-blue-100 text-[10px] font-bold border border-blue-200 transition">
               → Concrete Slab
             </button>
-            <button onclick="BuildEstimateDrawing.pushToBOQ('${m.name}', ${m.valueSqFt}, 'SF', 18.50)" title="Add to BOQ" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200 transition">
+            <button onclick="BuildEstimateDrawing.pushToBOQ('${escHTML(m.name)}', ${m.valueSqFt}, 'SF', 18.50)" title="Add to BOQ" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200 transition">
               + BOQ
             </button>
           `;
@@ -538,14 +538,14 @@
             <button onclick="BuildEstimateDrawing.pushToFraming(${m.valueLF})" title="Send Length to Wall Framing" class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 hover:bg-amber-100 text-[10px] font-bold border border-amber-200 transition">
               → Wall Framing
             </button>
-            <button onclick="BuildEstimateDrawing.pushToBOQ('${m.name}', ${m.valueLF}, 'LF', 12.80)" title="Add to BOQ" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200 transition">
+            <button onclick="BuildEstimateDrawing.pushToBOQ('${escHTML(m.name)}', ${m.valueLF}, 'LF', 12.80)" title="Add to BOQ" class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 hover:bg-emerald-100 text-[10px] font-bold border border-emerald-200 transition">
               + BOQ
             </button>
           `;
         } else if (m.type === 'count') {
           valueDisplay = `<span class="font-bold text-slate-900">${m.count || 1} Count</span>`;
           pushActions = `
-            <button onclick="BuildEstimateDrawing.pushToBOQ('${m.name}', ${m.count || 1}, 'EA', 145.00)" title="Add to BOQ" class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 hover:bg-purple-100 text-[10px] font-bold border border-purple-200 transition">
+            <button onclick="BuildEstimateDrawing.pushToBOQ('${escHTML(m.name)}', ${m.count || 1}, 'EA', 145.00)" title="Add to BOQ" class="px-2 py-0.5 rounded bg-purple-50 text-purple-700 hover:bg-purple-100 text-[10px] font-bold border border-purple-200 transition">
               + BOQ Item
             </button>
           `;
@@ -554,14 +554,14 @@
         return `
           <tr class="hover:bg-slate-50 transition border-b border-slate-100 text-xs">
             <td class="py-2.5 px-3 flex items-center space-x-2">
-              <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${m.color}"></span>
-              <span class="font-bold text-slate-800">${m.name}</span>
+              <span class="w-3 h-3 rounded-full shrink-0" style="background-color: ${escHTML(m.color)}"></span>
+              <span class="font-bold text-slate-800">${escHTML(m.name)}</span>
             </td>
-            <td class="py-2.5 px-3 uppercase text-[10px] font-bold text-slate-500">${m.type}</td>
+            <td class="py-2.5 px-3 uppercase text-[10px] font-bold text-slate-500">${escHTML(m.type)}</td>
             <td class="py-2.5 px-3">${valueDisplay}</td>
             <td class="py-2.5 px-3 space-x-1">${pushActions}</td>
             <td class="py-2.5 px-3 text-right">
-              <button onclick="BuildEstimateDrawing.deleteMeasurement('${m.id}')" title="Delete Measurement" class="text-slate-400 hover:text-rose-600 transition">
+              <button onclick="BuildEstimateDrawing.deleteMeasurement('${safeId(m.id)}')" title="Delete Measurement" class="text-slate-400 hover:text-rose-600 transition">
                 <svg class="w-4 h-4 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
               </button>
             </td>
@@ -619,7 +619,7 @@
         id: 'boq-takeoff-' + Date.now(),
         itemNo: '00.99',
         section: 'Takeoff Measurement',
-        description: `Plan Takeoff: ${desc}`,
+        description: `Plan Takeoff: ${escHTML(desc)}`,
         qty: qty,
         unit: unit,
         matRate: defaultRate * 0.65,
@@ -637,7 +637,7 @@
     exportMeasurementsCsv: function () {
       let csv = 'Measurement Name,Type,Square Feet,Square Meters,Linear Feet,Linear Meters,Count\n';
       this.measurements.forEach(m => {
-        csv += `"${m.name}","${m.type}",${m.valueSqFt || ''},${m.valueSqM || ''},${m.valueLF || ''},${m.valueM || ''},${m.count || ''}\n`;
+        csv += `${csvCell(m.name)},${csvCell(m.type)},${m.valueSqFt || ''},${m.valueSqM || ''},${m.valueLF || ''},${m.valueM || ''},${m.count || ''}\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

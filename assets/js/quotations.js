@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - Contractor Quotation, Proposal & Tender Studio
+ * Plinthwise - Contractor Quotation, Proposal & Tender Studio
  * 
  * Generates professional client proposals, detailed CSI itemized tenders,
  * and milestone payment contracts with full print/PDF formatting.
@@ -105,16 +105,16 @@
             <div class="flex justify-between items-start border-b-2 border-slate-900 pb-6 mb-8">
               <div>
                 <div class="flex items-center space-x-2">
-                  <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-sm">BE</div>
-                  <h1 class="text-2xl font-black tracking-tight text-slate-900">${settings.companyName}</h1>
+                  <div class="w-8 h-8 rounded-lg bg-blue-600 flex items-center justify-center text-white font-black text-sm"><svg width="22" height="22" viewBox="0 0 64 64" aria-hidden="true"><rect x="4" y="44" width="56" height="12" fill="#FFCC00"/><rect x="14" y="28" width="36" height="12" fill="#F7F5F0"/><rect x="24" y="12" width="16" height="12" fill="#F7F5F0"/></svg></div>
+                  <h1 class="text-2xl font-black tracking-tight text-slate-900">${escHTML(settings.companyName)}</h1>
                 </div>
-                <p class="text-xs text-slate-500 mt-1">${settings.companyAddress}</p>
-                <p class="text-xs text-slate-500">${settings.companyPhone} · ${settings.companyEmail}</p>
-                <p class="text-[11px] font-mono font-semibold text-slate-400 mt-0.5">License: ${settings.taxRegistrationNumber}</p>
+                <p class="text-xs text-slate-500 mt-1">${escHTML(settings.companyAddress)}</p>
+                <p class="text-xs text-slate-500">${escHTML(settings.companyPhone)} · ${escHTML(settings.companyEmail)}</p>
+                <p class="text-[11px] font-mono font-semibold text-slate-400 mt-0.5">License: ${escHTML(settings.taxRegistrationNumber)}</p>
               </div>
               <div class="text-right">
                 <span class="inline-block px-3 py-1 bg-blue-50 text-blue-700 font-black text-xs uppercase tracking-wider rounded-md border border-blue-200">Official Client Bid</span>
-                <p class="text-xs font-mono font-bold text-slate-800 mt-2">BID REF: ${activeProj.ref || 'BE-2026-0842'}</p>
+                <p class="text-xs font-mono font-bold text-slate-800 mt-2">BID REF: ${escHTML(activeProj.ref || 'BE-2026-0842')}</p>
                 <p class="text-xs text-slate-500">Date: ${todayStr}</p>
                 <p class="text-xs text-slate-500">Valid Until: ${expiryDate}</p>
               </div>
@@ -124,15 +124,15 @@
             <div class="grid grid-cols-2 gap-6 p-4 rounded-xl bg-slate-50 border border-slate-200/80 mb-8 text-xs">
               <div>
                 <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">PROPOSAL PREPARED FOR</span>
-                <p class="font-extrabold text-sm text-slate-900">${activeProj.clientName || 'Valued Client'}</p>
-                <p class="text-slate-600 mt-0.5">${activeProj.clientContact || 'Direct Contact'}</p>
-                <p class="text-slate-500 mt-0.5">Project Scope: ${activeProj.name}</p>
+                <p class="font-extrabold text-sm text-slate-900">${escHTML(activeProj.clientName || 'Valued Client')}</p>
+                <p class="text-slate-600 mt-0.5">${escHTML(activeProj.clientContact || 'Direct Contact')}</p>
+                <p class="text-slate-500 mt-0.5">Project Scope: ${escHTML(activeProj.name)}</p>
               </div>
               <div>
                 <span class="block text-[10px] font-bold text-slate-400 uppercase tracking-wider mb-1">JOBSITE & TECHNICAL SPECS</span>
-                <p class="font-bold text-slate-800">Site Location: ${activeProj.address || 'Project Jobsite'}</p>
-                <p class="text-slate-600 mt-0.5">Standard: ${activeProj.standard || 'ACI 318 / IBC Building Code'}</p>
-                <p class="text-slate-600">Estimator: ${settings.estimatorName} (${settings.estimatorTitle})</p>
+                <p class="font-bold text-slate-800">Site Location: ${escHTML(activeProj.address || 'Project Jobsite')}</p>
+                <p class="text-slate-600 mt-0.5">Standard: ${escHTML(activeProj.standard || 'ACI 318 / IBC Building Code')}</p>
+                <p class="text-slate-600">Estimator: ${escHTML(settings.estimatorName)} (${escHTML(settings.estimatorTitle)})</p>
               </div>
             </div>
 
@@ -140,7 +140,7 @@
             <div class="mb-8">
               <h3 class="text-xs font-black uppercase tracking-wider text-slate-700 mb-2">Scope of Work & Specification Inclusions</h3>
               <div class="p-4 rounded-xl border border-slate-200 text-xs text-slate-700 leading-relaxed bg-white">
-                <p class="mb-2">${activeProj.notes || 'Full construction material takeoff, site mobilization, structural concrete pour, framing carpentry, and interior finish coating.'}</p>
+                <p class="mb-2">${escHTML(activeProj.notes || 'Full construction material takeoff, site mobilization, structural concrete pour, framing carpentry, and interior finish coating.')}</p>
                 <ul class="list-disc pl-5 space-y-1 text-slate-600">
                   <li>Supply of all specified construction materials conforming to ASTM / European standards.</li>
                   <li>Skilled trade labour, safety supervision, and continuous on-site quality control.</li>
@@ -158,7 +158,7 @@
                   <tr>
                     <th class="py-2.5 px-4">Cost Category</th>
                     <th class="py-2.5 px-4">Specification & Trade Scope</th>
-                    <th class="py-2.5 px-4 text-right">Amount (${activeProj.currency || 'USD'})</th>
+                    <th class="py-2.5 px-4 text-right">Amount (${escHTML(activeProj.currency || 'USD')})</th>
                   </tr>
                 </thead>
                 <tbody class="divide-y divide-slate-100">
@@ -207,9 +207,9 @@
               <div>
                 <p class="font-bold text-slate-900">Submitted By (General Contractor):</p>
                 <div class="h-16 border-b border-dashed border-slate-300 mt-2 flex items-end pb-1 font-serif italic text-slate-500">
-                  ${settings.estimatorName}
+                  ${escHTML(settings.estimatorName)}
                 </div>
-                <p class="text-[11px] text-slate-500 mt-1">${settings.companyName} · Date: ${todayStr}</p>
+                <p class="text-[11px] text-slate-500 mt-1">${escHTML(settings.companyName)} · Date: ${todayStr}</p>
               </div>
               <div>
                 <p class="font-bold text-slate-900">Client Acceptance & Authorization:</p>
@@ -226,12 +226,12 @@
           <div class="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto print:p-0 print:border-none print:shadow-none text-slate-900 font-sans" id="printableProposalArea">
             <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-6">
               <div>
-                <h1 class="text-xl font-black text-slate-900">${settings.companyName}</h1>
+                <h1 class="text-xl font-black text-slate-900">${escHTML(settings.companyName)}</h1>
                 <p class="text-xs text-slate-500">CSI MasterFormat Detailed Tender Specification</p>
               </div>
               <div class="text-right">
-                <span class="text-xs font-mono font-bold text-slate-800">REF: ${activeProj.ref || 'BE-2026-0842'}</span>
-                <p class="text-[11px] text-slate-500">Project: ${activeProj.name}</p>
+                <span class="text-xs font-mono font-bold text-slate-800">REF: ${escHTML(activeProj.ref || 'BE-2026-0842')}</span>
+                <p class="text-[11px] text-slate-500">Project: ${escHTML(activeProj.name)}</p>
               </div>
             </div>
 
@@ -249,10 +249,10 @@
               <tbody class="divide-y divide-slate-100">
                 ${boqItems.map(it => `
                   <tr>
-                    <td class="py-2 px-3 font-mono font-bold text-slate-700">${it.itemNo || '00.00'}</td>
-                    <td class="py-2 px-3 font-semibold text-slate-800">${it.description}</td>
+                    <td class="py-2 px-3 font-mono font-bold text-slate-700">${escHTML(it.itemNo || '00.00')}</td>
+                    <td class="py-2 px-3 font-semibold text-slate-800">${escHTML(it.description)}</td>
                     <td class="py-2 px-3 text-right font-bold">${it.qty}</td>
-                    <td class="py-2 px-3 text-slate-600">${it.unit}</td>
+                    <td class="py-2 px-3 text-slate-600">${escHTML(it.unit)}</td>
                     <td class="py-2 px-3 text-right text-slate-700">${currSym}${(it.totalRate || 0).toFixed(2)}</td>
                     <td class="py-2 px-3 text-right font-black text-slate-900">${currSym}${(it.totalAmount || 0).toLocaleString('en-US', { minimumFractionDigits: 2 })}</td>
                   </tr>
@@ -275,11 +275,11 @@
           <div class="bg-white p-8 sm:p-12 rounded-2xl border border-slate-200 shadow-sm max-w-4xl mx-auto print:p-0 print:border-none print:shadow-none text-slate-900 font-sans" id="printableProposalArea">
             <div class="flex justify-between items-start border-b-2 border-slate-900 pb-4 mb-6">
               <div>
-                <h1 class="text-xl font-black text-slate-900">${settings.companyName}</h1>
+                <h1 class="text-xl font-black text-slate-900">${escHTML(settings.companyName)}</h1>
                 <p class="text-xs text-slate-500">Contractor Agreement & Milestone Draw Schedule</p>
               </div>
               <div class="text-right">
-                <span class="text-xs font-mono font-bold text-slate-800">REF: ${activeProj.ref || 'BE-2026-0842'}</span>
+                <span class="text-xs font-mono font-bold text-slate-800">REF: ${escHTML(activeProj.ref || 'BE-2026-0842')}</span>
                 <p class="text-[11px] text-slate-500">Contract Sum: ${currSym}${grandTotal.toLocaleString('en-US', { minimumFractionDigits: 2 })}</p>
               </div>
             </div>

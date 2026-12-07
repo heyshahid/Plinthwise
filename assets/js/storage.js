@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - Local-First Data Storage & Project Management Service
+ * Plinthwise - Local-First Data Storage & Project Management Service
  * 
  * Manages persistent projects, multi-tier takeoffs, material price catalogs,
  * crew rates, equipment rates, and automatically migrates legacy estimates.
@@ -429,7 +429,7 @@
     // 5. DATA OWNERSHIP: FULL WORKSPACE BACKUP & RESTORE
     createBackupPayload: function () {
       return {
-        app: 'BuildEstimate Pro',
+        app: 'Plinthwise',
         version: '2.0.0',
         exportedAt: new Date().toISOString(),
         settings: this.getSettings(),
@@ -446,7 +446,7 @@
         const jsonStr = JSON.stringify(payload, null, 2);
         const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8;' });
         const link = document.createElement('a');
-        const filename = `BuildEstimate_Workspace_Backup_${new Date().toISOString().slice(0, 10)}.json`;
+        const filename = `Plinthwise_Workspace_Backup_${new Date().toISOString().slice(0, 10)}.json`;
         link.href = URL.createObjectURL(blob);
         link.setAttribute('download', filename);
         document.body.appendChild(link);
@@ -539,7 +539,7 @@
           measurementSystem: 'imperial',
           standard: 'ACI 318 / IBC',
           status: 'completed',
-          notes: 'Automatically migrated from BuildEstimate Pro v1.0 local history.',
+          notes: 'Automatically migrated from Plinthwise v1.0 local history.',
           createdAt: new Date().toISOString(),
           updatedAt: new Date().toISOString(),
           estimates: legacyItems.map((item, idx) => ({

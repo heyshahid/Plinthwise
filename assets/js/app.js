@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - UI Controller & Application Architecture
+ * Plinthwise - UI Controller & Application Architecture
  * 
  * Manages 14-module navigation, Project Studio CRUD, Dashboard metrics,
  * Takeoff integration, and reactive state synchronization.
@@ -13,7 +13,7 @@
     activeTab: 'concrete',
 
     init: function () {
-      console.log('Initializing BuildEstimate Pro 2.0 UI Engine...');
+      console.log('Initializing Plinthwise UI Engine...');
       
       // 1. Ensure storage is initialized and legacy data migrated
       BuildEstimateStorage.migrateLegacyHistory();
@@ -131,7 +131,7 @@
           'help': 'Help, Field Manual & Formulas',
           'settings': 'Workspace & Company Settings'
         };
-        pageTitleEl.innerText = titleMap[viewName] || 'BuildEstimate Pro';
+        pageTitleEl.innerText = titleMap[viewName] || 'Plinthwise';
       }
 
       // View-specific render hooks
@@ -222,10 +222,10 @@
             <div class="flex items-center justify-between text-xs font-semibold text-slate-800 bg-blue-50 px-2.5 py-1.5 rounded-lg border border-blue-200/80 shadow-2xs">
               <div class="flex items-center space-x-1.5 min-w-0">
                 <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse shrink-0"></span>
-                <span class="truncate max-w-[150px] font-bold text-slate-900" title="${activeProj.name}">${activeProj.name}</span>
+                <span class="truncate max-w-[150px] font-bold text-slate-900" title="${escHTML(activeProj.name)}">${escHTML(activeProj.name)}</span>
               </div>
               <div class="flex items-center space-x-1 shrink-0 ml-1">
-                <span class="text-[9px] uppercase font-bold px-1 rounded bg-blue-100 text-blue-700">${activeProj.currency || 'USD'}</span>
+                <span class="text-[9px] uppercase font-bold px-1 rounded bg-blue-100 text-blue-700">${escHTML(activeProj.currency || 'USD')}</span>
                 <button onclick="BuildEstimateStorage.setActiveProjectId(null); BuildEstimateApp.renderActiveProjectBadge();" title="Exit project to Quick Mode" class="text-slate-400 hover:text-slate-600 text-xs font-bold px-1">✕</button>
               </div>
             </div>
@@ -253,7 +253,7 @@
                 <span class="w-2.5 h-2.5 rounded-full bg-blue-500 animate-pulse"></span>
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Universal Estimating Studio</span>
               </div>
-              <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">Welcome to BuildEstimate Pro</h1>
+              <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">Welcome to Plinthwise</h1>
               <p class="text-xs sm:text-sm text-slate-500">Create your own construction project to start estimating, or load the sample villa to explore.</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
@@ -275,7 +275,7 @@
                 <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Workspace</span>
               </div>
               <h1 class="text-xl sm:text-2xl font-black text-slate-900 tracking-tight mt-0.5">Construction Intelligence Dashboard</h1>
-              <p class="text-xs sm:text-sm text-slate-500">Current Project: <strong class="text-slate-800">${activeProj ? activeProj.name : 'All Projects'}</strong></p>
+              <p class="text-xs sm:text-sm text-slate-500">Current Project: <strong class="text-slate-800">${activeProj ? escHTML(activeProj.name) : 'All Projects'}</strong></p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
               <button onclick="BuildEstimateApp.openCreateProjectModal()" class="px-3.5 py-2 rounded-xl bg-blue-600 text-white text-xs font-bold hover:bg-blue-700 transition flex items-center space-x-1.5 shadow-sm">
@@ -358,13 +358,13 @@
                                 p.status === 'won' ? 'bg-blue-100 text-blue-800 border-blue-300' :
                                 p.status === 'completed' ? 'bg-purple-100 text-purple-800 border-purple-300' : 'bg-slate-100 text-slate-700 border-slate-300';
             return `
-              <div class="flex items-center justify-between p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-xs transition cursor-pointer" onclick="BuildEstimateApp.selectAndOpenProject('${p.id}')">
+              <div class="flex items-center justify-between p-3.5 bg-white rounded-xl border border-slate-200 hover:border-blue-300 hover:shadow-xs transition cursor-pointer" onclick="BuildEstimateApp.selectAndOpenProject('${safeId(p.id)}')">
                 <div class="min-w-0 pr-3">
                   <div class="flex items-center space-x-2">
-                    <span class="font-bold text-sm text-slate-900 truncate">${p.name}</span>
-                    <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${statusColor}">${p.status}</span>
+                    <span class="font-bold text-sm text-slate-900 truncate">${escHTML(p.name)}</span>
+                    <span class="text-[10px] font-bold uppercase px-1.5 py-0.5 rounded border ${statusColor}">${escHTML(p.status)}</span>
                   </div>
-                  <p class="text-xs text-slate-500 mt-0.5">${p.clientName} · ${p.projectType || 'General'} · ${(p.estimates || []).length} Takeoffs</p>
+                  <p class="text-xs text-slate-500 mt-0.5">${escHTML(p.clientName)} · ${escHTML(p.projectType || 'General')} · ${(p.estimates || []).length} Takeoffs</p>
                 </div>
                 <div class="text-right shrink-0">
                   <span class="block text-sm font-extrabold text-slate-900">${value}</span>
@@ -476,18 +476,18 @@
             <div>
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center space-x-1.5">
-                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold border border-slate-200">${p.ref || 'PROJ'}</span>
+                  <span class="text-[10px] font-mono px-2 py-0.5 rounded bg-slate-100 text-slate-600 font-semibold border border-slate-200">${escHTML(p.ref || 'PROJ')}</span>
                   ${p.isDemo ? '<span class="text-[10px] font-bold uppercase px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300">Sample Demo</span>' : ''}
                 </div>
-                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full border ${statusColors[p.status] || 'bg-slate-100 text-slate-700 border-slate-200'}">${p.status}</span>
+                <span class="text-[11px] font-bold uppercase px-2 py-0.5 rounded-full border ${statusColors[p.status] || 'bg-slate-100 text-slate-700 border-slate-200'}">${escHTML(p.status)}</span>
               </div>
-              <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-1" title="${p.name}">${p.name}</h3>
+              <h3 class="text-base font-bold text-slate-900 leading-snug line-clamp-1" title="${escHTML(p.name)}">${escHTML(p.name)}</h3>
               <p class="text-xs text-slate-500 mt-0.5 flex items-center space-x-1">
-                <span>👤 ${p.clientName || 'Direct Client'}</span>
+                <span>👤 ${escHTML(p.clientName || 'Direct Client')}</span>
                 <span>•</span>
-                <span>${p.projectType || 'General'}</span>
+                <span>${escHTML(p.projectType || 'General')}</span>
               </p>
-              ${p.address ? `<p class="text-[11px] text-slate-400 mt-1 truncate">📍 ${p.address}</p>` : ''}
+              ${p.address ? `<p class="text-[11px] text-slate-400 mt-1 truncate">📍 ${escHTML(p.address)}</p>` : ''}
               
               <div class="grid grid-cols-3 gap-2 mt-4 pt-3 border-t border-slate-100 text-center">
                 <div class="bg-slate-50 p-2 rounded-lg">
@@ -506,21 +506,21 @@
             </div>
 
             <div class="mt-5 pt-3 border-t border-slate-100 flex items-center justify-between">
-              <button onclick="BuildEstimateApp.selectAndOpenProject('${p.id}')" class="text-xs font-bold px-3 py-1.5 rounded-lg ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-600'} transition">
+              <button onclick="BuildEstimateApp.selectAndOpenProject('${safeId(p.id)}')" class="text-xs font-bold px-3 py-1.5 rounded-lg ${isActive ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-800 hover:bg-blue-50 hover:text-blue-600'} transition">
                 ${isActive ? '✓ Active Workspace' : 'Set Active'}
               </button>
               
               <div class="flex items-center space-x-1">
-                <button onclick="BuildEstimateStorage.exportSingleProject('${p.id}')" title="Export Project JSON" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 transition">
+                <button onclick="BuildEstimateStorage.exportSingleProject('${safeId(p.id)}')" title="Export Project JSON" class="p-1.5 rounded-lg text-slate-400 hover:text-blue-600 hover:bg-slate-100 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
                 </button>
-                <button onclick="BuildEstimateApp.openEditProjectModal('${p.id}')" title="Edit Project Details" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                <button onclick="BuildEstimateApp.openEditProjectModal('${safeId(p.id)}')" title="Edit Project Details" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path></svg>
                 </button>
-                <button onclick="BuildEstimateApp.duplicateProject('${p.id}')" title="Duplicate Project" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
+                <button onclick="BuildEstimateApp.duplicateProject('${safeId(p.id)}')" title="Duplicate Project" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-100 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"></path></svg>
                 </button>
-                <button onclick="BuildEstimateApp.deleteProject('${p.id}')" title="Delete Project" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
+                <button onclick="BuildEstimateApp.deleteProject('${safeId(p.id)}')" title="Delete Project" class="p-1.5 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 transition">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg>
                 </button>
               </div>
@@ -845,8 +845,8 @@
         return `
           <tr class="hover:bg-slate-50 transition border-b border-slate-100">
             <td class="py-3.5 px-4">
-              <div class="font-bold text-slate-900">${p.name}</div>
-              <div class="text-[11px] text-slate-400">${p.clientName} · ${p.projectType || 'Residential'} · ${estCount} Takeoffs · ${boqCount} BOQ Items</div>
+              <div class="font-bold text-slate-900">${escHTML(p.name)}</div>
+              <div class="text-[11px] text-slate-400">${escHTML(p.clientName)} · ${escHTML(p.projectType || 'Residential')} · ${estCount} Takeoffs · ${boqCount} BOQ Items</div>
             </td>
             <td class="py-3.5 px-4 text-slate-600 font-medium">${dateStr}</td>
             <td class="py-3.5 px-4 text-right font-semibold text-slate-700">${totalVal > 0 ? currSym + Math.round(directCost).toLocaleString('en-US') : '—'}</td>
@@ -855,8 +855,8 @@
             <td class="py-3.5 px-4 text-right font-black text-slate-900">${totalVal > 0 ? currSym + Math.round(totalVal).toLocaleString('en-US') : 'Draft'}</td>
             <td class="py-3.5 px-4 text-center">
               <div class="inline-flex items-center space-x-1.5">
-                <button onclick="BuildEstimateApp.selectAndOpenProject('${p.id}')" title="Open Project" class="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 font-bold text-xs">Open →</button>
-                <button onclick="BuildEstimateApp.deleteHistoryItem('${p.id}')" title="Delete Project" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50">
+                <button onclick="BuildEstimateApp.selectAndOpenProject('${safeId(p.id)}')" title="Open Project" class="p-1.5 rounded-lg text-blue-600 hover:bg-blue-50 font-bold text-xs">Open →</button>
+                <button onclick="BuildEstimateApp.deleteHistoryItem('${safeId(p.id)}')" title="Delete Project" class="p-1.5 rounded-lg text-slate-400 hover:text-red-600 hover:bg-red-50">
                   <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/></svg>
                 </button>
               </div>
@@ -904,11 +904,11 @@
       banner.innerHTML = `
         <div class="flex items-center space-x-3">
           <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-black text-sm">
-            ${(activeProj.name || 'P').charAt(0).toUpperCase()}
+            ${escHTML((activeProj.name || 'P').charAt(0).toUpperCase())}
           </div>
           <div>
-            <div class="font-bold text-slate-900 text-sm">${activeProj.name} <span class="ml-1 text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">${activeProj.status || 'Active'}</span></div>
-            <div class="text-slate-500 text-[11px]">${activeProj.clientName} · ${activeProj.projectType || 'General'} · Scope: ${estCount} Takeoffs & ${boqCount} BOQ Items</div>
+            <div class="font-bold text-slate-900 text-sm">${escHTML(activeProj.name)} <span class="ml-1 text-[10px] uppercase font-extrabold px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 border border-emerald-300">${escHTML(activeProj.status || 'Active')}</span></div>
+            <div class="text-slate-500 text-[11px]">${escHTML(activeProj.clientName)} · ${escHTML(activeProj.projectType || 'General')} · Scope: ${estCount} Takeoffs & ${boqCount} BOQ Items</div>
           </div>
         </div>
         <div class="flex items-center space-x-4">
@@ -956,10 +956,10 @@
       tableBody.innerHTML = procurementItems.map(item => {
         return `
           <tr class="hover:bg-slate-50 transition border-b border-slate-100">
-            <td class="py-3 px-4 font-semibold text-slate-800">${item.description}</td>
-            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${item.category}</span></td>
+            <td class="py-3 px-4 font-semibold text-slate-800">${escHTML(item.description)}</td>
+            <td class="py-3 px-4"><span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-slate-100 text-slate-700">${escHTML(item.category)}</span></td>
             <td class="py-3 px-4 text-right font-black text-slate-900">${typeof item.qty === 'number' ? item.qty.toLocaleString('en-US', { maximumFractionDigits: 1 }) : item.qty}</td>
-            <td class="py-3 px-4 text-center font-bold text-slate-500 uppercase text-[10px]">${item.unit}</td>
+            <td class="py-3 px-4 text-center font-bold text-slate-500 uppercase text-[10px]">${escHTML(item.unit)}</td>
             <td class="py-3 px-4 text-right font-semibold text-slate-600">${currSym + Number(item.rate).toFixed(2)}</td>
             <td class="py-3 px-4 text-right font-black text-blue-700">${currSym + Math.round(item.subtotal).toLocaleString('en-US')}</td>
           </tr>
@@ -984,7 +984,7 @@
       items.forEach(it => {
         const desc = `"${(it.description || '').replace(/"/g, '""')}"`;
         const cat = `"${(it.category || '').replace(/"/g, '""')}"`;
-        csv += `${desc},${cat},${it.qty},${it.unit},${it.rate},${it.subtotal}\n`;
+        csv += `${csvCell(desc)},${csvCell(cat)},${it.qty},${csvCell(it.unit)},${it.rate},${it.subtotal}\n`;
       });
 
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

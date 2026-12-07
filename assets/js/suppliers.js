@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - Local Construction Suppliers & Vendor Directory
+ * Plinthwise - Local Construction Suppliers & Vendor Directory
  * 
  * Provides contractors with a private, verified local vendor directory.
  * Stores local batch plants, lumber yards, steel mills, and quarry contacts
@@ -115,7 +115,7 @@
             <div>
               <div class="flex items-start justify-between gap-2 mb-2">
                 <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-blue-50 text-blue-700 border border-blue-200">
-                  ${s.category || 'General Supplier'}
+                  ${escHTML(s.category || 'General Supplier')}
                 </span>
                 ${isSample ? `
                   <span class="text-[9px] font-bold uppercase px-1.5 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-300">
@@ -129,31 +129,31 @@
                 `}
               </div>
 
-              <h3 class="text-base font-extrabold text-slate-900 leading-tight">${s.name}</h3>
+              <h3 class="text-base font-extrabold text-slate-900 leading-tight">${escHTML(s.name)}</h3>
               
               <div class="mt-3 space-y-1.5 text-xs text-slate-600">
                 ${s.contactPerson ? `
                   <div class="flex items-center space-x-2">
                     <span class="text-slate-400">👤</span>
-                    <span class="font-medium">${s.contactPerson}</span>
+                    <span class="font-medium">${escHTML(s.contactPerson)}</span>
                   </div>
                 ` : ''}
                 ${s.phone ? `
                   <div class="flex items-center space-x-2">
                     <span class="text-slate-400">📞</span>
-                    <a href="tel:${s.phone}" class="font-bold text-blue-600 hover:underline">${s.phone}</a>
+                    <a href="tel:${escHTML(s.phone)}" class="font-bold text-blue-600 hover:underline">${escHTML(s.phone)}</a>
                   </div>
                 ` : ''}
                 ${s.email ? `
                   <div class="flex items-center space-x-2">
                     <span class="text-slate-400">✉️</span>
-                    <a href="mailto:${s.email}" class="text-slate-600 hover:underline truncate">${s.email}</a>
+                    <a href="mailto:${escHTML(s.email)}" class="text-slate-600 hover:underline truncate">${escHTML(s.email)}</a>
                   </div>
                 ` : ''}
                 ${s.location ? `
                   <div class="flex items-center space-x-2">
                     <span class="text-slate-400">📍</span>
-                    <span class="text-slate-600">${s.location}</span>
+                    <span class="text-slate-600">${escHTML(s.location)}</span>
                   </div>
                 ` : ''}
               </div>
@@ -161,17 +161,17 @@
               <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-[11px]">
                 <div class="bg-slate-50 p-2 rounded-lg border border-slate-150">
                   <span class="block text-[9px] uppercase font-bold text-slate-400">Delivery Radius</span>
-                  <span class="font-semibold text-slate-800 mt-0.5 block">${s.deliveryRadius || 'Local Service'}</span>
+                  <span class="font-semibold text-slate-800 mt-0.5 block">${escHTML(s.deliveryRadius || 'Local Service')}</span>
                 </div>
                 <div class="bg-slate-50 p-2 rounded-lg border border-slate-150">
                   <span class="block text-[9px] uppercase font-bold text-slate-400">Payment Terms</span>
-                  <span class="font-semibold text-slate-800 mt-0.5 block">${s.paymentTerms || 'Standard'}</span>
+                  <span class="font-semibold text-slate-800 mt-0.5 block">${escHTML(s.paymentTerms || 'Standard')}</span>
                 </div>
               </div>
 
               ${s.notes ? `
-                <div class="mt-2.5 p-2 bg-slate-50/80 rounded-lg text-[11px] text-slate-600 border border-slate-100 line-clamp-2" title="${s.notes}">
-                  ${s.notes}
+                <div class="mt-2.5 p-2 bg-slate-50/80 rounded-lg text-[11px] text-slate-600 border border-slate-100 line-clamp-2" title="${escHTML(s.notes)}">
+                  ${escHTML(s.notes)}
                 </div>
               ` : ''}
             </div>
@@ -179,10 +179,10 @@
             <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
               <span class="text-[10px] text-slate-400">ID: ${s.id.slice(0, 10)}</span>
               <div class="flex items-center space-x-2">
-                <button onclick="BuildEstimateSuppliers.openEditModal('${s.id}')" class="px-2.5 py-1 text-xs font-bold text-blue-600 hover:bg-blue-50 rounded-lg transition">
+                <button onclick="BuildEstimateSuppliers.openEditModal('${safeId(s.id)}')" class="px-2.5 py-1 text-xs font-bold text-blue-600 hover:bg-blue-50 rounded-lg transition">
                   Edit
                 </button>
-                <button onclick="BuildEstimateSuppliers.deleteSupplier('${s.id}')" class="px-2.5 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg transition">
+                <button onclick="BuildEstimateSuppliers.deleteSupplier('${safeId(s.id)}')" class="px-2.5 py-1 text-xs font-bold text-rose-600 hover:bg-rose-50 rounded-lg transition">
                   Delete
                 </button>
               </div>
@@ -291,7 +291,7 @@
       const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
       const link = document.createElement('a');
       link.href = URL.createObjectURL(blob);
-      link.setAttribute('download', `BuildEstimate_Local_Suppliers_${new Date().toISOString().slice(0, 10)}.csv`);
+      link.setAttribute('download', `Plinthwise_Suppliers_${new Date().toISOString().slice(0, 10)}.csv`);
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);

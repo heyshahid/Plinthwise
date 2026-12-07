@@ -1,5 +1,5 @@
 /**
- * BuildEstimate Pro 2.0 - Civil Engineering Mathematical Calculation Engine
+ * Plinthwise - Civil Engineering Mathematical Calculation Engine
  * 
  * Standards Reference:
  * - ACI 318 / IBC (American Concrete Institute)
@@ -10,6 +10,13 @@
 
 (function (global) {
   'use strict';
+
+  // Reads a number from a form value. Falls back to the default only when the value
+  // is empty or not a number, so a real 0 (e.g. 0% waste) is kept.
+  function num(v, d) {
+    const n = parseFloat(v);
+    return Number.isFinite(n) ? n : d;
+  }
 
   const Engine = {
     // 1. CONCRETE SLABS & FOOTINGS
@@ -65,12 +72,12 @@
     // 2. NOMINAL CONCRETE MIX RATIO & 1.54 DRY VOLUME
     calculateMixRatioConcrete: function (params) {
       const wetVolumeCft = Math.max(0, parseFloat(params.wetVolumeCft) || 0);
-      const dryFactor = Math.max(1.0, parseFloat(params.dryFactor) || 1.54);
-      const ratioCement = Math.max(0.1, parseFloat(params.ratioCement) || 1.0);
-      const ratioSand = Math.max(0.1, parseFloat(params.ratioSand) || 2.0);
-      const ratioAggregate = Math.max(0.1, parseFloat(params.ratioAggregate) || 4.0);
-      const steelPercent = Math.max(0, parseFloat(params.steelPercent) || 1.0);
-      const waterCementRatio = Math.max(0.3, parseFloat(params.waterCementRatio) || 0.50);
+      const dryFactor = Math.max(1.0, num(params.dryFactor, 1.54));
+      const ratioCement = Math.max(0.1, num(params.ratioCement, 1.0));
+      const ratioSand = Math.max(0.1, num(params.ratioSand, 2.0));
+      const ratioAggregate = Math.max(0.1, num(params.ratioAggregate, 4.0));
+      const steelPercent = Math.max(0, num(params.steelPercent, 1.0));
+      const waterCementRatio = Math.max(0.3, num(params.waterCementRatio, 0.50));
 
       const wetM3 = wetVolumeCft / 35.3147;
       const dryCFT = wetVolumeCft * dryFactor;
@@ -116,9 +123,9 @@
     calculateRebarGrid: function (params) {
       const lengthFt = Math.max(0, parseFloat(params.lengthFt) || 0);
       const widthFt = Math.max(0, parseFloat(params.widthFt) || 0);
-      const spacingIn = Math.max(2.0, parseFloat(params.spacingIn) || 18.0);
-      const clearanceIn = Math.max(0, parseFloat(params.clearanceIn) || 3.0); // 3" concrete edge cover
-      const wastePercent = Math.max(0, parseFloat(params.wastePercent) || 10.0);
+      const spacingIn = Math.max(2.0, num(params.spacingIn, 18.0));
+      const clearanceIn = Math.max(0, num(params.clearanceIn, 3.0)); // 3" concrete edge cover
+      const wastePercent = Math.max(0, num(params.wastePercent, 10.0));
       const barSize = params.barSize || '#4 (1/2")';
 
       const clearanceFt = (clearanceIn * 2.0) / 12.0;
@@ -165,11 +172,11 @@
     // 4. WALL FRAMING & MASONRY
     calculateWallFraming: function (params) {
       const wallLengthFt = Math.max(0, parseFloat(params.wallLengthFt) || 0);
-      const wallHeightFt = Math.max(0, parseFloat(params.wallHeightFt) || 8.0);
-      const spacingIn = Math.max(6.0, parseFloat(params.spacingIn) || 16.0);
+      const wallHeightFt = Math.max(0, num(params.wallHeightFt, 8.0));
+      const spacingIn = Math.max(6.0, num(params.spacingIn, 16.0));
       const doors = Math.max(0, parseFloat(params.doors) || 0);
       const windows = Math.max(0, parseFloat(params.windows) || 0);
-      const wastePercent = Math.max(0, parseFloat(params.wastePercent) || 10.0);
+      const wastePercent = Math.max(0, num(params.wastePercent, 10.0));
 
       const spacingFt = spacingIn / 12.0;
       const baseStuds = wallLengthFt > 0 ? Math.ceil(wallLengthFt / spacingFt) + 1 : 0;
@@ -197,11 +204,11 @@
     // 5. RED CLAY BRICK MASONRY
     calculateBrickMasonry: function (params) {
       const wallLengthFt = Math.max(0, parseFloat(params.wallLengthFt) || 0);
-      const wallHeightFt = Math.max(0, parseFloat(params.wallHeightFt) || 8.0);
-      const wallThicknessIn = Math.max(1.0, parseFloat(params.wallThicknessIn) || 9.0);
+      const wallHeightFt = Math.max(0, num(params.wallHeightFt, 8.0));
+      const wallThicknessIn = Math.max(1.0, num(params.wallThicknessIn, 9.0));
       const deductionsSqft = Math.max(0, parseFloat(params.deductionsSqft) || 0);
       const mortarRatio = params.mortarRatio || '1:6';
-      const wastePercent = Math.max(0, parseFloat(params.wastePercent) || 5.0);
+      const wastePercent = Math.max(0, num(params.wastePercent, 5.0));
 
       const grossArea = wallLengthFt * wallHeightFt;
       const netArea = Math.max(0, grossArea - deductionsSqft);
@@ -243,11 +250,11 @@
     // 6. DRYWALL SHEETS & ACCESSORIES
     calculateDrywall: function (params) {
       const wallLengthFt = Math.max(0, parseFloat(params.wallLengthFt) || 0);
-      const wallHeightFt = Math.max(0, parseFloat(params.wallHeightFt) || 8.0);
+      const wallHeightFt = Math.max(0, num(params.wallHeightFt, 8.0));
       const bothSides = params.bothSides !== false;
       const deductionsSqft = Math.max(0, parseFloat(params.deductionsSqft) || 0);
       const sheetSize = parseFloat(params.sheetSize) || 32.0; // 32 for 4x8, 48 for 4x12
-      const wastePercent = Math.max(0, parseFloat(params.wastePercent) || 10.0);
+      const wastePercent = Math.max(0, num(params.wastePercent, 10.0));
 
       const grossArea = wallLengthFt * wallHeightFt;
       const netOneSide = Math.max(0, grossArea - deductionsSqft);
@@ -275,10 +282,10 @@
     // 7. PAINT & SURFACE COATINGS
     calculatePaint: function (params) {
       const totalSqft = Math.max(0, parseFloat(params.totalSqft) || 0);
-      const finishCoats = Math.max(1, parseInt(params.finishCoats, 10) || 2);
-      const primerCoats = Math.max(0, parseInt(params.primerCoats, 10) || 1);
-      const coveragePerGal = Math.max(100, parseFloat(params.coveragePerGal) || 350.0);
-      const wastePercent = Math.max(0, parseFloat(params.wastePercent) || 5.0);
+      const finishCoats = Math.max(1, Math.round(num(params.finishCoats, 2)));
+      const primerCoats = Math.max(0, Math.round(num(params.primerCoats, 1)));
+      const coveragePerGal = Math.max(100, num(params.coveragePerGal, 350.0));
+      const wastePercent = Math.max(0, num(params.wastePercent, 5.0));
 
       const multiplier = 1.0 + (wastePercent / 100.0);
       const finishGallons = ((totalSqft * finishCoats) / coveragePerGal) * multiplier;
