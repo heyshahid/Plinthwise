@@ -152,4 +152,11 @@ the commit message what changed and why.
   client page calls it after accepting; it atomically claims an accepted share with `notified_at`
   null and emails the owner through the Brevo API (secret `BREVO_API_KEY`, sender = first active
   Brevo sender). Failed sends release the claim.
-- Waiting on the owner: Paddle seller approval.
+- Paddle (sandbox now): product "Plinthwise Pro", prices in `apps/web/src/paddle.ts` (public; live build
+  overrides with VITE_PADDLE_ENV / _CLIENT_TOKEN / _PRICE_MONTHLY / _PRICE_YEARLY). `/pricing` opens
+  overlay checkout with customData.user_id. Edge function `paddle-webhook` (verify_jwt off, checks
+  Paddle-Signature with secret PADDLE_WEBHOOK_SECRET) upserts `public.subscriptions` (owner read-only).
+  `usePlan()` reads it. Legal pages /terms /privacy /refunds: seller "Shahid Akram" (sole trader),
+  support shahid@zotirlabs.com, Paddle named as Merchant of Record, 30-day no-questions refund.
+- Waiting on the owner: Paddle live approval (needs a live https domain showing pricing + legal
+  pages). Then switch the VITE_PADDLE_* values to live and enforce Free limits.

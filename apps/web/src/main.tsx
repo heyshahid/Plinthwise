@@ -4,6 +4,7 @@ import './catalogue.css';
 import { Catalogue } from './Catalogue';
 import { ClientQuote } from './ClientQuote';
 import { Pricing } from './Pricing';
+import { Privacy, Refunds, Terms } from './Legal';
 import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
 import { Estimate } from './Estimate';
@@ -62,6 +63,10 @@ function Overview() {
           ))}
         </div>
       </section>
+      <footer className="site-footer">
+        <span>Plinthwise · <a href="mailto:shahid@zotirlabs.com">shahid@zotirlabs.com</a></span>
+        <nav aria-label="Legal"><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link><Link to="/refunds">Refunds</Link></nav>
+      </footer>
     </>
   );
 }
@@ -81,7 +86,8 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 function App() {
   const { pathname } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  const activeSection = sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
+  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds' };
+  const activeSection = extraTitles[cleanPath] ? { title: extraTitles[cleanPath] } as (typeof sections)[number] : sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
   const [dark, setDark] = useState(() => {
     const saved = document.documentElement.dataset.theme;
@@ -150,6 +156,9 @@ function App() {
           <Route path="/projects/:id/quote" element={<Quote />} />
           <Route path="/feedback" element={<Feedback />} />
           <Route path="/import" element={<Import />} />
+          <Route path="/terms" element={<Terms />} />
+          <Route path="/privacy" element={<Privacy />} />
+          <Route path="/refunds" element={<Refunds />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>
