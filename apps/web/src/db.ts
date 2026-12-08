@@ -4,6 +4,12 @@ export type Project = {
   id: string;
   name: string;
   country: string;
+  currency?: string;
+  units?: 'metric' | 'imperial';
+  taxPercent?: number;
+  areaUnit?: string;
+  volumeUnit?: string;
+  moneyFormat?: string;
   status: 'active' | 'archived';
   createdAt: string;
   updatedAt: string;

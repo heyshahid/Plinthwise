@@ -1,12 +1,20 @@
 import { useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Project } from './db';
-import { regions } from '@plinthwise/regions';
+import { getRegion, regions } from '@plinthwise/regions';
+
+function savedCountry() {
+  try {
+    const code = JSON.parse(localStorage.getItem('plinthwise.region') || 'null')?.country;
+    if (getRegion(code)) return code as string;
+  } catch { /* Use the first available region. */ }
+  return regions[0]?.code || 'US';
+}
 
 export function Projects() {
   const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().toArray(), []);
   const [name, setName] = useState('');
-  const [country, setCountry] = useState('US');
+  const [country, setCountry] = useState(savedCountry);
   const [error, setError] = useState('');
 
   async function create(event: React.FormEvent<HTMLFormElement>) {
@@ -14,7 +22,22 @@ export function Projects() {
     const trimmed = name.trim();
     if (!trimmed) return;
     const now = new Date().toISOString();
-    const project: Project = { id: crypto.randomUUID(), name: trimmed, country, status: 'active', createdAt: now, updatedAt: now };
+    const region = getRegion(country);
+    if (!region) return;
+    let preferences: Partial<Project> = {};
+    try {
+      const saved = JSON.parse(localStorage.getItem('plinthwise.region') || 'null');
+      if (saved?.country === country) preferences = saved;
+    } catch { /* Region defaults remain available. */ }
+    const project: Project = {
+      id: crypto.randomUUID(), name: trimmed, country, status: 'active', createdAt: now, updatedAt: now,
+      currency: preferences.currency || region.currency,
+      units: preferences.units || region.units,
+      taxPercent: preferences.taxPercent ?? region.suggestedTax,
+      areaUnit: preferences.areaUnit || region.areaUnit,
+      volumeUnit: preferences.volumeUnit || region.volumeUnit,
+      moneyFormat: preferences.moneyFormat || region.moneyFormat,
+    };
     try {
       await db.projects.add(project);
       setName('');
@@ -34,6 +57,6 @@ export function Projects() {
     </form>
     {error && <p className="error" role="alert">{error}</p>}
     <h2>Saved projects</h2>
-    {projects === undefined ? <p>Loading projects…</p> : projects.length === 0 ? <p>No projects yet.</p> : <ul className="project-list">{projects.map(project => <li key={project.id}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.status}</span></li>)}</ul>}
+    {projects === undefined ? <p>Loading projects…</p> : projects.length === 0 ? <p>No projects yet.</p> : <ul className="project-list">{projects.map(project => <li key={project.id}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></li>)}</ul>}
   </section>;
 }
