@@ -126,4 +126,6 @@ the commit message what changed and why.
   carpentry (lakri), plumbing, electrical, gas, HVAC, metal work, labour. Items the engine can work out
   carry `engine: <kind>`; others are quantity × user rate. `searchItems()` also matches local words
   (`aka`: sariya, chowkat, mistri…). The `/catalogue` page lets users search and browse by phase.
-  Next: "Add to estimate" from a catalogue item, and labour productivity / spec-tier rates.
+  "Add to estimate" on each item: pick a project, its estimate opens with the form filled
+  (engine kind, or "Other work" with name, unit and category as section) via `?item=<id>`.
+  Next: labour productivity and spec-tier rates per item.

@@ -1,5 +1,6 @@
-import { useState } from 'react';
-import { Link, useParams } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useParams, useSearchParams } from 'react-router-dom';
+import { getItem } from '@plinthwise/catalogue';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
   BRICKS_PER_M3, TRUCK_CAPACITY_M3, barLabel, electricalPoints, estimateTotals, masonry, paint, plaster,
@@ -84,7 +85,7 @@ export function calculate(item: EstimateItem, project: Project): Line {
   }
 }
 
-const EMPTY = { label: '', length: '', width: '', thickness: '', openings: '', coats: '2', tileL: '', tileW: '', perBox: '', bar: '', spacing: '', layers: '1', points: '', qty: '', unit: '', waste: '5', rate: '' };
+const EMPTY = { label: '', length: '', width: '', thickness: '', openings: '', coats: '2', tileL: '', tileW: '', perBox: '', bar: '', spacing: '', layers: '1', points: '', qty: '', unit: '', section: '', waste: '5', rate: '' };
 
 export function Estimate() {
   const { id = '' } = useParams();
@@ -95,6 +96,29 @@ export function Estimate() {
   const [editing, setEditing] = useState<string | null>(null);
   const [open, setOpen] = useState<string | null>(null);
   const [error, setError] = useState('');
+  const [params, setParams] = useSearchParams();
+  const fromCatalogue = params.get('item');
+
+  // Arriving from the Catalogue with ?item=<id>: fill the form once, then drop the parameter.
+  useEffect(() => {
+    if (!fromCatalogue || !project) return;
+    const entry = getItem(fromCatalogue);
+    setParams({}, { replace: true });
+    if (!entry) return;
+    const pu = projectUnits(project);
+    const next: EstimateKind = entry.engine ?? 'custom';
+    const k = KINDS.find(x => x.kind === next)!;
+    const unit = { m: pu.lengthLabel, m2: pu.areaLabel, m3: pu.volumeLabel, kg: pu.weightLabel, nr: 'each', point: 'point', set: 'set', day: 'day', lot: 'lump sum' }[entry.unit];
+    setKind(next);
+    setEditing(null);
+    setError('');
+    setForm({
+      ...EMPTY, label: entry.name, waste: k.waste,
+      thickness: k.thicknessDefault ? (pu.imperial ? k.thicknessDefault.imperial : k.thicknessDefault.metric) : '',
+      ...(next === 'custom' ? { unit, section: entry.category.name } : {}),
+    });
+    requestAnimationFrame(() => document.getElementById('item-kind')?.scrollIntoView({ block: 'center' }));
+  }, [fromCatalogue, project, setParams]);
 
   if (project === undefined || items === undefined) return <section className="panel"><p>Loading estimate…</p></section>;
   if (!project || project.deletedAt) return <section className="panel"><h1>Project not found</h1><Link className="button" to="/projects">Back to projects</Link></section>;
@@ -138,7 +162,7 @@ export function Estimate() {
         ...(info.tile ? { tileLengthM: u.thickness(num(form.tileL)), tileWidthM: u.thickness(num(form.tileW)), perBox: Math.round(num(form.perBox)) || undefined } : {}),
         ...(info.steel ? { bar: form.bar || bars[u.imperial ? 1 : 2]!.value, spacingM: u.thickness(num(form.spacing)), layers: form.layers === '2' ? 2 : 1 } : {}),
         ...(info.points ? { points: Math.round(num(form.points)) } : {}),
-        ...(info.custom ? { qty: num(form.qty), unitLabel: form.unit.trim().slice(0, 20) } : {}),
+        ...(info.custom ? { qty: num(form.qty), unitLabel: form.unit.trim().slice(0, 20), ...(form.section ? { section: form.section } : {}) } : {}),
       },
       wastePct: Math.min(100, num(form.waste)), rate: num(form.rate), updatedAt: now, dirty: true,
     };
@@ -163,7 +187,7 @@ export function Estimate() {
       tileL: p.tileLengthM ? r(u.fromThickness(p.tileLengthM)) : '', tileW: p.tileWidthM ? r(u.fromThickness(p.tileWidthM)) : '',
       perBox: p.perBox ? String(p.perBox) : '', bar: p.bar || '', spacing: p.spacingM ? r(u.fromThickness(p.spacingM)) : '',
       layers: String(p.layers || 1), points: p.points ? String(p.points) : '',
-      qty: p.qty ? r(p.qty) : '', unit: p.unitLabel || '',
+      qty: p.qty ? r(p.qty) : '', unit: p.unitLabel || '', section: p.section || '',
       waste: String(item.wastePct), rate: String(item.rate),
     });
     setError('');

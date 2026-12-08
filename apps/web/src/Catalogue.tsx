@@ -1,5 +1,8 @@
 import { useMemo, useState } from 'react';
-import { Search } from 'lucide-react';
+import { Plus, Search } from 'lucide-react';
+import { Link, useNavigate } from 'react-router-dom';
+import { useLiveQuery } from 'dexie-react-hooks';
+import { db } from './db';
 import { UNIT_LABELS, allItems, catalogue, searchItems, type FlatItem } from '@plinthwise/catalogue';
 
 export function Catalogue() {
@@ -76,6 +79,7 @@ export function Catalogue() {
 }
 
 function ItemRow({ item }: { item: FlatItem }) {
+  const [adding, setAdding] = useState(false);
   const tiers = item.spec ? Object.entries(item.spec) : [];
   return <li className="catalogue-item">
     <div className="catalogue-item-main">
@@ -85,5 +89,29 @@ function ItemRow({ item }: { item: FlatItem }) {
     </div>
     <span className="catalogue-unit">{UNIT_LABELS[item.unit]}</span>
     {item.engine ? <span className="badge-calc" title="Quantities and materials are worked out for you">Auto quantity</span> : null}
+    <button type="button" className="text-button catalogue-add" aria-expanded={adding} onClick={() => setAdding(!adding)}>
+      <Plus size={16} aria-hidden="true" />Add to estimate
+    </button>
+    {adding && <AddToProject item={item} />}
   </li>;
+}
+
+/** Pick a project, then open its estimate with this item filled in (see Estimate's ?item= handling). */
+function AddToProject({ item }: { item: FlatItem }) {
+  const navigate = useNavigate();
+  const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(p => !p.deletedAt).toArray(), []);
+  const [projectId, setProjectId] = useState('');
+  if (projects === undefined) return null;
+  if (projects.length === 0) return <p className="catalogue-addbox">No projects yet. <Link className="text-button" to="/projects">Create a project</Link> first.</p>;
+  const chosen = projectId || projects[0]!.id;
+  const selectId = `add-${item.id}`;
+  return <div className="catalogue-addbox">
+    <label htmlFor={selectId}>Project</label>
+    <select id={selectId} value={chosen} onChange={e => setProjectId(e.target.value)}>
+      {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+    </select>
+    <button type="button" className="button primary" onClick={() => navigate(`/projects/${chosen}?item=${encodeURIComponent(item.id)}`)}>
+      Continue
+    </button>
+  </div>;
 }

@@ -31,3 +31,8 @@
 .badge-calc { padding: 2px 10px; border-radius: 999px; background: #ffcc0033; color: var(--text); font-size: 12px; font-weight: 650; }
 .catalogue-empty { margin-top: 24px; padding: 24px; border-radius: 14px; background: var(--soft); }
 @media (prefers-reduced-motion: reduce) { .chip { transition: none; } }
+.catalogue-add { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; }
+.catalogue-addbox { display: flex; flex-wrap: wrap; align-items: end; gap: 10px; width: 100%; padding: 12px; border-radius: 10px; background: var(--soft); }
+.catalogue-addbox label { width: 100%; font-weight: 650; font-size: 14px; }
+.catalogue-addbox select { min-height: 44px; min-width: 200px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+.catalogue-addbox .button { margin-top: 0; }
