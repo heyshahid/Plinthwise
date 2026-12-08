@@ -8,43 +8,7 @@ import { formatMoney, formatNumber } from './display';
 import { calculate, kindTitle } from './Estimate';
 import { supabase, syncIfSignedIn } from './sync';
 import { QuoteDoc, type QuoteSnapshot } from './QuoteDoc';
-
-type Template = QuoteSnapshot['business']['template'];
-type Business = {
-  name: string; contact: string; template: Template;
-  /** Small images as data URLs, resized before saving so they fit in local storage. */
-  logo?: string; signature?: string; signName?: string;
-  /** Default terms, used when a project has no notes of its own. */
-  terms?: string;
-};
-const TEMPLATES: { id: Template; name: string }[] = [
-  { id: 'classic', name: 'Classic' }, { id: 'bold', name: 'Bold' }, { id: 'minimal', name: 'Minimal' },
-];
-const BUSINESS_KEY = 'plinthwise.business';
-const EMPTY_BUSINESS: Business = { name: '', contact: '', template: 'classic' };
-function loadBusiness(): Business {
-  try { return { ...EMPTY_BUSINESS, ...JSON.parse(localStorage.getItem(BUSINESS_KEY) || '{}') }; } catch { return EMPTY_BUSINESS; }
-}
-
-/** Reads an image file and shrinks it to fit in a box, as PNG (keeps transparency). */
-function readImage(file: File, maxW: number, maxH: number): Promise<string> {
-  return new Promise((resolve, reject) => {
-    if (!file.type.startsWith('image/')) { reject(new Error('Choose an image file.')); return; }
-    const url = URL.createObjectURL(file);
-    const img = new Image();
-    img.onload = () => {
-      const scale = Math.min(1, maxW / img.width, maxH / img.height);
-      const canvas = document.createElement('canvas');
-      canvas.width = Math.max(1, Math.round(img.width * scale));
-      canvas.height = Math.max(1, Math.round(img.height * scale));
-      canvas.getContext('2d')!.drawImage(img, 0, 0, canvas.width, canvas.height);
-      URL.revokeObjectURL(url);
-      resolve(canvas.toDataURL('image/png'));
-    };
-    img.onerror = () => { URL.revokeObjectURL(url); reject(new Error('That image could not be read.')); };
-    img.src = url;
-  });
-}
+import { contactLine, loadBusiness, readImage, storeBusiness, TEMPLATES, type Business } from './business';
 
 export function Quote() {
   const { id = '' } = useParams();
@@ -70,7 +34,7 @@ export function Quote() {
 
   function saveBusiness(next: Business) {
     setBusiness(next);
-    try { localStorage.setItem(BUSINESS_KEY, JSON.stringify(next)); } catch { setStatus('Could not save on this device. Try a smaller image.'); }
+    if (!storeBusiness(next)) setStatus('Could not save on this device. Try a smaller image.');
   }
   async function pickImage(event: React.ChangeEvent<HTMLInputElement>, field: 'logo' | 'signature') {
     const file = event.target.files?.[0];
@@ -85,7 +49,7 @@ export function Quote() {
   const terms = project.quoteNotes || business.terms || '';
   const doc: QuoteSnapshot = {
     v: 1,
-    business: { name: business.name, contact: business.contact, template: business.template, logo: business.logo, signature: business.signature, signName: business.signName },
+    business: { name: business.name, contact: contactLine(business), template: business.template, logo: business.logo, signature: business.signature, signName: business.signName },
     number, date: date(today), validUntil: date(until),
     client: { name: project.clientName || '', contact: project.clientContact || '' },
     projectName: project.name, currency,
@@ -101,7 +65,7 @@ export function Quote() {
     const head = ['#', 'Work', 'Details', 'Quantity', 'Unit', `Rate (${currency})`, `Amount (${currency})`].map(value => ({ value, ...bold }));
     const rows = [
       [{ value: business.name || 'Quotation', ...bold }],
-      [business.contact || null],
+      [contactLine(business) || null],
       [],
       [{ value: 'Quotation', ...bold }, number],
       ['Date', date(today)],
@@ -138,10 +102,10 @@ export function Quote() {
     <div className="panel no-print quote-setup">
       <Link className="back-link" to={`/projects/${id}`}>← Estimate</Link>
       <h1 id="quote-title">Quotation</h1>
-      <p>Fill in your details and your client’s, then print, save as PDF or share.</p>
+      <p>Fill in your client’s details, then print, save as PDF or share. Your own details come from <Link to="/account">Account settings</Link>, so you enter them once.</p>
       <div className="quote-fields">
         <div className="field"><label htmlFor="biz-name">Your business name</label><input id="biz-name" value={business.name} maxLength={120} onChange={e => saveBusiness({ ...business, name: e.target.value })} /></div>
-        <div className="field"><label htmlFor="biz-contact">Your phone, email or address</label><input id="biz-contact" value={business.contact} maxLength={300} onChange={e => saveBusiness({ ...business, contact: e.target.value })} /></div>
+        <div className="field"><span className="field-label">Your contact details</span><p className="quote-contact-preview">{contactLine(business) || 'Not added yet.'} <Link to="/account">Edit</Link></p></div>
         <div className="field"><label htmlFor="client-name">Client name</label><input id="client-name" key={`n${project.id}`} defaultValue={project.clientName || ''} maxLength={120} onBlur={e => saveProject({ clientName: e.target.value.trim() || undefined })} /></div>
         <div className="field"><label htmlFor="client-contact">Client phone, email or site address</label><input id="client-contact" key={`c${project.id}`} defaultValue={project.clientContact || ''} maxLength={300} onBlur={e => saveProject({ clientContact: e.target.value.trim() || undefined })} /></div>
         <div className="field"><label htmlFor="valid-days">Valid for (days)</label><input id="valid-days" inputMode="numeric" key={`v${project.id}`} defaultValue={validDays} onBlur={e => { const v = Math.round(Number(e.target.value)); if (v >= 1 && v <= 365) saveProject({ quoteValidDays: v }); else e.target.value = String(validDays); }} /></div>

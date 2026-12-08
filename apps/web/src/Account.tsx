@@ -3,6 +3,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './sync';
 import { usePlan } from './plan';
+import { loadBusiness, storeBusiness } from './business';
 
 /** The signed-in session, kept up to date. null = signed out, undefined = still checking. */
 export function useSession(): Session | null | undefined {
@@ -150,6 +151,12 @@ export function AccountButton() {
   const session = useSession();
   const [open, setOpen] = useState(false);
   const plan = usePlan(session ? 1 : 0);
+  useEffect(() => {
+    // On a new device, bring in the business details saved with the account (images stay per device).
+    const saved = session?.user.user_metadata?.business;
+    const local = loadBusiness();
+    if (saved && typeof saved === 'object' && !local.name && !local.contact) storeBusiness({ ...local, ...saved, logo: local.logo, signature: local.signature });
+  }, [session]);
   if (!supabase || session === undefined) return null;
   if (!session) return <Link className="button primary header-signin" to="/signin">Sign in</Link>;
   const email = session.user.email || '';
@@ -164,7 +171,9 @@ export function AccountButton() {
     {open && <div className="account-pop">
       <p><strong>{first}</strong><br />{email}</p>
       {!pro && plan && <Link className="account-upgrade" to="/pricing" onClick={() => setOpen(false)}>Upgrade to Pro</Link>}
-      <Link to="/pricing" onClick={() => setOpen(false)}>Plan and billing</Link>
+      <Link to="/account" onClick={() => setOpen(false)}>Account settings</Link>
+      <Link to="/account#business" onClick={() => setOpen(false)}>Business details</Link>
+      <Link to="/account#plan" onClick={() => setOpen(false)}>Plan and billing</Link>
       <button type="button" onClick={() => { setOpen(false); void supabase?.auth.signOut(); }}>Sign out</button>
     </div>}
   </div>;
