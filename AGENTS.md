@@ -38,7 +38,7 @@ live until this version replaces it. Its audit lives in the plan doc, tab "Puran
 ```
 packages/engine      the only maths (done: concrete, mix, rebar, masonry, framing, drywall,
                      paint, bid, milestones, takeoff geometry) — TypeScript + Vitest
-packages/catalogue   phases → categories → sub-categories → items (unit, formula, labour
+packages/catalogue   (v1 done) phases → categories → sub-categories → items (unit, formula, labour
                      productivity, Economy / Standard / Luxury spec) as data files
 packages/regions     region packs as data: units, currency, tax, default rates, templates
                      (us, uk, gulf, south-asia, australia first)
@@ -122,3 +122,8 @@ the commit message what changed and why.
 - Sign-in is a magic link because Supabase's default email can't be edited without custom SMTP,
   and it allows only ~2 emails an hour. Set up custom SMTP (e.g. Brevo) for real users.
 - Supabase Auth URL Configuration must list https://heyshahid.github.io/Plinthwise/** as a redirect URL.
+- Catalogue v1 (`packages/catalogue`): 5 phases → 21 categories → sub-categories → ~145 items, incl.
+  carpentry (lakri), plumbing, electrical, gas, HVAC, metal work, labour. Items the engine can work out
+  carry `engine: <kind>`; others are quantity × user rate. `searchItems()` also matches local words
+  (`aka`: sariya, chowkat, mistri…). The `/catalogue` page lets users search and browse by phase.
+  Next: "Add to estimate" from a catalogue item, and labour productivity / spec-tier rates.

@@ -1,5 +1,7 @@
 import '@fontsource-variable/inter/wght.css';
 import './styles.css';
+import './catalogue.css';
+import { Catalogue } from './Catalogue';
 import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
 import { Estimate } from './Estimate';
@@ -17,7 +19,7 @@ const sections = [
   { path: '/projects', title: 'Projects', icon: FolderOpen,
     description: 'Project creation and storage are coming to this workspace.' },
   { path: '/catalogue', title: 'Catalogue', icon: LibraryBig,
-    description: 'Materials, labour and regional rates will be available here.' },
+    description: 'Every kind of construction work, grouped by phase and category.' },
   { path: '/quotes', title: 'Quotes', icon: FileText,
     description: 'Branded quotes and client approvals will be available here.' },
   { path: '/settings', title: 'Settings', icon: Globe2,
@@ -134,7 +136,7 @@ function App() {
         <Routes>
           <Route index element={<Overview />} />
           {sections.slice(1).map((section) => (
-            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : <SectionPage section={section} />} />
+            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : section.path === '/catalogue' ? <Catalogue /> : <SectionPage section={section} />} />
           ))}
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />
