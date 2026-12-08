@@ -496,3 +496,9 @@
   .cookie-banner { bottom: calc(80px + env(safe-area-inset-bottom)); }
 }
 .auth-tabs button, .auth-card .button, .cookie-banner .button { font-weight: 650; }
+.plan-badge { padding: 2px 9px; border-radius: 100px; border: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.plan-badge.pro { border-color: transparent; background: var(--ink); color: var(--tape); }
+:root[data-theme="dark"] .plan-badge.pro { background: var(--tape); color: var(--ink); }
+.account-pop p strong { color: var(--text); font-size: 15px; }
+.account-pop .account-upgrade { color: var(--focus); font-weight: 650; }
+@media (max-width: 720px) { .account-chip .plan-badge { display: none; } }

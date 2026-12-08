@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './sync';
+import { usePlan } from './plan';
 
 /** The signed-in session, kept up to date. null = signed out, undefined = still checking. */
 export function useSession(): Session | null | undefined {
@@ -25,6 +26,15 @@ function GoogleMark() {
   </svg>;
 }
 
+/** A friendly first name: from the account (Google or sign-up form), else from the email. */
+export function displayName(session: Session): string {
+  const meta = session.user.user_metadata || {};
+  const full = String(meta.full_name || meta.name || '').trim();
+  if (full) return full.split(/\s+/)[0]!;
+  const local = (session.user.email || 'there').split('@')[0]!.split(/[._+\-\d]/).find(Boolean) || 'there';
+  return local.charAt(0).toUpperCase() + local.slice(1);
+}
+
 /** One page for both signing in and creating an account. */
 export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signup' }) {
   const session = useSession();
@@ -32,6 +42,7 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
   const [mode, setMode] = useState<'signin' | 'signup'>(startMode);
   const [step, setStep] = useState<'email' | 'code'>('email');
   const [email, setEmail] = useState('');
+  const [name, setName] = useState('');
   const [code, setCode] = useState('');
   const [busy, setBusy] = useState(false);
   const [message, setMessage] = useState('');
@@ -59,7 +70,7 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
     setBusy(true);
     const { error } = await supabase.auth.signInWithOtp({
       email: email.trim(),
-      options: { emailRedirectTo: back, shouldCreateUser: signup },
+      options: { emailRedirectTo: back, shouldCreateUser: signup, data: signup && name.trim() ? { full_name: name.trim() } : undefined },
     });
     setBusy(false);
     if (error) {
@@ -68,7 +79,7 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
       return;
     }
     setStep('code');
-    say(`We sent a 6-digit code to ${email.trim()}. It can take a minute to arrive.`);
+    say(`We sent a sign-in code to ${email.trim()}. It can take a minute to arrive.`);
   }
 
   async function verify(event: React.FormEvent<HTMLFormElement>) {
@@ -107,13 +118,16 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
         </button>
         <div className="auth-or"><span>or use your email</span></div>
         <form className="auth-form" onSubmit={sendCode}>
+          {signup && <label className="field" htmlFor="auth-name">Your name
+            <input id="auth-name" autoComplete="name" placeholder="Shahid Akram" value={name} onChange={event => setName(event.target.value)} required maxLength={80} />
+          </label>}
           <label className="field" htmlFor="auth-email">Email
             <input id="auth-email" type="email" autoComplete="email" placeholder="you@company.com" value={email} onChange={event => setEmail(event.target.value)} required />
           </label>
           <button className="button primary auth-submit" type="submit" disabled={busy}>{busy ? 'Sending…' : signup ? 'Create account' : 'Send me a code'}</button>
         </form>
       </> : <form className="auth-form" onSubmit={verify}>
-        <label className="field" htmlFor="auth-code">6-digit code
+        <label className="field" htmlFor="auth-code">Code from the email
           <input id="auth-code" className="auth-code" inputMode="numeric" autoComplete="one-time-code" maxLength={12} placeholder="123456" value={code} onChange={event => setCode(event.target.value)} required autoFocus />
         </label>
         <button className="button primary auth-submit" type="submit" disabled={busy}>{busy ? 'Checking…' : 'Continue'}</button>
@@ -135,16 +149,21 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
 export function AccountButton() {
   const session = useSession();
   const [open, setOpen] = useState(false);
+  const plan = usePlan(session ? 1 : 0);
   if (!supabase || session === undefined) return null;
   if (!session) return <Link className="button primary header-signin" to="/signin">Sign in</Link>;
-  const email = session.user.email || 'Account';
+  const email = session.user.email || '';
+  const first = displayName(session);
+  const pro = !!plan?.pro;
   return <div className="account-menu">
-    <button type="button" className="account-chip" aria-expanded={open} onClick={() => setOpen(!open)} title={email}>
-      <span className="account-avatar" aria-hidden="true">{email[0]?.toUpperCase()}</span>
-      <span className="account-email">{email}</span>
+    <button type="button" className="account-chip" aria-expanded={open} onClick={() => setOpen(!open)} title={email} aria-label={`${first}, ${pro ? 'Pro' : 'Free'} plan. Account menu`}>
+      <span className="account-avatar" aria-hidden="true">{first[0]?.toUpperCase()}</span>
+      <span className="account-email">{first}</span>
+      {plan && <span className={pro ? 'plan-badge pro' : 'plan-badge'}>{pro ? 'Pro' : 'Free'}</span>}
     </button>
     {open && <div className="account-pop">
-      <p>{email}</p>
+      <p><strong>{first}</strong><br />{email}</p>
+      {!pro && plan && <Link className="account-upgrade" to="/pricing" onClick={() => setOpen(false)}>Upgrade to Pro</Link>}
       <Link to="/pricing" onClick={() => setOpen(false)}>Plan and billing</Link>
       <button type="button" onClick={() => { setOpen(false); void supabase?.auth.signOut(); }}>Sign out</button>
     </div>}
