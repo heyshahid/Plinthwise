@@ -553,3 +553,84 @@
   .account-tabs { display: flex; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
   .account-tabs a { flex-shrink: 0; white-space: nowrap; background: var(--surface); border-radius: 100px; }
 }
+
+/* ---------- Compact pass: calmer, smaller type everywhere (unlayered, so it wins) ---------- */
+:root { --radius: 14px; }
+body { font-size: 14px; line-height: 1.5; }
+h1 { font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -.03em; }
+.hero h1 { font-size: clamp(30px, 4.2vw, 48px); }
+.panel h1, .setup h1 { font-size: clamp(24px, 2.8vw, 32px); letter-spacing: -.025em; }
+h2 { font-size: 17px; letter-spacing: -.015em; margin-bottom: 10px; }
+.panel { padding: clamp(20px, 3vw, 32px); }
+.hero { padding: clamp(22px, 3.5vw, 44px); }
+.hero .button, .panel .button { margin-top: 18px; }
+.button { min-height: 44px; padding: 8px 16px; font-size: 14px; font-weight: 600; }
+.field input, .field select, .field textarea { min-height: 44px; font-size: 14px; }
+.brand { font-size: 17px; }
+.card { font-size: 14px; }
+.navigation a { font-size: 14px; }
+main { padding: clamp(16px, 3vw, 40px); }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+/* ---------- Account settings: rows, like a system settings window ---------- */
+.account-layout { grid-template-columns: 210px minmax(0, 1fr); gap: 28px; max-width: 980px; }
+.account-side .account-head { gap: 10px; }
+.account-side .account-head .account-avatar { width: 36px; height: 36px; font-size: 15px; }
+.account-side .account-head div { display: flex; align-items: center; gap: 8px; }
+.account-side .account-head strong { font-size: 14px; max-width: 110px; }
+.account-tabs a { min-height: 40px; padding: 0 12px; font-size: 14px; font-weight: 500; border-radius: 10px; }
+.account-tabs a.active { background: var(--soft); box-shadow: none; font-weight: 600; }
+@media (min-width: 861px) { .account-tabs a { min-height: 44px; } }
+.set-card { background: var(--surface); border-radius: var(--radius); box-shadow: var(--shadow); padding: 24px 28px; }
+.set-card h1 { font-size: 20px; letter-spacing: -.02em; margin-bottom: 6px; }
+.set-card h2 { font-size: 16px; }
+.set-sub { margin-top: 32px; padding-top: 4px; }
+.set-intro { color: var(--muted); margin: 0 0 8px; font-size: 14px; }
+.set-row { display: flex; align-items: center; justify-content: space-between; gap: 16px 24px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.set-row:last-of-type { border-bottom: 0; }
+form .set-row:last-of-type { border-bottom: 1px solid var(--line); }
+.set-label { display: grid; gap: 2px; min-width: 0; flex: 1 1 180px; }
+.set-label label, .set-label span { font-size: 14px; font-weight: 500; color: var(--text); }
+.set-label small { font-size: 13px; color: var(--muted); }
+.set-label small a { color: var(--focus); }
+.set-control { display: flex; align-items: center; justify-content: flex-end; gap: 10px; flex: 1 1 300px; min-width: 0; }
+.set-control > input, .set-control > textarea { width: 100%; max-width: 340px; min-height: 40px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--text); font: inherit; font-size: 14px; }
+.set-control > textarea { min-height: 72px; resize: vertical; }
+.set-control > input:focus, .set-control > textarea:focus { background: var(--surface); }
+.set-value { color: var(--muted); font-size: 14px; overflow-wrap: anywhere; text-align: right; }
+.set-link { color: var(--focus); font-size: 14px; font-weight: 500; min-height: 44px; display: inline-flex; align-items: center; }
+.set-thumb { max-height: 40px; max-width: 120px; object-fit: contain; border-radius: 6px; background: #fff; padding: 2px; }
+.set-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 12px; margin-top: 18px; }
+.set-actions .button { margin-top: 0; }
+.set-note { margin: 0; font-size: 13px; }
+.set-note.ok { color: var(--online); font-weight: 600; }
+.set-note.error { color: var(--error); }
+.set-fine { margin-top: 14px; color: var(--muted); font-size: 13px; }
+.set-fine a { color: var(--focus); }
+.button.small { min-height: 36px; padding: 6px 14px; font-size: 13px; border: 0; cursor: pointer; margin-top: 0 !important; }
+@media (pointer: coarse) { .button.small { min-height: 44px; } }
+.button.danger-soft { background: color-mix(in srgb, var(--error) 14%, transparent); color: var(--error); }
+.button.danger { background: var(--error); color: #fff; border: 0; cursor: pointer; }
+.button:disabled { opacity: .5; cursor: not-allowed; }
+.segmented { display: inline-flex; padding: 3px; gap: 2px; border-radius: 10px; background: var(--soft); }
+.segmented button { min-height: 36px; padding: 0 14px; border: 0; border-radius: 8px; background: none; color: var(--muted); font: inherit; font-size: 13px; font-weight: 600; cursor: pointer; }
+.segmented button.on { background: var(--surface); color: var(--text); box-shadow: 0 1px 3px rgba(0,0,0,.12); }
+.set-control .template-pick { gap: 8px; }
+.set-control .template-option { padding: 6px; font-size: 12px; }
+.account-sample { margin-top: 12px; transform-origin: top left; }
+.account-sample .quote-doc { font-size: 13px; }
+.delete-form { margin-top: 12px; padding: 18px; border: 1px solid var(--line); border-radius: 12px; display: grid; gap: 12px; }
+.delete-form h3 { margin: 0; font-size: 15px; }
+.delete-form p { margin: 0; color: var(--muted); font-size: 13px; }
+.reason-list { display: grid; gap: 2px; margin: 0; padding: 0; border: 0; }
+.reason-list label, .check { display: flex; align-items: center; gap: 10px; min-height: 40px; font-size: 14px; cursor: pointer; }
+.reason-list input, .check input { width: 18px; height: 18px; accent-color: var(--error); flex-shrink: 0; }
+.delete-form textarea { width: 100%; padding: 8px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 14px; }
+@media (max-width: 640px) {
+  .set-card { padding: 18px; }
+  .set-row { flex-direction: column; align-items: stretch; }
+  .set-control { justify-content: flex-start; flex-basis: auto; }
+  .set-control > input, .set-control > textarea { max-width: none; }
+  .set-value { text-align: left; }
+}
+.set-card .button, .set-card button { border: 0; cursor: pointer; font-family: inherit; }
