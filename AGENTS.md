@@ -142,3 +142,8 @@ the commit message what changed and why.
   The two Supabase advisor warnings about anon SECURITY DEFINER functions are intentional.
   Next: notify the builder on accept (email / push), labour productivity per
   item (needs real data per region, do not guess).
+- Pricing decided (2026-12-08): Pro USD 8 / month, yearly USD 80 (2 months free), one price
+  worldwide. Free plan: 3 active projects, watermark on quotations, no client Accept link, no Excel
+  export. Do not enforce Free limits until Paddle checkout is live (otherwise users can't upgrade).
+- Waiting on the owner: Paddle seller approval; Brevo SMTP set in Supabase Auth (then switch sign-in
+  to a 6-digit email code and email the builder when a client accepts).
