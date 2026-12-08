@@ -171,9 +171,9 @@ export function AccountButton() {
     {open && <div className="account-pop">
       <p><strong>{first}</strong><br />{email}</p>
       {!pro && plan && <Link className="account-upgrade" to="/pricing" onClick={() => setOpen(false)}>Upgrade to Pro</Link>}
-      <Link to="/account" onClick={() => setOpen(false)}>Account settings</Link>
-      <Link to="/account#business" onClick={() => setOpen(false)}>Business details</Link>
-      <Link to="/account#plan" onClick={() => setOpen(false)}>Plan and billing</Link>
+      <Link to="/account/profile" onClick={() => setOpen(false)}>Account settings</Link>
+      <Link to="/account/business" onClick={() => setOpen(false)}>Business details</Link>
+      <Link to="/account/plan" onClick={() => setOpen(false)}>Plan and billing</Link>
       <button type="button" onClick={() => { setOpen(false); void supabase?.auth.signOut(); }}>Sign out</button>
     </div>}
   </div>;

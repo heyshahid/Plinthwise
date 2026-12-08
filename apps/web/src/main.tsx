@@ -89,7 +89,8 @@ function App() {
   const { pathname, hash } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
   const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account' };
-  const activeSection = extraTitles[cleanPath] ? { title: extraTitles[cleanPath] } as (typeof sections)[number] : sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
+  const titlePath = cleanPath.startsWith('/account') ? '/account' : cleanPath;
+  const activeSection = extraTitles[titlePath] ? { title: extraTitles[titlePath] } as (typeof sections)[number] : sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
   const [dark, setDark] = useState(() => {
     const saved = document.documentElement.dataset.theme;
@@ -170,7 +171,7 @@ function App() {
           <Route path="/refunds" element={<Refunds />} />
           <Route path="/signin" element={<SignIn startMode="signin" />} />
           <Route path="/signup" element={<SignIn startMode="signup" />} />
-          <Route path="/account" element={<AccountSettings />} />
+          <Route path="/account/*" element={<AccountSettings />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>

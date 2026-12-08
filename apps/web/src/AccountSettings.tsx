@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, NavLink, Navigate, Route, Routes } from 'react-router-dom';
+import { QuoteDoc, type QuoteSnapshot } from './QuoteDoc';
 import { supabase } from './sync';
 import { usePlan } from './plan';
 import { displayName, useSession } from './Account';
@@ -85,7 +86,7 @@ export function AccountSettings() {
   async function changeEmail(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
-    const { error } = await supabase.auth.updateUser({ email: newEmail.trim() }, { emailRedirectTo: new URL('account', window.location.origin + import.meta.env.BASE_URL).href });
+    const { error } = await supabase.auth.updateUser({ email: newEmail.trim() }, { emailRedirectTo: new URL('account/security', window.location.origin + import.meta.env.BASE_URL).href });
     say('email', error ? error.message : `We sent a confirmation link to ${newEmail.trim()}. Your email changes after you open it.`, !!error);
     if (!error) setNewEmail('');
   }
@@ -109,19 +110,46 @@ export function AccountSettings() {
   const preview = personal(withDefaults(business), profile);
   const supportMail = (subject: string, body: string) => `mailto:shahid@zotirlabs.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 
-  return <div className="account-page">
-    <section className="panel account-head">
-      <span className="account-avatar big" aria-hidden="true">{displayName(session)[0]?.toUpperCase()}</span>
-      <div>
-        <h1>{profile.fullName || displayName(session)}</h1>
-        <p>{email}{plan && <> · <span className={plan.pro ? 'plan-badge pro' : 'plan-badge'}>{plan.pro ? 'Pro' : 'Free'}</span></>}</p>
+  const tabs = [
+    { to: 'profile', label: 'Profile' },
+    { to: 'business', label: 'Business details' },
+    { to: 'design', label: 'Quotation design' },
+    { to: 'plan', label: 'Plan and billing' },
+    { to: 'security', label: 'Sign-in and security' },
+    { to: 'delete', label: 'Delete account' },
+  ];
+  const today = new Date();
+  const fmt = (d: Date) => d.toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+  const sample: QuoteSnapshot = {
+    v: 1,
+    business: { name: preview.name || 'Your business name', contact: contactLine(preview), template: business.template, logo: business.logo, signature: business.signature, signName: preview.signName },
+    number: 'Q-0001', date: fmt(today), validUntil: fmt(new Date(today.getTime() + 30 * 864e5)),
+    client: { name: 'Sample client', contact: 'Client address' }, projectName: 'Sample house',
+    currency: 'your currency',
+    lines: [
+      { label: 'Brick masonry', details: '9 inch wall', qty: '120 m²', rate: '—', amount: '—' },
+      { label: 'Plaster', details: 'Both sides', qty: '240 m²', rate: '—', amount: '—' },
+    ],
+    subtotal: '—', total: '—', terms: business.terms || '',
+  };
+
+  return <div className="account-layout">
+    <aside className="account-side">
+      <div className="account-head">
+        <span className="account-avatar big" aria-hidden="true">{displayName(session)[0]?.toUpperCase()}</span>
+        <div>
+          <strong>{profile.fullName || displayName(session)}</strong>
+          <span>{plan && <span className={plan.pro ? 'plan-badge pro' : 'plan-badge'}>{plan.pro ? 'Pro' : 'Free'}</span>}</span>
+        </div>
       </div>
-    </section>
-
-    <nav className="account-jump" aria-label="Account sections">
-      <a href="#profile">Profile</a><a href="#business">On your quotes</a><a href="#plan">Plan</a><a href="#signin">Sign-in and security</a><a href="#delete">Delete account</a>
-    </nav>
-
+      <nav className="account-tabs" aria-label="Account settings">
+        {tabs.map(t => <NavLink key={t.to} to={`/account/${t.to}`} className={t.to === 'delete' ? 'danger' : undefined}>{t.label}</NavLink>)}
+      </nav>
+    </aside>
+    <div className="account-main">
+      <Routes>
+        <Route index element={<Navigate to="profile" replace />} />
+        <Route path="profile" element={<>
     <section className="panel" id="profile" aria-labelledby="profile-title">
       <h2 id="profile-title">Your profile</h2>
       <p>About you, the person using Plinthwise.</p>
@@ -129,12 +157,14 @@ export function AccountSettings() {
         <label className="field" htmlFor="pf-name">Full name<input id="pf-name" autoComplete="name" value={profile.fullName} maxLength={80} onChange={e => setProfile({ ...profile, fullName: e.target.value })} /></label>
         <label className="field" htmlFor="pf-role"><span>Designation <span className="optional">(e.g. Director, Estimator)</span></span><input id="pf-role" autoComplete="organization-title" value={profile.designation} maxLength={80} onChange={e => setProfile({ ...profile, designation: e.target.value })} /></label>
         <label className="field" htmlFor="pf-phone">Phone<input id="pf-phone" type="tel" autoComplete="tel" value={profile.phone} maxLength={40} onChange={e => setProfile({ ...profile, phone: e.target.value })} /></label>
-        <div className="field"><span className="field-label">Email</span><p className="account-static">{email} <a href="#signin">Change</a></p></div>
+        <div className="field"><span className="field-label">Email</span><p className="account-static">{email} <Link to="/account/security">Change</Link></p></div>
         <button className="button primary" type="submit" disabled={saving}>Save profile</button>
       </form>
       {note('profile')}
     </section>
 
+        </>} />
+        <Route path="business" element={<>
     <section className="panel" id="business" aria-labelledby="business-title">
       <h2 id="business-title">On your quotes</h2>
       <p>Enter these once. Every quotation you make uses them automatically.</p>
@@ -151,6 +181,17 @@ export function AccountSettings() {
         <label className="field" htmlFor="bz-web"><span>Website <span className="optional">(optional)</span></span><input id="bz-web" value={business.website || ''} maxLength={120} onChange={e => updateBusiness({ ...business, website: e.target.value })} /></label>
         <label className="field" htmlFor="bz-tax"><span>Tax or registration no. <span className="optional">(optional)</span></span><input id="bz-tax" value={business.taxId || ''} maxLength={60} onChange={e => updateBusiness({ ...business, taxId: e.target.value })} /></label>
 
+        <button className="button primary" type="submit" disabled={saving}>Save details</button>
+      </form>
+      {note('business')}
+          </section>
+
+        </>} />
+        <Route path="design" element={<>
+    <section className="panel" aria-labelledby="design-title">
+      <h2 id="design-title">Quotation design</h2>
+      <p>Your logo, signature, usual terms and look. Changes show in the sample below straight away and are saved on this device.</p>
+      <div className="account-form">
         <div className="field">
           <span className="field-label">Logo</span>
           <div className="image-pick">
@@ -177,16 +218,17 @@ export function AccountSettings() {
           </label>)}
         </fieldset>
 
-        <div className="field wide account-preview" aria-label="How your quotes will start">
-          <span className="field-label">Preview</span>
-          <div>{business.logo && <img src={business.logo} alt="" />}<strong>{preview.name || 'Your name'}</strong><span>{contactLine(preview) || 'Add your address, phone or email above.'}</span></div>
-        </div>
-        <button className="button primary" type="submit" disabled={saving}>Save details</button>
-      </form>
+      </div>
       {note('business')}
       <p className="account-small">Logo and signature are kept on this device. Add them again on a new device.</p>
     </section>
-
+    <section className="panel" aria-label="Sample quotation">
+      <h2>Sample quotation</h2>
+      <p>This is how your quotes will look.</p>
+      <div className="account-sample"><QuoteDoc doc={sample} /></div>
+    </section>
+        </>} />
+        <Route path="plan" element={<>
     <section className="panel" id="plan" aria-labelledby="plan-title">
       <h2 id="plan-title">Plan and billing</h2>
       {!plan ? <p>Checking your plan…</p> : plan.pro ? <>
@@ -203,6 +245,8 @@ export function AccountSettings() {
       </>}
     </section>
 
+        </>} />
+        <Route path="security" element={<>
     <section className="panel" id="signin" aria-labelledby="signin-title">
       <h2 id="signin-title">Sign-in and security</h2>
       <p>{google ? 'You sign in with Google.' : 'You sign in with a code we email you.'} Plinthwise has no password to remember, so there is no password to steal or reset.</p>
@@ -218,6 +262,8 @@ export function AccountSettings() {
       {note('security')}
     </section>
 
+        </>} />
+        <Route path="delete" element={<>
     <section className="panel account-danger" id="delete" aria-labelledby="delete-title">
       <h2 id="delete-title">Delete account</h2>
       <p>This removes your account and the projects saved to it. Projects on this device stay until you clear them. {plan?.pro ? 'Cancel your Pro plan first.' : ''}</p>
@@ -230,5 +276,9 @@ export function AccountSettings() {
         </div>
       </div>}
     </section>
+        </>} />
+        <Route path="*" element={<Navigate to="profile" replace />} />
+      </Routes>
+    </div>
   </div>;
 }

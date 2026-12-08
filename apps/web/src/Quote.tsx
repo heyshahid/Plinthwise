@@ -102,10 +102,10 @@ export function Quote() {
     <div className="panel no-print quote-setup">
       <Link className="back-link" to={`/projects/${id}`}>← Estimate</Link>
       <h1 id="quote-title">Quotation</h1>
-      <p>Fill in your client’s details, then print, save as PDF or share. Your own details come from <Link to="/account">Account settings</Link>, so you enter them once.</p>
+      <p>Fill in your client’s details, then print, save as PDF or share. Your own details come from <Link to="/account/business">Account settings</Link>, so you enter them once.</p>
       <div className="quote-fields">
         <div className="field"><label htmlFor="biz-name">Your business name</label><input id="biz-name" value={business.name} maxLength={120} onChange={e => saveBusiness({ ...business, name: e.target.value })} /></div>
-        <div className="field"><span className="field-label">Your contact details</span><p className="quote-contact-preview">{contactLine(business) || 'Not added yet.'} <Link to="/account">Edit</Link></p></div>
+        <div className="field"><span className="field-label">Your contact details</span><p className="quote-contact-preview">{contactLine(business) || 'Not added yet.'} <Link to="/account/business">Edit</Link></p></div>
         <div className="field"><label htmlFor="client-name">Client name</label><input id="client-name" key={`n${project.id}`} defaultValue={project.clientName || ''} maxLength={120} onBlur={e => saveProject({ clientName: e.target.value.trim() || undefined })} /></div>
         <div className="field"><label htmlFor="client-contact">Client phone, email or site address</label><input id="client-contact" key={`c${project.id}`} defaultValue={project.clientContact || ''} maxLength={300} onBlur={e => saveProject({ clientContact: e.target.value.trim() || undefined })} /></div>
         <div className="field"><label htmlFor="valid-days">Valid for (days)</label><input id="valid-days" inputMode="numeric" key={`v${project.id}`} defaultValue={validDays} onBlur={e => { const v = Math.round(Number(e.target.value)); if (v >= 1 && v <= 365) saveProject({ quoteValidDays: v }); else e.target.value = String(validDays); }} /></div>
