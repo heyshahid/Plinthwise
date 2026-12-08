@@ -111,3 +111,12 @@ npm run typecheck
 
 Run the tests and the type check, update this file if a rule or the layout changed, and say in
 the commit message what changed and why.
+
+## Status (2026-12-08)
+- Done on `v3`: region wizard, projects (Dexie + Supabase sync), email magic-link sign-in,
+  estimate screen (slab, steel mesh, brick wall, plaster, tiles, paint, electrical points),
+  quotation page (print / PDF / share), suggestion box (`feedback` table, read in the dashboard).
+- Sign-in is a magic link because Supabase's default email can't be edited without custom SMTP.
+  Default email allows only ~2 emails an hour. Set up custom SMTP (e.g. Brevo) before launch.
+- Still to do before merging `v3` into `main`: import of v2 data, GitHub Pages build workflow,
+  then move the old app to its own branch.
