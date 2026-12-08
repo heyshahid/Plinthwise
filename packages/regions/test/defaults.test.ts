@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { regions } from '../src/index';
+import { regions, getLandAreaUnits } from '../src/index';
 
 describe('region display defaults', () => {
   it('uses customary area and volume for US projects', () => {
@@ -18,6 +18,17 @@ describe('region display defaults', () => {
       if (region.units === 'imperial') {
         expect(region.areaUnit).toBe('sqft');
         expect(['cft', 'yd3']).toContain(region.volumeUnit);
+      }
+    }
+  });
+
+  it('keeps local land units within their region', () => {
+    for (const region of regions) {
+      const units = getLandAreaUnits(region.code);
+      expect(units).toContain(region.areaUnit);
+      if (region.code !== 'PK' && region.code !== 'IN') {
+        expect(units).not.toContain('marla');
+        expect(units).not.toContain('kanal');
       }
     }
   });

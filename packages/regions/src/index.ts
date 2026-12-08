@@ -1,4 +1,5 @@
 export type AreaUnit = 'm2' | 'sqft' | 'marla';
+export type LandAreaUnit = 'm2' | 'sqft' | 'sqyd' | 'marla' | 'kanal' | 'acre' | 'hectare';
 export type VolumeUnit = 'm3' | 'cft' | 'yd3';
 export type MoneyFormat = 'standard' | 'lakh-crore';
 export type Region = { areaUnit: AreaUnit; volumeUnit: VolumeUnit; moneyFormat: MoneyFormat; showDisplayOptions: boolean; allowedAreaUnits: AreaUnit[]; allowedVolumeUnits: VolumeUnit[]; allowedMoneyFormats: MoneyFormat[]; code: string; country: string; currency: string; units: 'metric' | 'imperial'; taxLabel: string; suggestedTax: number; construction: string; rateStatus: string; templates: string[] };
@@ -12,5 +13,17 @@ export const regions: Region[] = [
   { code: 'AU', country: 'Australia', suggestedTax: 10, currency: 'AUD', units: 'metric', areaUnit: 'm2', volumeUnit: 'm3', moneyFormat: 'standard', showDisplayOptions: false, allowedAreaUnits: ['m2'], allowedVolumeUnits: ['m3'], allowedMoneyFormats: ['standard'], taxLabel: 'GST requires review', construction: 'Timber frame', rateStatus: 'Add your local rates', templates: ['Residential', 'Renovation'] },
 ];
 export const getRegion = (code: string) => regions.find(region => region.code === code);
+
+/** Land-measurement units offered by each region's planning tools. */
+const landAreaUnits: Record<string, LandAreaUnit[]> = {
+  US: ['sqft', 'sqyd', 'acre', 'm2', 'hectare'],
+  CA: ['m2', 'sqft', 'acre', 'hectare'],
+  GB: ['m2', 'sqft', 'sqyd', 'acre', 'hectare'],
+  AE: ['m2', 'sqft', 'sqyd', 'hectare'],
+  PK: ['sqft', 'marla', 'kanal', 'sqyd', 'acre', 'm2', 'hectare'],
+  IN: ['sqft', 'marla', 'kanal', 'sqyd', 'acre', 'm2', 'hectare'],
+  AU: ['m2', 'sqft', 'acre', 'hectare'],
+};
+export const getLandAreaUnits = (code: string): LandAreaUnit[] => landAreaUnits[code] || ['m2', 'sqft', 'hectare'];
 
 

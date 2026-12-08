@@ -28,4 +28,9 @@ describe('house planning cost', () => {
     expect(r.total).toBe(500);
     expect(r.rows).toHaveLength(1);
   });
+  it('returns the same total for equivalent square-foot and square-metre rates', () => {
+    const sqftPlan = housePlan({ coveredAreaM2: 92.90304, rateAreaUnit: 'sqft', type: 'grey', mode: 'with-material', categories: [{ ...categories[0]!, materialRate: 10, labourRate: 5 }] });
+    const metricPlan = housePlan({ coveredAreaM2: 92.90304, rateAreaUnit: 'm2', type: 'grey', mode: 'with-material', categories: [{ ...categories[0]!, materialRate: 107.6391041671, labourRate: 53.81955208355 }] });
+    expect(sqftPlan.total).toBeCloseTo(metricPlan.total);
+  });
 });
