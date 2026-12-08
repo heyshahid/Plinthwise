@@ -35,6 +35,9 @@ export type EstimateItem = {
   rate: number;
   createdAt: string;
   updatedAt: string;
+  ownerId?: string;
+  deletedAt?: string | null;
+  dirty?: boolean;
 };
 
 class PlinthwiseDatabase extends Dexie {
@@ -45,6 +48,7 @@ class PlinthwiseDatabase extends Dexie {
     this.version(1).stores({ projects: 'id, updatedAt, status' });
     this.version(2).stores({ projects: 'id, updatedAt, status, ownerId, dirty' });
     this.version(3).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt' });
+    this.version(4).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt, ownerId, dirty' });
   }
 }
 

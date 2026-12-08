@@ -1,4 +1,4 @@
-import { M2_PER_MARLA, M3_PER_YD3, M_PER_FT, M_PER_IN, toCft, toSqft } from '@plinthwise/engine';
+import { M2_PER_MARLA, M2_PER_SQFT, M3_PER_YD3, M_PER_FT, M_PER_IN, toCft, toSqft } from '@plinthwise/engine';
 import type { Project } from './db';
 
 /** Unit labels and conversions for one project. The engine stays SI; these only translate at the edges. */
@@ -13,6 +13,11 @@ export function projectUnits(project: Project) {
     length: (v: number) => (imperial ? v * M_PER_FT : v),
     /** Typed thickness → metres. */
     thickness: (v: number) => (imperial ? v * M_PER_IN : v / 1000),
+    /** Metres → typed length / thickness, for editing a saved line. */
+    fromLength: (m: number) => (imperial ? m / M_PER_FT : m),
+    fromThickness: (m: number) => (imperial ? m / M_PER_IN : m * 1000),
+    /** Typed area in the display unit → m². */
+    toM2: (v: number) => (area === 'sqft' ? v * M2_PER_SQFT : area === 'marla' ? v * M2_PER_MARLA : v),
     areaLabel: area === 'sqft' ? 'sq ft' : area === 'marla' ? 'marla' : 'm²',
     area: (m2: number) => (area === 'sqft' ? toSqft(m2) : area === 'marla' ? m2 / M2_PER_MARLA : m2),
     volumeLabel: volume === 'cft' ? 'cu ft' : volume === 'yd3' ? 'yd³' : 'm³',

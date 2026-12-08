@@ -272,3 +272,7 @@
 .tax-field { display: flex; align-items: center; gap: 8px; font-weight: 650; }
 .tax-field input { width: 80px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
 .explain .explain-note { list-style: none; margin-left: -20px; color: var(--muted); }
+.form-buttons { display: flex; gap: 10px; }
+.form-buttons .button { margin-top: 0; border: 0; cursor: pointer; }
+.form-buttons .button:not(.primary) { background: var(--surface); border: 1px solid var(--line); }
+.estimate-lines > li.editing { border-color: var(--tape); box-shadow: 0 0 0 2px var(--tape) inset; }

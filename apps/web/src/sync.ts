@@ -1,5 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
-import { db, type Project } from './db';
+import type { Table } from 'dexie';
+import { db, type EstimateItem, type Project } from './db';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -13,26 +14,83 @@ type RemoteProject = {
   deleted_at: string | null;
 };
 
-function toLocal(row: RemoteProject): Project {
-  return {
+type RemoteItem = {
+  id: string; owner_id: string; project_id: string; kind: EstimateItem['kind']; label: string;
+  length_m: number; width_m: number; thickness_m: number; openings_m2: number | null; coats: number | null;
+  waste_pct: number; rate: number; created_at: string; updated_at: string; deleted_at: string | null;
+};
+
+const projectMap = {
+  toLocal: (row: RemoteProject): Project => ({
     id: row.id, ownerId: row.owner_id, name: row.name, country: row.country,
     currency: row.currency || undefined, units: row.units || undefined,
     taxPercent: row.tax_percent ?? undefined, areaUnit: row.area_unit || undefined,
     volumeUnit: row.volume_unit || undefined, moneyFormat: row.money_format || undefined,
     status: row.status, createdAt: row.created_at, updatedAt: row.updated_at,
     deletedAt: row.deleted_at, dirty: false,
-  };
-}
-
-function toRemote(project: Project, ownerId: string): RemoteProject {
-  return {
+  }),
+  toRemote: (project: Project, ownerId: string): RemoteProject => ({
     id: project.id, owner_id: ownerId, name: project.name, country: project.country,
     currency: project.currency || null, units: project.units || null,
     tax_percent: project.taxPercent ?? null, area_unit: project.areaUnit || null,
     volume_unit: project.volumeUnit || null, money_format: project.moneyFormat || null,
     status: project.status, created_at: project.createdAt, updated_at: project.updatedAt,
     deleted_at: project.deletedAt || null,
-  };
+  }),
+};
+
+const itemMap = {
+  toLocal: (row: RemoteItem): EstimateItem => ({
+    id: row.id, ownerId: row.owner_id, projectId: row.project_id, kind: row.kind, label: row.label,
+    lengthM: Number(row.length_m), widthM: Number(row.width_m), thicknessM: Number(row.thickness_m),
+    openingsM2: row.openings_m2 == null ? undefined : Number(row.openings_m2), coats: row.coats ?? undefined,
+    wastePct: Number(row.waste_pct), rate: Number(row.rate), createdAt: row.created_at, updatedAt: row.updated_at,
+    deletedAt: row.deleted_at, dirty: false,
+  }),
+  toRemote: (item: EstimateItem, ownerId: string): RemoteItem => ({
+    id: item.id, owner_id: ownerId, project_id: item.projectId, kind: item.kind, label: item.label,
+    length_m: item.lengthM, width_m: item.widthM, thickness_m: item.thicknessM,
+    openings_m2: item.openingsM2 ?? null, coats: item.coats ?? null, waste_pct: item.wastePct, rate: item.rate,
+    created_at: item.createdAt, updated_at: item.updatedAt, deleted_at: item.deletedAt || null,
+  }),
+};
+
+type Row = { id: string; updatedAt: string; ownerId?: string; dirty?: boolean };
+type RemoteRow = { id: string; updated_at: string };
+
+/** Two-way sync of one table: newer side wins, local edits made during upload stay queued. */
+async function syncTable<L extends Row, R extends RemoteRow>(
+  table: Table<L, string>, remoteName: string, ownerId: string,
+  map: { toLocal: (row: R) => L; toRemote: (row: L, ownerId: string) => R },
+  belongs: (row: L) => boolean = () => true,
+): Promise<void> {
+  if (!supabase) return;
+  // Keep another account's cached rows separate. Unclaimed offline rows join this account.
+  const local = (await table.toArray()).filter(row => (!row.ownerId || row.ownerId === ownerId) && belongs(row));
+  const byId = new Set(local.map(row => row.id));
+  const remote = new Map<string, R>();
+  for (let start = 0; ; start += 500) {
+    const { data, error } = await supabase.from(remoteName).select('*').eq('owner_id', ownerId).order('id').range(start, start + 499);
+    if (error) throw error;
+    for (const row of (data || []) as R[]) remote.set(row.id, row);
+    if (!data || data.length < 500) break;
+  }
+  for (const row of local) {
+    const cloud = remote.get(row.id);
+    if (cloud && Date.parse(cloud.updated_at) > Date.parse(row.updatedAt)) {
+      await table.put(map.toLocal(cloud));
+      continue;
+    }
+    if (!cloud || row.dirty || Date.parse(row.updatedAt) > Date.parse(cloud.updated_at)) {
+      const { error } = await supabase.from(remoteName).upsert(map.toRemote(row, ownerId), { onConflict: 'id' });
+      if (error) throw error;
+      const current = await table.get(row.id);
+      if (current?.updatedAt === row.updatedAt) await table.update(row.id, { ownerId, dirty: false } as never);
+      continue;
+    }
+    if (!row.ownerId) await table.update(row.id, { ownerId } as never);
+  }
+  for (const row of remote.values()) if (!byId.has(row.id)) await table.put(map.toLocal(row));
 }
 
 let running: Promise<void> | null = null;
@@ -43,39 +101,20 @@ export function syncProjects(ownerId: string): Promise<void> {
   return running;
 }
 
+/** Sync now if someone is signed in; quietly does nothing otherwise. */
+export async function syncIfSignedIn(): Promise<void> {
+  if (!supabase || !navigator.onLine) return;
+  const { data } = await supabase.auth.getSession();
+  const ownerId = data.session?.user.id;
+  if (ownerId) await syncProjects(ownerId).catch(() => undefined);
+}
+
 async function doSync(ownerId: string): Promise<void> {
   if (!supabase || !navigator.onLine) return;
   const { data: { user }, error: authError } = await supabase.auth.getUser();
   if (authError || user?.id !== ownerId) throw new Error('Sign in again to sync projects.');
-
-  // Keep another account's cached projects separate. Unclaimed offline projects join this account.
-  const local = (await db.projects.toArray()).filter(project => !project.ownerId || project.ownerId === ownerId);
-  const byId = new Map(local.map(project => [project.id, project]));
-  const remote = new Map<string, RemoteProject>();
-  for (let start = 0; ; start += 500) {
-    const { data, error } = await supabase.from('projects').select('*').eq('owner_id', ownerId).order('id').range(start, start + 499);
-    if (error) throw error;
-    for (const row of (data || []) as RemoteProject[]) remote.set(row.id, row);
-    if (!data || data.length < 500) break;
-  }
-
-  for (const project of local) {
-    const cloud = remote.get(project.id);
-    if (cloud && Date.parse(cloud.updated_at) > Date.parse(project.updatedAt)) {
-      await db.projects.put(toLocal(cloud));
-      continue;
-    }
-    if (!cloud || project.dirty || Date.parse(project.updatedAt) > Date.parse(cloud.updated_at)) {
-      const { error } = await supabase.from('projects').upsert(toRemote(project, ownerId), { onConflict: 'id' });
-      if (error) throw error;
-      // A user edit during upload must stay queued for the next sync.
-      const current = await db.projects.get(project.id);
-      if (current?.updatedAt === project.updatedAt) await db.projects.update(project.id, { ownerId, dirty: false });
-      continue;
-    }
-    if (!project.ownerId) await db.projects.update(project.id, { ownerId });
-  }
-  for (const row of remote.values()) {
-    if (!byId.has(row.id)) await db.projects.put(toLocal(row));
-  }
+  // Projects first: an item can only be stored once its project exists in the cloud.
+  await syncTable(db.projects, 'projects', ownerId, projectMap);
+  const mine = new Set((await db.projects.toArray()).filter(p => p.ownerId === ownerId).map(p => p.id));
+  await syncTable(db.items, 'estimate_items', ownerId, itemMap, item => mine.has(item.projectId));
 }
