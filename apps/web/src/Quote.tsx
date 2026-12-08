@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { estimateTotals } from '@plinthwise/engine';
@@ -6,9 +6,10 @@ import { getRegion } from '@plinthwise/regions';
 import { db, type Project } from './db';
 import { formatMoney, formatNumber } from './display';
 import { calculate } from './Estimate';
-import { syncIfSignedIn } from './sync';
+import { supabase, syncIfSignedIn } from './sync';
+import { QuoteDoc, type QuoteSnapshot } from './QuoteDoc';
 
-type Template = 'classic' | 'bold' | 'minimal';
+type Template = QuoteSnapshot['business']['template'];
 type Business = {
   name: string; contact: string; template: Template;
   /** Small images as data URLs, resized before saving so they fit in local storage. */
@@ -82,6 +83,18 @@ export function Quote() {
     } catch (e) { setStatus((e as Error).message); }
   }
   const terms = project.quoteNotes || business.terms || '';
+  const doc: QuoteSnapshot = {
+    v: 1,
+    business: { name: business.name, contact: business.contact, template: business.template, logo: business.logo, signature: business.signature, signName: business.signName },
+    number, date: date(today), validUntil: date(until),
+    client: { name: project.clientName || '', contact: project.clientContact || '' },
+    projectName: project.name, currency,
+    lines: lines.map(l => ({ label: l.item.label, details: l.details.join(' · '), qty: `${formatNumber(l.qty)} ${l.unit}`, rate: money(l.item.rate), amount: money(l.qty * l.item.rate) })),
+    subtotal: money(totals.subtotal),
+    tax: taxPct > 0 ? { label: `${taxLabel} (${taxPct}%)`, amount: money(totals.tax) } : undefined,
+    total: money(totals.total), terms,
+  };
+  const validUntilIso = until.toISOString().slice(0, 10);
   async function exportExcel() {
     const { default: writeXlsxFile } = await import('write-excel-file/browser');
     const bold = { fontWeight: 'bold' as const };
@@ -170,57 +183,78 @@ export function Quote() {
         <button className="button" type="button" onClick={() => { void share(); }}>Share</button>
       </div>
       {status && <p role="status">{status}</p>}
+      <ShareLinks projectId={id} doc={doc} validUntil={validUntilIso} canShare={lines.length > 0} />
     </div>
 
-    <article className={`quote-doc tpl-${business.template}`} aria-label="Quotation preview">
-      <header className="quote-head">
-        <div className="quote-from">
-          {business.logo && <img className="quote-logo" src={business.logo} alt="" />}
-          <h2>{business.name || 'Your business name'}</h2>
-          {business.contact && <p>{business.contact}</p>}
-        </div>
-        <div className="quote-ref">
-          <strong>QUOTATION</strong>
-          <span>{number}</span>
-          <span>Date: {date(today)}</span>
-          <span>Valid until: {date(until)}</span>
-        </div>
-      </header>
-      <div className="quote-to">
-        <span>Prepared for</span>
-        <strong>{project.clientName || 'Client name'}</strong>
-        {project.clientContact && <p>{project.clientContact}</p>}
-        <p>Project: {project.name}</p>
-      </div>
-      {lines.length === 0 ? <p>No work in this estimate yet.</p> : <table className="quote-table">
-        <thead><tr><th scope="col">#</th><th scope="col">Work</th><th scope="col" className="num">Quantity</th><th scope="col" className="num">Rate</th><th scope="col" className="num">Amount</th></tr></thead>
-        <tbody>{lines.map((line, i) => <tr key={line.item.id}>
-          <td>{i + 1}</td>
-          <td><strong>{line.item.label}</strong><small>{line.details.join(' · ')}</small></td>
-          <td className="num">{formatNumber(line.qty)} {line.unit}</td>
-          <td className="num">{money(line.item.rate)}</td>
-          <td className="num">{money(line.qty * line.item.rate)}</td>
-        </tr>)}</tbody>
-      </table>}
-      <dl className="estimate-totals quote-totals">
-        <div><dt>Subtotal</dt><dd>{money(totals.subtotal)}</dd></div>
-        {taxPct > 0 && <div><dt>{taxLabel} ({taxPct}%)</dt><dd>{money(totals.tax)}</dd></div>}
-        <div className="grand"><dt>Total</dt><dd>{money(totals.total)}</dd></div>
-      </dl>
-      {terms && <div className="quote-notes"><strong>Notes and terms</strong><p>{terms}</p></div>}
-      <div className="quote-sign">
-        <div>
-          {business.signature ? <img src={business.signature} alt="" /> : <span className="sign-space" />}
-          <span className="sign-line">{business.signName || business.name || 'Authorised signature'}</span>
-          <small>For {business.name || 'the contractor'}</small>
-        </div>
-        <div>
-          <span className="sign-space" />
-          <span className="sign-line">Accepted by client</span>
-          <small>Name, signature and date</small>
-        </div>
-      </div>
-      <footer className="quote-foot">Quantities worked out with Plinthwise. Prices in {currency}.</footer>
-    </article>
+    <QuoteDoc doc={doc} />
   </section>;
+}
+
+type ShareRow = { id: string; status: 'sent' | 'accepted' | 'withdrawn'; created_at: string; accepted_name: string | null; accepted_at: string | null; snapshot: { total: string } };
+const shareUrl = (token: string) => `${location.origin}${import.meta.env.BASE_URL}q/${token}`;
+const shortDate = (iso: string) => new Date(iso).toLocaleDateString(undefined, { day: 'numeric', month: 'short', year: 'numeric' });
+
+/** Publish a frozen copy of this quotation as a link the client can open and accept. Needs sign-in. */
+function ShareLinks({ projectId, doc, validUntil, canShare }: { projectId: string; doc: QuoteSnapshot; validUntil: string; canShare: boolean }) {
+  const [signedIn, setSignedIn] = useState<boolean | undefined>(undefined);
+  const [rows, setRows] = useState<ShareRow[]>([]);
+  const [busy, setBusy] = useState(false);
+  const [note, setNote] = useState('');
+
+  async function refresh() {
+    if (!supabase) { setSignedIn(false); return; }
+    const { data: { session } } = await supabase.auth.getSession();
+    setSignedIn(!!session);
+    if (!session) return;
+    const { data } = await supabase.from('quote_shares').select('id,status,created_at,accepted_name,accepted_at,snapshot->total')
+      .eq('project_id', projectId).neq('status', 'withdrawn').order('created_at', { ascending: false }).limit(10);
+    setRows(((data || []) as unknown as (ShareRow & { total: string })[]).map(r => ({ ...r, snapshot: { total: r.total } })));
+  }
+  useEffect(() => { void refresh(); }, [projectId]);
+  useEffect(() => {
+    const again = () => { if (document.visibilityState === 'visible') void refresh(); };
+    document.addEventListener('visibilitychange', again);
+    return () => document.removeEventListener('visibilitychange', again);
+  }, [projectId]);
+
+  async function create() {
+    if (!supabase || !navigator.onLine) { setNote('You need to be online to make a link.'); return; }
+    setBusy(true); setNote('');
+    const { data, error } = await supabase.from('quote_shares').insert({ project_id: projectId, snapshot: doc, valid_until: validUntil }).select('id').single();
+    setBusy(false);
+    if (error || !data) { setNote('The link could not be made. Try again.'); return; }
+    await copy(data.id);
+    await refresh();
+  }
+  async function copy(token: string) {
+    try { await navigator.clipboard.writeText(shareUrl(token)); setNote('Link copied.'); } catch { setNote(shareUrl(token)); }
+  }
+  async function withdraw(token: string) {
+    if (!supabase) return;
+    await supabase.from('quote_shares').update({ status: 'withdrawn', updated_at: new Date().toISOString() }).eq('id', token);
+    await refresh();
+  }
+  const message = (token: string) => `Quotation ${doc.number} from ${doc.business.name || 'us'} for ${doc.projectName}: ${doc.total}. View and accept here: ${shareUrl(token)}`;
+
+  return <div className="quote-share">
+    <h2>Send for acceptance</h2>
+    {signedIn === undefined ? <p>Checking sign-in…</p> : !signedIn ? <p>Sign in on the <Link to="/projects">Projects</Link> page to send a link your client can open and accept.</p> : <>
+      <p>Your client opens the link, reads the quotation and taps Accept. Each link is a fixed copy: if you change the estimate, make a new link.</p>
+      <button className="button primary" type="button" disabled={busy || !canShare} onClick={() => { void create(); }}>{busy ? 'Making link…' : 'Make client link'}</button>
+      {note && <p role="status" className="share-note">{note}</p>}
+      {rows.length > 0 && <ul className="share-list">{rows.map(r => <li key={r.id}>
+        <div>
+          <strong className={r.status === 'accepted' ? 'share-accepted' : undefined}>{r.status === 'accepted' ? `Accepted by ${r.accepted_name}` : 'Waiting for client'}</strong>
+          <span>{r.snapshot.total} · sent {shortDate(r.created_at)}{r.accepted_at ? ` · accepted ${shortDate(r.accepted_at)}` : ''}</span>
+        </div>
+        <div className="share-actions">
+          <button type="button" className="text-button" onClick={() => { void copy(r.id); }}>Copy link</button>
+          <a className="text-button" href={`https://wa.me/?text=${encodeURIComponent(message(r.id))}`} target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <a className="text-button" href={`mailto:?subject=${encodeURIComponent(`Quotation ${doc.number}`)}&body=${encodeURIComponent(message(r.id))}`}>Email</a>
+          <a className="text-button" href={shareUrl(r.id)} target="_blank" rel="noopener noreferrer">Open</a>
+          {r.status === 'sent' && <button type="button" className="text-button danger" onClick={() => { void withdraw(r.id); }}>Withdraw</button>}
+        </div>
+      </li>)}</ul>}
+    </>}
+  </div>;
 }

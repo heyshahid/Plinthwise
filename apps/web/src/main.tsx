@@ -2,6 +2,7 @@ import '@fontsource-variable/inter/wght.css';
 import './styles.css';
 import './catalogue.css';
 import { Catalogue } from './Catalogue';
+import { ClientQuote } from './ClientQuote';
 import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
 import { Estimate } from './Estimate';
@@ -95,6 +96,7 @@ function App() {
   }, []);
 
   useEffect(() => {
+    if (cleanPath.startsWith('/q/')) return;
     document.title = activeSection ? `${activeSection.title} · Plinthwise` : 'Page not found · Plinthwise';
     document.getElementById('main')?.focus();
     window.scrollTo(0, 0);
@@ -106,6 +108,9 @@ function App() {
     setDark(!dark);
     try { localStorage.setItem('plinthwise.theme', theme); } catch { /* Storage may be disabled. */ }
   }
+
+  // A client's share link: a page of its own, without the builder's workspace around it.
+  if (cleanPath.startsWith('/q/')) return <Routes><Route path="/q/:token" element={<ClientQuote />} /></Routes>;
 
   return (
     <div className="shell">

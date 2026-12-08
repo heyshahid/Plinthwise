@@ -134,5 +134,11 @@ the commit message what changed and why.
 - Quotation: letterhead (logo, signature image, signer name, usual terms) kept in localStorage
   `plinthwise.business`; 3 designs (Classic, Bold, Minimal); client acceptance block; Excel export
   with `write-excel-file` (loaded only on click).
-  Next: share link with client Accept (needs a Supabase table + public page), sync the rate book,
-  labour productivity per item (needs real data per region, do not guess).
+- Client share link: Quote page → "Make client link" (signed-in only) saves a frozen `QuoteSnapshot`
+  (money already formatted) in `public.quote_shares`. Client opens `/q/<uuid>` (no shell, no sign-in);
+  reads via RPC `get_quote_share`, accepts via `accept_quote_share` (name + tick; only 'sent' and
+  unexpired). Anon cannot read the table itself. Owner sees status, copies / WhatsApps / emails or
+  withdraws links. `QuoteDoc.tsx` draws both the builder preview and the client page.
+  The two Supabase advisor warnings about anon SECURITY DEFINER functions are intentional.
+  Next: notify the builder on accept (email / push), sync the rate book, labour productivity per
+  item (needs real data per region, do not guess).

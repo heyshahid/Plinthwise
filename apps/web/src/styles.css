@@ -391,3 +391,29 @@
   .tpl-bold .grand, .tpl-bold .quote-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 }
 @media (max-width: 600px) { .quote-sign { grid-template-columns: 1fr; } }
+
+/* Share for acceptance */
+.quote-share { margin-top: 24px; padding: 20px; border-radius: 14px; background: var(--soft); }
+.quote-share h2 { font-size: 18px; margin-bottom: 6px; }
+.quote-share .button { margin-top: 14px !important; }
+.share-note { margin-top: 10px; word-break: break-all; }
+.share-list { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+.share-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 16px; padding: 12px 14px; border-radius: 10px; background: var(--surface); }
+.share-list li > div:first-child { display: grid; }
+.share-list span { color: var(--muted); font-size: 14px; }
+.share-accepted { color: var(--online); }
+.share-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.share-actions .text-button { min-height: 44px; display: inline-flex; align-items: center; text-decoration: none; }
+/* Client page */
+.client-quote { max-width: 900px; margin: 0 auto; padding: 24px 16px 64px; display: grid; gap: 20px; }
+.client-bar { display: flex; flex-wrap: wrap; align-items: start; justify-content: space-between; gap: 16px; padding: 20px; border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); }
+.client-bar > .button { margin-top: 0; }
+.client-accept { display: grid; gap: 12px; flex: 1; min-width: 260px; max-width: 460px; }
+.client-accept h1 { font-size: 22px; letter-spacing: -0.02em; }
+.client-accept .button { margin-top: 4px; }
+.client-agree { display: flex; align-items: center; gap: 10px; min-height: 44px; }
+.client-agree input { width: 20px; height: 20px; }
+.client-status { flex: 1; font-weight: 600; }
+.client-status.ok { color: var(--online); }
+.accepted-stamp { display: grid; place-items: center start; color: #2f7d32; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; }
+@media print { .client-quote { padding: 0; max-width: none; } }
