@@ -324,3 +324,7 @@
 .feedback-kinds label { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 8px 14px; border: 1px solid var(--line); border-radius: 100px; cursor: pointer; }
 .feedback-kinds label:has(input:checked) { border-color: var(--tape); background: color-mix(in srgb, var(--tape) 18%, transparent); }
 .feedback-done { margin-top: 24px; padding: 24px; border-radius: 14px; background: var(--soft); }
+/* Line up every label and box from the top; the hint under "Work" no longer pushes its row's neighbours down. */
+.estimate-form { align-items: start; }
+.estimate-form .form-buttons { align-self: end; }
+.estimate-form .estimate-kind small { margin-top: -2px; }
