@@ -1,0 +1,101 @@
+# AGENTS.md — how to work on Plinthwise
+
+Read this first, every session. It is the short form of the product plan.
+
+## What we are building
+
+Plinthwise is a worldwide construction estimating app for small and mid-size builders:
+upload a drawing, measure it, price it with local rates, and send a branded quote the client
+accepts on a link. It works offline, on web, iPhone, Android, Windows and Mac.
+
+One line: **"Plans in. Priced quotes out."**
+
+This code lives on the **`v3` branch** of `heyshahid/Plinthwise`. The `main` branch is the live
+v2.9 app (GitHub Pages, local folder `BuildEstimate-Pro`): never push v3 work to `main`. v2.9 stays
+live until this version replaces it. Its audit lives in the plan doc, tab "Purani app ka audit".
+
+## Golden rules
+
+1. **All maths lives in `packages/engine`.** No screen, PDF or server function computes a
+   quantity or a price itself. If you need a new calculation, add it to the engine with tests.
+2. **SI units inside.** Metres, m², m³, kg, litres. Convert at the edges with `ft()`, `inch()`,
+   `sqft()`, `cft()`, `toFt()`, `toYd3()` … from `units.ts`. Never mix units inside a formula.
+3. **Every result explains itself.** Engine functions return `explain: string[]`. The UI shows it
+   when a user taps a total.
+4. **Tests are the contract.** `npm test` must pass before any commit. `test/golden.test.ts`
+   holds the v2.9 numbers; do not change a golden number without a written reason in the test.
+5. **Money stays in the project's own currency.** Exchange rates are for display and comparison
+   only; never convert a rate book with them.
+6. **Rates priority:** user's own rate → verified vendor rate → base rate × location index
+   (label the last one "estimate" in the UI).
+7. **AI suggests, the user confirms.** Nothing AI-made is sent to a client without review.
+8. **Never commit secrets** (.env, keys). Use environment variables.
+9. **Accessibility is not optional:** real buttons and labels, 44 px touch targets, text contrast
+   4.5:1, minimum text 12 px, honour `prefers-reduced-motion`.
+
+## Repo layout (target)
+
+```
+packages/engine      the only maths (done: concrete, mix, rebar, masonry, framing, drywall,
+                     paint, bid, milestones, takeoff geometry) — TypeScript + Vitest
+packages/catalogue   phases → categories → sub-categories → items (unit, formula, labour
+                     productivity, Economy / Standard / Luxury spec) as data files
+packages/regions     region packs as data: units, currency, tax, default rates, templates
+                     (us, uk, gulf, south-asia, australia first)
+apps/web             React + TypeScript + Vite; PWA; the same build wrapped by Capacitor for
+                     iOS / Android and by Tauri for Windows / Mac
+apps/admin           web dashboard: countries, tax, location index, catalogue, vendor approval
+supabase/            SQL migrations, row level security, edge functions
+```
+
+## Stack
+
+React 18 + TypeScript + Vite, TanStack Query, Zustand for UI state, IndexedDB (Dexie) for
+offline data with a sync queue, Supabase (Postgres, Auth, Storage) as the cloud, Paddle for
+payments, pdf.js for drawings, Capacitor (mobile), Tauri (desktop). Vitest for tests,
+Playwright for end-to-end.
+
+## Design system (premium, Apple-like)
+
+- Colours: Ink `#1D1D1F`, Tape yellow `#FFCC00` (primary action and highlights only),
+  Paper `#F5F5F7`, greys `#6E6E73` / `#86868B` / `#D2D2D7`, site green `#2F7D32`,
+  rust `#B5502C` for errors. Light and dark mode.
+- Type: `-apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Segoe UI", sans-serif`;
+  Inter is self-hosted for offline. Tabular numbers for money. Headlines tight
+  (letter-spacing −0.02 to −0.045 em), sentence case.
+- Shape: cards 18 px radius with soft shadow (no hard borders), pill buttons, 8 px spacing grid.
+- Motion: ease `cubic-bezier(.28,.11,.32,1)`, 200–600 ms; content rises in on scroll; numbers
+  count up; logo steps build on load. All off under reduced motion.
+- Logo: dark rounded tile with a stepped plinth (yellow base, two white steps).
+- The design reference is the "Plinthwise — Premium Sample" canvas: landing page, dashboard,
+  region setup, client quote page, takeoff with 3D view.
+
+## Phase 1 (do these in order)
+
+1. `apps/web` skeleton: routing, design tokens, layout (sidebar, tab bar on phone), offline shell.
+2. Region setup wizard (country → units, currency, tax, rates, templates) using `packages/regions`.
+3. Projects + offline storage (Dexie) + Supabase auth and sync.
+4. Catalogue v1: the 5 phases and their categories; concrete, masonry, rebar, plaster, flooring,
+   paint, electrical points wired to the engine.
+5. Branded quotation: logo, letterhead, terms, signature; 3 designer templates; PDF and Excel;
+   share by link, WhatsApp and email; client page with Accept.
+6. Suggestion box (form + screenshot) and import of the v2.9 backup JSON
+   (`buildestimate_v2_projects`, `_materials`, `_crews`, `_equipment`, `_suppliers`, `_settings`).
+7. Pro plan with Paddle; Free plan limits (3 active projects, watermark).
+
+Phase 2: AI plan takeoff, design studio with 3D, smart project folder, team roles, budget vs
+actual, multi-page PDF plans, voice input. Phase 3: vendor rates, leads marketplace, site diary,
+client portal, more languages.
+
+## Commands
+
+```
+npm install
+npm test          # all workspaces
+npm run typecheck
+```
+
+## When you finish a task
+
+Run the tests and the type check, update this file if a rule or the layout changed, and say in
+the commit message what changed and why.

@@ -1,0 +1,23 @@
+{
+  "name": "plinthwise",
+  "private": true,
+  "version": "3.0.0-alpha.1",
+  "description": "Plinthwise: plans in, priced quotes out. Construction estimating for builders everywhere.",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "test": "npm test --workspaces --if-present",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "dev": "npm run dev -w @plinthwise/web",
+    "build": "npm run build -w @plinthwise/web",
+    "preview": "npm run preview -w @plinthwise/web"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "vite": "^6.4.0"
+  }
+}
