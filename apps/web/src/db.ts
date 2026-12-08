@@ -22,10 +22,10 @@ export type Project = {
   dirty?: boolean;
 };
 
-export type EstimateKind = 'slab' | 'wall' | 'plaster' | 'paint' | 'tiles' | 'steel' | 'electric';
+export type EstimateKind = 'slab' | 'wall' | 'plaster' | 'paint' | 'tiles' | 'steel' | 'electric' | 'custom';
 
 /** Extra inputs some kinds need. Sizes in metres. */
-export type ItemParams = { bar?: string; spacingM?: number; layers?: number; tileLengthM?: number; tileWidthM?: number; perBox?: number; points?: number };
+export type ItemParams = { bar?: string; spacingM?: number; layers?: number; tileLengthM?: number; tileWidthM?: number; perBox?: number; points?: number; qty?: number; unitLabel?: string; section?: string };
 
 /** One line of a project's estimate. Sizes are stored in metres; the rate is per the project's display unit. */
 export type EstimateItem = {

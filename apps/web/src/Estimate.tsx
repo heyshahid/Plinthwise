@@ -13,7 +13,7 @@ import { syncIfSignedIn } from './sync';
 type KindInfo = {
   kind: EstimateKind; title: string; hint: string; group: string;
   second?: 'Width' | 'Height'; thickness?: boolean; thicknessDefault?: { metric: string; imperial: string };
-  openings?: boolean; coats?: boolean; tile?: boolean; steel?: boolean; points?: boolean; waste: string;
+  openings?: boolean; coats?: boolean; tile?: boolean; steel?: boolean; points?: boolean; custom?: boolean; waste: string;
 };
 
 const KINDS: KindInfo[] = [
@@ -24,6 +24,7 @@ const KINDS: KindInfo[] = [
   { kind: 'tiles', group: 'Finishes', title: 'Floor or wall tiles', hint: 'Priced by tiled area', second: 'Width', tile: true, waste: '10' },
   { kind: 'paint', group: 'Finishes', title: 'Paint', hint: 'Priced by painted area', second: 'Height', openings: true, coats: true, waste: '5' },
   { kind: 'electric', group: 'Services', title: 'Electrical points', hint: 'Priced per point: light, fan, socket or switch', points: true, waste: '5' },
+  { kind: 'custom', group: 'Other', title: 'Other work', hint: 'Type your own quantity, unit and rate', custom: true, waste: '0' },
 ];
 const GROUPS = [...new Set(KINDS.map(k => k.group))];
 
@@ -73,6 +74,8 @@ export function calculate(item: EstimateItem, project: Project): Line {
       const r = electricalPoints({ points: p.points || 0, wastePct: item.wastePct });
       return { item, qty: r.points, unit: r.points === 1 ? 'point' : 'points', details: [`about ${u.wire(r.wireM)} wire (rough allowance)`], explain: r.explain };
     }
+    case 'custom':
+      return { item, qty: p.qty || 0, unit: p.unitLabel || 'item', details: p.section ? [p.section] : [], explain: [`Quantity typed in: ${formatNumber(p.qty || 0)} ${p.unitLabel || 'item'}`] };
     default: {
       const r = paint({ areaM2: wallArea, finishCoats: item.coats ?? 2, wastePct: item.wastePct });
       const litres = u.imperial ? `${formatNumber(toUsGal(r.totalL), 1)} gal paint` : `${formatNumber(r.totalL, 1)} L paint`;
@@ -81,7 +84,7 @@ export function calculate(item: EstimateItem, project: Project): Line {
   }
 }
 
-const EMPTY = { label: '', length: '', width: '', thickness: '', openings: '', coats: '2', tileL: '', tileW: '', perBox: '', bar: '', spacing: '', layers: '1', points: '', waste: '5', rate: '' };
+const EMPTY = { label: '', length: '', width: '', thickness: '', openings: '', coats: '2', tileL: '', tileW: '', perBox: '', bar: '', spacing: '', layers: '1', points: '', qty: '', unit: '', waste: '5', rate: '' };
 
 export function Estimate() {
   const { id = '' } = useParams();
@@ -104,7 +107,7 @@ export function Estimate() {
   const money = (v: number) => formatMoney(project, v, currency);
   const note = u.lengthLabel !== 'm' || u.areaLabel !== 'm²' || u.volumeLabel !== 'm³' ? 'Worked out in metres, then shown in your units.' : '';
   const info = KINDS.find(k => k.kind === kind)!;
-  const unitFor = kind === 'slab' ? u.volumeLabel : kind === 'steel' ? u.weightLabel : kind === 'electric' ? 'point' : u.areaLabel;
+  const unitFor = kind === 'slab' ? u.volumeLabel : kind === 'steel' ? u.weightLabel : kind === 'electric' ? 'point' : kind === 'custom' ? (form.unit.trim() || 'unit') : u.areaLabel;
   const set = (key: keyof typeof EMPTY) => (event: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => setForm({ ...form, [key]: event.target.value });
   const bars = u.imperial ? ASTM_BARS.map(s => ({ value: `astm:${s}`, label: `#${s}` })) : METRIC_BARS.map(d => ({ value: `metric:${d}`, label: `${d} mm` }));
 
@@ -117,16 +120,17 @@ export function Estimate() {
   async function save(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const num = (v: string) => (v.trim() === '' ? 0 : Number(v));
-    const needed = [form.rate, form.waste, form.openings, form.perBox, ...(info.points ? [form.points] : [form.length, form.width]), ...(info.thickness ? [form.thickness] : []), ...(info.tile ? [form.tileL, form.tileW] : []), ...(info.steel ? [form.spacing] : [])];
+    const needed = [form.rate, form.waste, form.openings, form.perBox, ...(info.points ? [form.points] : info.custom ? [form.qty] : [form.length, form.width]), ...(info.thickness ? [form.thickness] : []), ...(info.tile ? [form.tileL, form.tileW] : []), ...(info.steel ? [form.spacing] : [])];
     if (needed.some(v => !Number.isFinite(num(v)) || num(v) < 0)) { setError('Use numbers of 0 or more.'); return; }
     if (info.thickness && !(num(form.thickness) > 0)) { setError('Enter a thickness.'); return; }
     if (info.tile && !(num(form.tileL) > 0 && num(form.tileW) > 0)) { setError('Enter the tile size.'); return; }
     if (info.steel && !(num(form.spacing) > 0)) { setError('Enter the bar spacing.'); return; }
     if (info.points && !(num(form.points) > 0)) { setError('Enter how many points.'); return; }
+    if (info.custom && (!(num(form.qty) > 0) || !form.unit.trim())) { setError('Enter a quantity and its unit.'); return; }
     const now = new Date().toISOString();
     const values = {
       kind, label: form.label.trim() || info.title,
-      lengthM: info.points ? 0 : u.length(num(form.length)), widthM: info.points ? 0 : u.length(num(form.width)),
+      lengthM: info.points || info.custom ? 0 : u.length(num(form.length)), widthM: info.points || info.custom || !info.second ? 0 : u.length(num(form.width)),
       thicknessM: info.thickness ? u.thickness(num(form.thickness)) : 0,
       openingsM2: info.openings && form.openings ? u.toM2(num(form.openings)) : undefined,
       coats: info.coats ? Math.min(10, Math.max(1, Math.round(num(form.coats) || 2))) : undefined,
@@ -134,6 +138,7 @@ export function Estimate() {
         ...(info.tile ? { tileLengthM: u.thickness(num(form.tileL)), tileWidthM: u.thickness(num(form.tileW)), perBox: Math.round(num(form.perBox)) || undefined } : {}),
         ...(info.steel ? { bar: form.bar || bars[u.imperial ? 1 : 2]!.value, spacingM: u.thickness(num(form.spacing)), layers: form.layers === '2' ? 2 : 1 } : {}),
         ...(info.points ? { points: Math.round(num(form.points)) } : {}),
+        ...(info.custom ? { qty: num(form.qty), unitLabel: form.unit.trim().slice(0, 20) } : {}),
       },
       wastePct: Math.min(100, num(form.waste)), rate: num(form.rate), updatedAt: now, dirty: true,
     };
@@ -158,6 +163,7 @@ export function Estimate() {
       tileL: p.tileLengthM ? r(u.fromThickness(p.tileLengthM)) : '', tileW: p.tileWidthM ? r(u.fromThickness(p.tileWidthM)) : '',
       perBox: p.perBox ? String(p.perBox) : '', bar: p.bar || '', spacing: p.spacingM ? r(u.fromThickness(p.spacingM)) : '',
       layers: String(p.layers || 1), points: p.points ? String(p.points) : '',
+      qty: p.qty ? r(p.qty) : '', unit: p.unitLabel || '',
       waste: String(item.wastePct), rate: String(item.rate),
     });
     setError('');
@@ -184,7 +190,8 @@ export function Estimate() {
     <form className="estimate-form" onSubmit={save} aria-label={editing ? 'Edit work' : 'Add work'}>
       <div className="field estimate-kind"><label htmlFor="item-kind">Work</label><select id="item-kind" value={kind} onChange={event => chooseKind(event.target.value as EstimateKind)}>{GROUPS.map(g => <optgroup key={g} label={g}>{KINDS.filter(k => k.group === g).map(k => <option key={k.kind} value={k.kind}>{k.title}</option>)}</optgroup>)}</select><small>{info.hint}</small></div>
       <div className="field"><label htmlFor="item-label">Name <span className="optional">(optional)</span></label><input id="item-label" value={form.label} onChange={set('label')} maxLength={80} placeholder={info.title} /></div>
-      {!info.points && field('length', `Length (${u.lengthLabel})`, { required: true })}
+      {info.custom && <>{field('qty', 'Quantity', { required: true })}<div className="field"><label htmlFor="item-unit">Unit</label><input id="item-unit" value={form.unit} onChange={set('unit')} maxLength={20} placeholder="e.g. bag, trip, day, lump sum" required /></div></>}
+      {!info.points && !info.custom && field('length', `Length (${u.lengthLabel})`, { required: true })}
       {info.second && field('width', `${info.second} (${u.lengthLabel})`, { required: true })}
       {info.thickness && field('thickness', `Thickness (${u.thicknessLabel})`, { required: true })}
       {info.openings && field('openings', `Doors and windows (${u.areaLabel})`, { placeholder: '0' })}
@@ -196,7 +203,7 @@ export function Estimate() {
         <div className="field"><label htmlFor="item-layers">Layers</label><select id="item-layers" value={form.layers} onChange={set('layers')}><option value="1">One (bottom)</option><option value="2">Two (top and bottom)</option></select></div>
       </>}
       {info.points && field('points', 'Number of points', { numeric: true, required: true })}
-      {field('waste', 'Waste (%)')}
+      {!info.custom && field('waste', 'Waste (%)')}
       {field('rate', `Rate per ${unitFor} (${currency})`, { required: true })}
       <div className="form-buttons"><button className="button primary" type="submit">{editing ? 'Save changes' : 'Add to estimate'}</button>{editing && <button className="button" type="button" onClick={() => { setEditing(null); setForm(EMPTY); setError(''); }}>Cancel</button>}</div>
       {error && <p className="error" role="alert">{error}</p>}

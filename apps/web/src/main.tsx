@@ -5,6 +5,7 @@ import { Projects } from './Projects';
 import { Estimate } from './Estimate';
 import { Quote } from './Quote';
 import { Feedback } from './Feedback';
+import { Import } from './Import';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -74,7 +75,7 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 function App() {
   const { pathname } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  const activeSection = sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : undefined);
+  const activeSection = sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
   const [dark, setDark] = useState(() => {
     const saved = document.documentElement.dataset.theme;
@@ -138,6 +139,7 @@ function App() {
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />
           <Route path="/feedback" element={<Feedback />} />
+          <Route path="/import" element={<Import />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>

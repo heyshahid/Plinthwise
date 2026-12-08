@@ -146,7 +146,7 @@ export function Projects() {
 
   return <section className="panel projects-page">
     <h1>Projects</h1>
-    <p>Create a project and find it here, even when you are offline.</p>
+    <p>Create a project and find it here, even when you are offline. Used the old app? <Link to="/import">Bring in your old projects</Link>.</p>
     {supabase && <div className="project-sync">
       {ownerId ? <div className="project-sync-actions"><span>Cloud sync is on</span><button className="button" type="button" onClick={queueSync}>Sync now</button><button className="button" type="button" onClick={() => { void signOut(); }}>Sign out</button></div> : <>
         <p>Sign in to keep your projects on your other devices.</p>
