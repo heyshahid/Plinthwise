@@ -64,7 +64,10 @@ export function Pricing() {
     </div>
     {message && <p className="pricing-message" role="status">{message}</p>}
     <p className="pricing-small">Cancel any time; you keep Pro until the end of the period you paid for. Payments are handled by Paddle, our reseller and merchant of record.
-      {' '}<Link to="/projects">Sign in</Link> to upgrade. By upgrading you agree to our <Link to="/terms">terms</Link> and <Link to="/refunds">30-day refund policy</Link>.
+      {plan?.signedIn ? null : <>{' '}<Link to="/projects">Sign in</Link> to upgrade.</>}
+      {plan?.pro
+        ? <> Our <Link to="/terms">terms</Link> and <Link to="/refunds">30-day refund policy</Link> apply.</>
+        : <> By upgrading you agree to our <Link to="/terms">terms</Link> and <Link to="/refunds">30-day refund policy</Link>.</>}
       Questions: <a href="mailto:shahid@zotirlabs.com">shahid@zotirlabs.com</a></p>
   </section>;
 }
