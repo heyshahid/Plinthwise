@@ -15,8 +15,7 @@ function savedCountry() {
 export function Projects() {
   const [ownerId, setOwnerId] = useState<string | null>(null);
   const [email, setEmail] = useState('');
-  const [code, setCode] = useState('');
-  const [codeSent, setCodeSent] = useState(false);
+  const [linkSent, setLinkSent] = useState(false);
   const [syncMessage, setSyncMessage] = useState('');
   const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(project => !project.deletedAt && (ownerId ? project.ownerId === ownerId || !project.ownerId : !project.ownerId)).toArray(), [ownerId]);
   const [name, setName] = useState('');
@@ -46,20 +45,13 @@ export function Projects() {
     return () => window.removeEventListener('online', retry);
   }, [ownerId]);
 
-  async function sendCode(event: React.FormEvent<HTMLFormElement>) {
+  async function sendLink(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (!supabase) return;
-    const { error } = await supabase.auth.signInWithOtp({ email: email.trim() });
-    setSyncMessage(error ? error.message : 'Check your email for the sign-in code.');
-    setCodeSent(!error);
-  }
-
-  async function verifyCode(event: React.FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!supabase) return;
-    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
-    setSyncMessage(error ? error.message : 'Signed in. Syncing projects…');
-    if (!error) { setCode(''); setCodeSent(false); }
+    const emailRedirectTo = new URL('projects', window.location.origin + import.meta.env.BASE_URL).href;
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo } });
+    setSyncMessage(error ? error.message : 'Check your email and open the sign-in link on this device.');
+    setLinkSent(!error);
   }
 
   function queueSync() {
@@ -157,10 +149,9 @@ export function Projects() {
     {supabase && <div className="project-sync">
       {ownerId ? <div className="project-sync-actions"><span>Cloud sync is on</span><button className="button" type="button" onClick={queueSync}>Sync now</button><button className="button" type="button" onClick={() => { void signOut(); }}>Sign out</button></div> : <>
         <p>Sign in to keep your projects on your other devices.</p>
-        <form className="project-sync-actions" onSubmit={codeSent ? verifyCode : sendCode}>
+        <form className="project-sync-actions" onSubmit={sendLink}>
           <label className="field" htmlFor="sync-email">Email<input id="sync-email" type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} required /></label>
-          {codeSent && <label className="field" htmlFor="sync-code">Email code<input id="sync-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={event => setCode(event.target.value)} required /></label>}
-          <button className="button primary" type="submit">{codeSent ? 'Verify code' : 'Email me a code'}</button>
+          <button className="button primary" type="submit">{linkSent ? 'Send link again' : 'Email me a sign-in link'}</button>
         </form>
       </>}
       {syncMessage && <p role="status">{syncMessage}</p>}
