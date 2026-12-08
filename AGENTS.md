@@ -70,6 +70,18 @@ Playwright for end-to-end.
 - The design reference is the "Plinthwise — Premium Sample" canvas: landing page, dashboard,
   region setup, client quote page, takeoff with 3D view.
 
+## Supabase (cloud)
+
+- Project "plinthwise", ref `vjbvxotkpffyompbrkqm`, region ap-south-1, **free plan** (keep it free:
+  no paid add-ons). URL and publishable key are in `apps/web/.env` (git-ignored; copy
+  `apps/web/.env.example`). Never put the service-role key in the app or the repo.
+- Table `public.projects` mirrors the Dexie `Project` record (snake_case columns) plus `owner_id`
+  and `deleted_at`. Row level security: each signed-in user reads and writes only their own rows.
+- Schema changes go in `supabase/migrations/` as new files; never edit an applied migration.
+- Sync rules: the device (Dexie) stays the source of truth offline; push local changes when online,
+  pull newer rows by `updated_at`; last write wins; deletes become `deleted_at` tombstones so other
+  devices learn about them. Sign-in: email one-time code (no passwords).
+
 ## Phase 1 (do these in order)
 
 1. `apps/web` skeleton: routing, design tokens, layout (sidebar, tab bar on phone), offline shell.
