@@ -16,6 +16,46 @@ export function Projects() {
   const [name, setName] = useState('');
   const [country, setCountry] = useState(savedCountry);
   const [error, setError] = useState('');
+  const [selectedId, setSelectedId] = useState<string | null>(null);
+  const [editedName, setEditedName] = useState('');
+  const selected = projects?.find(project => project.id === selectedId);
+
+  function open(project: Project) {
+    setSelectedId(project.id);
+    setEditedName(project.name);
+    setError('');
+  }
+
+  async function rename(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!selected) return;
+    const trimmed = editedName.trim();
+    if (!trimmed) return;
+    try {
+      await db.projects.update(selected.id, { name: trimmed, updatedAt: new Date().toISOString() });
+      setError('');
+    } catch { setError('Could not rename this project.'); }
+  }
+
+  async function toggleArchive() {
+    if (!selected) return;
+    try {
+      await db.projects.update(selected.id, {
+        status: selected.status === 'archived' ? 'active' : 'archived',
+        updatedAt: new Date().toISOString(),
+      });
+      setError('');
+    } catch { setError('Could not update this project.'); }
+  }
+
+  async function remove() {
+    if (!selected || !window.confirm(`Delete "${selected.name}" permanently?`)) return;
+    try {
+      await db.projects.delete(selected.id);
+      setSelectedId(null);
+      setError('');
+    } catch { setError('Could not delete this project.'); }
+  }
 
   async function create(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -57,6 +97,12 @@ export function Projects() {
     </form>
     {error && <p className="error" role="alert">{error}</p>}
     <h2>Saved projects</h2>
-    {projects === undefined ? <p>Loading projects…</p> : projects.length === 0 ? <p>No projects yet.</p> : <ul className="project-list">{projects.map(project => <li key={project.id}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></li>)}</ul>}
+    {projects === undefined ? <p>Loading projects…</p> : projects.length === 0 ? <p>No projects yet.</p> : <ul className="project-list">{projects.map(project => <li key={project.id}><button type="button" className="project-open" onClick={() => open(project)}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></button></li>)}</ul>}
+    {selected && <div className="project-detail">
+      <h2>{selected.name}</h2>
+      <p>{getRegion(selected.country)?.country || selected.country} · {selected.currency || getRegion(selected.country)?.currency} · {selected.units || getRegion(selected.country)?.units} · {selected.taxPercent ?? getRegion(selected.country)?.suggestedTax}% tax</p>
+      <form onSubmit={rename} className="field"><label htmlFor="rename-project">Project name</label><input id="rename-project" value={editedName} onChange={event => setEditedName(event.target.value)} required maxLength={120} /><button className="button" type="submit">Save name</button></form>
+      <div className="project-actions"><button className="button" type="button" onClick={toggleArchive}>{selected.status === 'archived' ? 'Restore project' : 'Archive project'}</button><button className="button danger" type="button" onClick={remove}>Delete project</button><button className="button" type="button" onClick={() => setSelectedId(null)}>Close</button></div>
+    </div>}
   </section>;
 }

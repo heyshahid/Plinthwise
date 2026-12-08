@@ -12,6 +12,9 @@ describe('region display defaults', () => {
       expect(region.areaUnit).toMatch(/^(m2|sqft|marla)$/);
       expect(region.volumeUnit).toMatch(/^(m3|cft|yd3)$/);
       expect(region.moneyFormat).toMatch(/^(standard|lakh-crore)$/);
+      expect(region.allowedAreaUnits).toContain(region.areaUnit);
+      expect(region.allowedVolumeUnits).toContain(region.volumeUnit);
+      expect(region.allowedMoneyFormats).toContain(region.moneyFormat);
       if (region.units === 'imperial') {
         expect(region.areaUnit).toBe('sqft');
         expect(['cft', 'yd3']).toContain(region.volumeUnit);
