@@ -158,5 +158,10 @@ the commit message what changed and why.
   Paddle-Signature with secret PADDLE_WEBHOOK_SECRET) upserts `public.subscriptions` (owner read-only).
   `usePlan()` reads it. Legal pages /terms /privacy /refunds: seller "Shahid Akram" (sole trader),
   support shahid@zotirlabs.com, Paddle named as Merchant of Record, 30-day no-questions refund.
-- Waiting on the owner: Paddle live approval (needs a live https domain showing pricing + legal
-  pages). Then switch the VITE_PADDLE_* values to live and enforce Free limits.
+- Domain: https://plinthwise.zotirlabs.com (Hostinger CNAME plinthwise -> heyshahid.github.io,
+  GitHub Pages custom domain, HTTPS enforced, PLINTHWISE_BASE=/). Supabase Auth Site URL set to it.
+- Paddle LIVE catalog (created 2026-12-08, seller ID 498363): product `pro_01m9b3bh1w422da0psr2x7zay5`,
+  monthly $8 `pri_01m9b3facnawnejry3aesbhnrn`, yearly $80 `pri_01m9b3gnk9e5ahzsz5ts5akjw5`.
+- Waiting on the owner: Paddle live verification (proof of address at the new home pending).
+  Then: live client-side token, live notification destination + its secret in Supabase
+  (replaces the sandbox PADDLE_WEBHOOK_SECRET), set VITE_PADDLE_* to live in pages.yml, enforce Free limits.
