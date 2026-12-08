@@ -278,6 +278,8 @@
 .estimate-lines > li.editing { border-color: var(--tape); box-shadow: 0 0 0 2px var(--tape) inset; }
 .form-buttons .button { white-space: nowrap; }
 .quote-link { margin-top: 0 !important; text-decoration: none; border: 0; }
+.estimate-meta .quote-link { order: 3; }
+.estimate-meta .tax-field { margin-left: auto; }
 .quote-page { display: grid; gap: 24px; }
 .quote-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
 .quote-notes-field { grid-column: 1 / -1; }
@@ -304,8 +306,9 @@
 .quote-foot { margin-top: 32px; color: #6e6e73; font-size: 12px; }
 @media (max-width: 600px) { .quote-ref { text-align: left; } .quote-table th:first-child, .quote-table td:first-child { display: none; } }
 @media print {
-  @page { margin: 14mm; }
-  body { background: #fff; }
+  /* margin 0 stops the browser printing its own date, title and URL; the page margin comes from padding */
+  @page { size: A4; margin: 0; }
+  body { background: #fff; padding: 14mm 14mm 12mm; }
   .header, .navigation, .skip, .no-print { display: none !important; }
   .shell, main { display: block !important; padding: 0 !important; margin: 0 !important; }
   .quote-doc { box-shadow: none; padding: 0; border-radius: 0; }
