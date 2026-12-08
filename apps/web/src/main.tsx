@@ -3,6 +3,7 @@ import './styles.css';
 import './catalogue.css';
 import { Catalogue } from './Catalogue';
 import { ClientQuote } from './ClientQuote';
+import { Pricing } from './Pricing';
 import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
 import { Estimate } from './Estimate';
@@ -12,7 +13,7 @@ import { Import } from './Import';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowRight, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, Sun, WifiOff } from 'lucide-react';
+import { ArrowRight, BadgeDollarSign, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, Sun, WifiOff } from 'lucide-react';
 import { registerSW } from 'virtual:pwa-register';
 
 const sections = [
@@ -23,6 +24,8 @@ const sections = [
     description: 'Every kind of construction work, grouped by phase and category.' },
   { path: '/quotes', title: 'Quotes', icon: FileText,
     description: 'Branded quotes and client approvals will be available here.' },
+  { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign,
+    description: 'Free and Pro plans.' },
   { path: '/settings', title: 'Settings', icon: Globe2,
     description: 'Country, units, currency and tax preferences will be available here.' },
 ];
@@ -141,7 +144,7 @@ function App() {
         <Routes>
           <Route index element={<Overview />} />
           {sections.slice(1).map((section) => (
-            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : section.path === '/catalogue' ? <Catalogue /> : <SectionPage section={section} />} />
+            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : section.path === '/catalogue' ? <Catalogue /> : section.path === '/pricing' ? <Pricing /> : <SectionPage section={section} />} />
           ))}
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />
