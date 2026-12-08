@@ -1,6 +1,7 @@
 import '@fontsource-variable/inter/wght.css';
 import './styles.css';
 import { RegionSetup } from './RegionSetup';
+import { Projects } from './Projects';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -127,7 +128,7 @@ function App() {
         <Routes>
           <Route index element={<Overview />} />
           {sections.slice(1).map((section) => (
-            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : <SectionPage section={section} />} />
+            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : <SectionPage section={section} />} />
           ))}
           <Route path="*" element={
             <section className="panel">
@@ -146,4 +147,5 @@ createRoot(document.getElementById('root')!).render(
 );
 
 if (import.meta.env.PROD) registerSW();
+
 
