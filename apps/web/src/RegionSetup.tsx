@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { regions, getRegion } from '@plinthwise/regions';
 
-type Settings = { country: string; units: 'metric' | 'imperial'; currency: string; taxPercent: number; template: string };
+type Settings = { country: string; units: 'metric' | 'imperial'; currency: string; taxPercent: number; template: string; areaUnit?: 'm2' | 'sqft' | 'marla'; volumeUnit?: 'm3' | 'cft'; moneyFormat?: 'standard' | 'lakh-crore' };
 const key = 'plinthwise.region';
 function load(): Settings | null {
   try {
@@ -17,6 +17,9 @@ export function RegionSetup() {
   const [currency, setCurrency] = useState(saved?.currency || '');
   const [taxPercent, setTaxPercent] = useState(saved?.taxPercent ?? 0);
   const [template, setTemplate] = useState(saved?.template || '');
+  const [areaUnit, setAreaUnit] = useState<NonNullable<Settings['areaUnit']>>(saved?.areaUnit || 'm2');
+  const [volumeUnit, setVolumeUnit] = useState<NonNullable<Settings['volumeUnit']>>(saved?.volumeUnit || 'm3');
+  const [moneyFormat, setMoneyFormat] = useState<NonNullable<Settings['moneyFormat']>>(saved?.moneyFormat || 'standard');
   const [step, setStep] = useState(0);
   const [message, setMessage] = useState('');
   const [taxError, setTaxError] = useState('');
@@ -29,6 +32,9 @@ export function RegionSetup() {
       setCurrency(selected.currency);
       setTaxPercent(selected.suggestedTax);
       setTemplate(selected.templates[0] || '');
+      setAreaUnit(code === 'PK' || code === 'IN' ? 'sqft' : 'm2');
+      setVolumeUnit(code === 'PK' || code === 'IN' ? 'cft' : 'm3');
+      setMoneyFormat(code === 'PK' || code === 'IN' ? 'lakh-crore' : 'standard');
     }
   }
   function save() {
@@ -38,7 +44,7 @@ export function RegionSetup() {
       setStep(1);
       return;
     }
-    const value = { country, units, currency, taxPercent, template };
+    const value = { country, units, currency, taxPercent, template, areaUnit, volumeUnit, moneyFormat };
     try {
       localStorage.setItem(key, JSON.stringify(value));
       setSaved(value);
@@ -56,8 +62,13 @@ export function RegionSetup() {
       <div className="field"><label htmlFor="currency">Currency</label><input id="currency" value={currency} onChange={event => setCurrency(event.target.value.toUpperCase())} maxLength={3} pattern="[A-Z]{3}" /></div>
       <div className="field"><label htmlFor="tax">Tax rate (%)</label><input id="tax" type="number" min="0" max="100" step="0.01" value={taxPercent} onChange={event => { setTaxPercent(Number(event.target.value)); setTaxError(''); }} /><small>{region.taxLabel}. Check before use.</small>{taxError && <small role="alert" className="error">{taxError}</small>}</div>
       <div className="field"><label htmlFor="template">Project template</label><select id="template" value={template} onChange={event => setTemplate(event.target.value)}>{region.templates.map(item => <option key={item}>{item}</option>)}</select></div>
+      {(country === 'PK' || country === 'IN') && <>
+        <div className="field"><label htmlFor="area-unit">Area display</label><select id="area-unit" value={areaUnit} onChange={event => setAreaUnit(event.target.value as NonNullable<Settings['areaUnit']>)}><option value="m2">Square metres</option><option value="sqft">Square feet</option><option value="marla">Marla</option></select></div>
+        <div className="field"><label htmlFor="volume-unit">Volume display</label><select id="volume-unit" value={volumeUnit} onChange={event => setVolumeUnit(event.target.value as NonNullable<Settings['volumeUnit']>)}><option value="m3">Cubic metres</option><option value="cft">Cubic feet</option></select></div>
+        <div className="field"><label htmlFor="money-format">Number display</label><select id="money-format" value={moneyFormat} onChange={event => setMoneyFormat(event.target.value as NonNullable<Settings['moneyFormat']>)}><option value="standard">Standard</option><option value="lakh-crore">Lakh and crore</option></select></div>
+      </>}
     </div>}
-    {step === 2 && region && <div className="summary"><h2>Review your setup</h2><dl><div><dt>Country</dt><dd>{region.country}</dd></div><div><dt>Units</dt><dd>{units === 'metric' ? 'Metric' : 'US customary'}</dd></div><div><dt>Currency</dt><dd>{currency}</dd></div><div><dt>Tax</dt><dd>{taxPercent}%</dd></div><div><dt>Construction</dt><dd>{region.construction}</dd></div><div><dt>Template</dt><dd>{template}</dd></div><div><dt>Rates</dt><dd>{region.rateStatus}</dd></div></dl></div>}
+    {step === 2 && region && <div className="summary"><h2>Review your setup</h2><dl><div><dt>Country</dt><dd>{region.country}</dd></div><div><dt>Units</dt><dd>{units === 'metric' ? 'Metric' : 'US customary'}</dd></div><div><dt>Currency</dt><dd>{currency}</dd></div><div><dt>Tax</dt><dd>{taxPercent}%</dd></div><div><dt>Construction</dt><dd>{region.construction}</dd></div><div><dt>Template</dt><dd>{template}</dd></div>{(country === 'PK' || country === 'IN') && <><div><dt>Area display</dt><dd>{areaUnit === 'm2' ? 'Square metres' : areaUnit === 'sqft' ? 'Square feet' : 'Marla'}</dd></div><div><dt>Volume display</dt><dd>{volumeUnit === 'cft' ? 'Cubic feet' : 'Cubic metres'}</dd></div><div><dt>Number display</dt><dd>{moneyFormat === 'lakh-crore' ? 'Lakh and crore' : 'Standard'}</dd></div></>}<div><dt>Rates</dt><dd>{region.rateStatus}</dd></div></dl></div>}
     <div className="setup-actions">{step > 0 && <button className="button" onClick={() => setStep(step - 1)}>Back</button>}{step < 2 ? <button className="button primary" disabled={!region} onClick={() => setStep(step + 1)}>Continue</button> : <button className="button primary" disabled={!currency.match(/^[A-Z]{3}$/)} onClick={save}>Save region</button>}</div>
     {message && <p id="save-status" tabIndex={-1} role="status">{message}</p>}{saved && <p className="saved-note">Saved region: {getRegion(saved.country)?.country}</p>}
   </section>;

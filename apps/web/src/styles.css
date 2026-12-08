@@ -196,6 +196,7 @@
 .field { display: grid; gap: 8px; }
 .field label { font-weight: 650; }
 .field input, .field select { min-height: 48px; width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+.field select { height: 48px; }
 .field small { color: var(--muted); font-size: 12px; }
 .field .error { color: var(--error); font-weight: 600; }
 .setup-actions { display: flex; gap: 12px; margin-top: 28px; }
