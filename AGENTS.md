@@ -145,5 +145,11 @@ the commit message what changed and why.
 - Pricing decided (2026-12-08): Pro USD 8 / month, yearly USD 80 (2 months free), one price
   worldwide. Free plan: 3 active projects, watermark on quotations, no client Accept link, no Excel
   export. Do not enforce Free limits until Paddle checkout is live (otherwise users can't upgrade).
-- Waiting on the owner: Paddle seller approval; Brevo SMTP set in Supabase Auth (then switch sign-in
-  to a 6-digit email code and email the builder when a client accepts).
+- Email: Brevo is the Supabase Auth SMTP (free, 300/day; sender is a Gmail address for now: move to
+  a zotirlabs.com sender with DKIM/DMARC before real launch). Sign-in: 6-digit code typed in the app
+  (`verifyOtp`), the link still works; the Magic Link email template contains `{{ .Token }}`.
+- Edge function `notify-accept` (source in `supabase/functions/`, verify_jwt off by design): the
+  client page calls it after accepting; it atomically claims an accepted share with `notified_at`
+  null and emails the owner through the Brevo API (secret `BREVO_API_KEY`, sender = first active
+  Brevo sender). Failed sends release the claim.
+- Waiting on the owner: Paddle seller approval.

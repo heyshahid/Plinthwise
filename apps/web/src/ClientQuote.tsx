@@ -32,6 +32,8 @@ export function ClientQuote() {
     const { error } = await supabase.rpc('accept_quote_share', { share_id: token, client_name: name.trim() });
     if (error) { setState('error'); setMessage(error.message || 'Could not accept. Try again.'); return; }
     setState('idle');
+    // Tell the builder by email. The function checks the database itself and sends once; ignore failures here.
+    void supabase.functions.invoke('notify-accept', { body: { share_id: token } }).catch(() => undefined);
     await load();
   }
 

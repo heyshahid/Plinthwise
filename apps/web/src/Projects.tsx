@@ -17,6 +17,7 @@ export function Projects() {
   const [ownerId, setOwnerId] = useState<string | null>(null);
   const [email, setEmail] = useState('');
   const [linkSent, setLinkSent] = useState(false);
+  const [code, setCode] = useState('');
   const [syncMessage, setSyncMessage] = useState('');
   const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(project => !project.deletedAt && (ownerId ? project.ownerId === ownerId || !project.ownerId : !project.ownerId)).toArray(), [ownerId]);
   const [name, setName] = useState('');
@@ -51,8 +52,18 @@ export function Projects() {
     if (!supabase) return;
     const emailRedirectTo = new URL('projects', window.location.origin + import.meta.env.BASE_URL).href;
     const { error } = await supabase.auth.signInWithOtp({ email: email.trim(), options: { emailRedirectTo } });
-    setSyncMessage(error ? error.message : 'Check your email and open the sign-in link on this device.');
+    setSyncMessage(error ? error.message : 'Check your email. Type the code below, or open the link on this device.');
     setLinkSent(!error);
+  }
+
+  async function verifyCode(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    const token = code.replace(/\s/g, '');
+    if (!/^\d{6,10}$/.test(token)) { setSyncMessage('Type the code from the email.'); return; }
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token, type: 'email' });
+    setSyncMessage(error ? 'That code did not work. Check it, or send a new one.' : 'Signed in.');
+    if (!error) setCode('');
   }
 
   function queueSync() {
@@ -152,8 +163,12 @@ export function Projects() {
         <p>Sign in to keep your projects on your other devices.</p>
         <form className="project-sync-actions" onSubmit={sendLink}>
           <label className="field" htmlFor="sync-email">Email<input id="sync-email" type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} required /></label>
-          <button className="button primary" type="submit">{linkSent ? 'Send link again' : 'Email me a sign-in link'}</button>
+          <button className={linkSent ? 'button' : 'button primary'} type="submit">{linkSent ? 'Send again' : 'Email me a sign-in code'}</button>
         </form>
+        {linkSent && <form className="project-sync-actions" onSubmit={verifyCode}>
+          <label className="field" htmlFor="sync-code">Code from the email<input id="sync-code" inputMode="numeric" autoComplete="one-time-code" maxLength={12} value={code} onChange={event => setCode(event.target.value)} required /></label>
+          <button className="button primary" type="submit">Sign in</button>
+        </form>}
       </>}
       {syncMessage && <p role="status">{syncMessage}</p>}
     </div>}
