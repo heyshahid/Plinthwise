@@ -4,10 +4,11 @@ import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
 import { Estimate } from './Estimate';
 import { Quote } from './Quote';
+import { Feedback } from './Feedback';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowRight, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, Moon, Sun, WifiOff } from 'lucide-react';
+import { ArrowRight, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, Sun, WifiOff } from 'lucide-react';
 import { registerSW } from 'virtual:pwa-register';
 
 const sections = [
@@ -73,7 +74,7 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 function App() {
   const { pathname } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  const activeSection = sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : undefined);
+  const activeSection = sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
   const [dark, setDark] = useState(() => {
     const saved = document.documentElement.dataset.theme;
@@ -112,6 +113,7 @@ function App() {
         </Link>
         <span className="page-label" aria-hidden="true">{activeSection?.title ?? 'Page not found'}</span>
         <div className="header-actions">
+          <Link className="feedback-button" to="/feedback" aria-label="Suggestion box" title="Suggestion box"><MessageSquarePlus size={19} aria-hidden="true" /></Link>
           <span className="network" role="status">
             {online ? <><span className="online-dot" />Online</> : <><WifiOff size={15} aria-hidden="true" />Offline</>}
           </span>
@@ -135,6 +137,7 @@ function App() {
           ))}
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />
+          <Route path="/feedback" element={<Feedback />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>
