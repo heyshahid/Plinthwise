@@ -4,6 +4,7 @@ import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, rateId, type RateEntry } from './db';
 import { catalogueUnitLabel } from './display';
+import { syncIfSignedIn } from './sync';
 import { getRegion } from '@plinthwise/regions';
 import { UNIT_LABELS, allItems, catalogue, searchItems, type FlatItem } from '@plinthwise/catalogue';
 
@@ -124,9 +125,10 @@ function AddToProject({ item }: { item: FlatItem }) {
   const base = `add-${item.id}`;
 
   async function go() {
-    const entry: RateEntry = { id: key, itemId: item.id, currency, unitLabel, updatedAt: new Date().toISOString() };
+    const entry: RateEntry = { id: key, itemId: item.id, currency, unitLabel, createdAt: saved?.createdAt ?? new Date().toISOString(), updatedAt: new Date().toISOString(), ownerId: saved?.ownerId, dirty: true };
     for (const t of TIERS) { const v = Number(value(t)); if (value(t).trim() !== '' && Number.isFinite(v) && v >= 0) entry[t] = v; }
-    if (TIERS.some(t => entry[t] !== undefined)) await db.rates.put(entry);
+    const changed = TIERS.some(t => entry[t] !== saved?.[t]);
+    if (changed && TIERS.some(t => entry[t] !== undefined)) { await db.rates.put(entry); void syncIfSignedIn(); }
     const rate = entry[tier];
     navigate(`/projects/${project!.id}?item=${encodeURIComponent(item.id)}${rate !== undefined ? `&rate=${rate}` : ''}`);
   }

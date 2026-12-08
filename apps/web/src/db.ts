@@ -57,7 +57,11 @@ export type RateEntry = {
   economy?: number;
   standard?: number;
   luxury?: number;
+  createdAt?: string;
   updatedAt: string;
+  ownerId?: string;
+  deletedAt?: string | null;
+  dirty?: boolean;
 };
 export const rateId = (currency: string, unitLabel: string, itemId: string) => `${currency}|${unitLabel}|${itemId}`;
 

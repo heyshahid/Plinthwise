@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Table } from 'dexie';
-import { db, type EstimateItem, type ItemParams, type Project } from './db';
+import { db, type EstimateItem, type ItemParams, type Project, type RateEntry } from './db';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -60,6 +60,25 @@ const itemMap = {
   }),
 };
 
+type RemoteRate = {
+  owner_id: string; id: string; item_id: string; currency: string; unit_label: string;
+  economy: number | null; standard: number | null; luxury: number | null;
+  created_at: string; updated_at: string; deleted_at: string | null;
+};
+const num = (v: number | null) => (v == null ? undefined : Number(v));
+const rateMap = {
+  toLocal: (row: RemoteRate): RateEntry => ({
+    id: row.id, ownerId: row.owner_id, itemId: row.item_id, currency: row.currency, unitLabel: row.unit_label,
+    economy: num(row.economy), standard: num(row.standard), luxury: num(row.luxury),
+    createdAt: row.created_at, updatedAt: row.updated_at, deletedAt: row.deleted_at, dirty: false,
+  }),
+  toRemote: (rate: RateEntry, ownerId: string): RemoteRate => ({
+    owner_id: ownerId, id: rate.id, item_id: rate.itemId, currency: rate.currency, unit_label: rate.unitLabel,
+    economy: rate.economy ?? null, standard: rate.standard ?? null, luxury: rate.luxury ?? null,
+    created_at: rate.createdAt || rate.updatedAt, updated_at: rate.updatedAt, deleted_at: rate.deletedAt || null,
+  }),
+};
+
 type Row = { id: string; updatedAt: string; ownerId?: string; dirty?: boolean };
 type RemoteRow = { id: string; updated_at: string };
 
@@ -68,6 +87,7 @@ async function syncTable<L extends Row, R extends RemoteRow>(
   table: Table<L, string>, remoteName: string, ownerId: string,
   map: { toLocal: (row: R) => L; toRemote: (row: L, ownerId: string) => R },
   belongs: (row: L) => boolean = () => true,
+  onConflict = 'id',
 ): Promise<void> {
   if (!supabase) return;
   // Keep another account's cached rows separate. Unclaimed offline rows join this account.
@@ -87,7 +107,7 @@ async function syncTable<L extends Row, R extends RemoteRow>(
       continue;
     }
     if (!cloud || row.dirty || Date.parse(row.updatedAt) > Date.parse(cloud.updated_at)) {
-      const { error } = await supabase.from(remoteName).upsert(map.toRemote(row, ownerId), { onConflict: 'id' });
+      const { error } = await supabase.from(remoteName).upsert(map.toRemote(row, ownerId), { onConflict });
       if (error) throw error;
       const current = await table.get(row.id);
       if (current?.updatedAt === row.updatedAt) await table.update(row.id, { ownerId, dirty: false } as never);
@@ -122,4 +142,6 @@ async function doSync(ownerId: string): Promise<void> {
   await syncTable(db.projects, 'projects', ownerId, projectMap);
   const mine = new Set((await db.projects.toArray()).filter(p => p.ownerId === ownerId).map(p => p.id));
   await syncTable(db.items, 'estimate_items', ownerId, itemMap, item => mine.has(item.projectId));
+  // Rate book last; its cloud key is (owner_id, id) because the app's id is not unique across users.
+  await syncTable(db.rates, 'rate_book', ownerId, rateMap, () => true, 'owner_id,id');
 }

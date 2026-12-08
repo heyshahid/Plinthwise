@@ -129,7 +129,7 @@ the commit message what changed and why.
   "Add to estimate" on each item: pick a project, its estimate opens with the form filled
   (engine kind, or "Other work" with name, unit and category as section) via `?item=<id>`.
   Rate book: in the Add box the user keeps their own Economy / Standard / Luxury rate per item
-  (Dexie table `rates`, key currency|unit label|item; local only, not synced yet) and the chosen
+  (Dexie table `rates`, key currency|unit label|item; synced to `public.rate_book`, cloud key (owner_id, id)) and the chosen
   tier's rate is passed as `&rate=`. No built-in prices: rates are the user's own (golden rule 6).
 - Quotation: letterhead (logo, signature image, signer name, usual terms) kept in localStorage
   `plinthwise.business`; 3 designs (Classic, Bold, Minimal); client acceptance block; Excel export
@@ -140,5 +140,5 @@ the commit message what changed and why.
   unexpired). Anon cannot read the table itself. Owner sees status, copies / WhatsApps / emails or
   withdraws links. `QuoteDoc.tsx` draws both the builder preview and the client page.
   The two Supabase advisor warnings about anon SECURITY DEFINER functions are intentional.
-  Next: notify the builder on accept (email / push), sync the rate book, labour productivity per
+  Next: notify the builder on accept (email / push), labour productivity per
   item (needs real data per region, do not guess).
