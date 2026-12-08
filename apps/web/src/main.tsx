@@ -1,5 +1,6 @@
 import '@fontsource-variable/inter/wght.css';
 import './styles.css';
+import { RegionSetup } from './RegionSetup';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -103,7 +104,7 @@ function App() {
       <a className="skip" href="#main">Skip to content</a>
       <header className="header">
         <Link className="brand" to="/">
-          <img src="/icon.svg" width="36" height="36" alt="" /> Plinthwise
+          <img src={`${import.meta.env.BASE_URL}icon.svg`} width="36" height="36" alt="" /> Plinthwise
         </Link>
         <span className="page-label" aria-hidden="true">{activeSection?.title ?? 'Page not found'}</span>
         <div className="header-actions">
@@ -126,7 +127,7 @@ function App() {
         <Routes>
           <Route index element={<Overview />} />
           {sections.slice(1).map((section) => (
-            <Route key={section.path} path={section.path} element={<SectionPage section={section} />} />
+            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : <SectionPage section={section} />} />
           ))}
           <Route path="*" element={
             <section className="panel">
@@ -141,7 +142,8 @@ function App() {
 }
 
 createRoot(document.getElementById('root')!).render(
-  <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>,
+  <StrictMode><BrowserRouter basename={import.meta.env.BASE_URL}><App /></BrowserRouter></StrictMode>,
 );
 
 if (import.meta.env.PROD) registerSW();
+

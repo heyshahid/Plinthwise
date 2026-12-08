@@ -2,19 +2,22 @@ import react from '@vitejs/plugin-react';
 import { defineConfig } from 'vite';
 import { VitePWA } from 'vite-plugin-pwa';
 
+const base = process.env.PLINTHWISE_BASE || '/';
+
 export default defineConfig({
+  base,
   plugins: [
     react(),
     VitePWA({
       registerType: 'autoUpdate',
       injectRegister: false,
       manifest: {
-        id: '/',
+        id: base,
         name: 'Plinthwise',
         short_name: 'Plinthwise',
         description: 'Construction estimating for builders.',
-        start_url: '/',
-        scope: '/',
+        start_url: base,
+        scope: base,
         display: 'standalone',
         theme_color: '#f5f5f7',
         background_color: '#f5f5f7',
@@ -28,9 +31,12 @@ export default defineConfig({
         clientsClaim: true,
         skipWaiting: true,
         globPatterns: ['**/*.{html,js,css,woff2,svg,png,webmanifest}'],
-        navigateFallback: 'index.html',
+        navigateFallback: base + 'index.html',
         cleanupOutdatedCaches: true,
       },
     }),
   ],
 });
+
+
+
