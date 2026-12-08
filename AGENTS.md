@@ -42,7 +42,7 @@ packages/catalogue   phases → categories → sub-categories → items (unit, f
                      productivity, Economy / Standard / Luxury spec) as data files
 packages/regions     region packs as data: units, currency, tax, default rates, templates
                      (us, uk, gulf, south-asia, australia first)
-apps/web             React + TypeScript + Vite; PWA; the same build wrapped by Capacitor for
+apps/web             (shell done) React + TypeScript + Vite; PWA; the same build wrapped by Capacitor for
                      iOS / Android and by Tauri for Windows / Mac
 apps/admin           web dashboard: countries, tax, location index, catalogue, vendor approval
 supabase/            SQL migrations, row level security, edge functions

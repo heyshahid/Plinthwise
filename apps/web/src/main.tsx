@@ -1,0 +1,147 @@
+import '@fontsource-variable/inter/wght.css';
+import './styles.css';
+import { StrictMode, useEffect, useState } from 'react';
+import { createRoot } from 'react-dom/client';
+import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import { ArrowRight, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, Moon, Sun, WifiOff } from 'lucide-react';
+import { registerSW } from 'virtual:pwa-register';
+
+const sections = [
+  { path: '/', title: 'Overview', icon: LayoutGrid, description: '' },
+  { path: '/projects', title: 'Projects', icon: FolderOpen,
+    description: 'Project creation and storage are coming to this workspace.' },
+  { path: '/catalogue', title: 'Catalogue', icon: LibraryBig,
+    description: 'Materials, labour and regional rates will be available here.' },
+  { path: '/quotes', title: 'Quotes', icon: FileText,
+    description: 'Branded quotes and client approvals will be available here.' },
+  { path: '/settings', title: 'Settings', icon: Globe2,
+    description: 'Country, units, currency and tax preferences will be available here.' },
+];
+
+function Overview() {
+  return (
+    <>
+      <section className="hero">
+        <div className="hero-copy">
+          <h1>Plans in.<br />Priced quotes out.</h1>
+          <p>Your workspace for construction estimates and client quotes.</p>
+          <Link className="button primary" to="/projects">
+            View projects <ArrowRight size={18} aria-hidden="true" />
+          </Link>
+        </div>
+        <div className="plan" aria-hidden="true">
+          <div className="plan-frame">
+            <div className="plan-room" />
+            <div className="plan-room" />
+            <div className="plan-room" />
+            <div className="plan-room" />
+          </div>
+        </div>
+      </section>
+      <section className="tools" aria-labelledby="workspace-title">
+        <h2 id="workspace-title">Workspace</h2>
+        <div className="cards">
+          {sections.slice(1).map(({ path, title, icon: Icon }) => (
+            <Link className="card" key={path} to={path}>
+              <span className="tile"><Icon size={22} aria-hidden="true" /></span>
+              <span>{title}</span>
+              <ArrowRight className="card-arrow" size={18} aria-hidden="true" />
+            </Link>
+          ))}
+        </div>
+      </section>
+    </>
+  );
+}
+
+function SectionPage({ section }: { section: (typeof sections)[number] }) {
+  const Icon = section.icon;
+  return (
+    <section className="panel">
+      <span className="tile"><Icon size={24} aria-hidden="true" /></span>
+      <h1>{section.title}</h1>
+      <p>{section.description}</p>
+      <Link className="button" to="/">Back to overview</Link>
+    </section>
+  );
+}
+
+function App() {
+  const { pathname } = useLocation();
+  const activeSection = sections.find(({ path }) => path === (pathname.replace(/\/+$/, '').toLowerCase() || '/'));
+  const [online, setOnline] = useState(navigator.onLine);
+  const [dark, setDark] = useState(() => {
+    const saved = document.documentElement.dataset.theme;
+    return saved === 'dark' || (saved !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches);
+  });
+
+  useEffect(() => {
+    const updateNetwork = () => setOnline(navigator.onLine);
+    window.addEventListener('online', updateNetwork);
+    window.addEventListener('offline', updateNetwork);
+    return () => {
+      window.removeEventListener('online', updateNetwork);
+      window.removeEventListener('offline', updateNetwork);
+    };
+  }, []);
+
+  useEffect(() => {
+    document.title = activeSection ? `${activeSection.title} · Plinthwise` : 'Page not found · Plinthwise';
+    document.getElementById('main')?.focus();
+    window.scrollTo(0, 0);
+  }, [pathname, activeSection]);
+
+  function toggleTheme() {
+    const theme = dark ? 'light' : 'dark';
+    document.documentElement.dataset.theme = theme;
+    setDark(!dark);
+    try { localStorage.setItem('plinthwise.theme', theme); } catch { /* Storage may be disabled. */ }
+  }
+
+  return (
+    <div className="shell">
+      <a className="skip" href="#main">Skip to content</a>
+      <header className="header">
+        <Link className="brand" to="/">
+          <img src="/icon.svg" width="36" height="36" alt="" /> Plinthwise
+        </Link>
+        <span className="page-label" aria-hidden="true">{activeSection?.title ?? 'Page not found'}</span>
+        <div className="header-actions">
+          <span className="network" role="status">
+            {online ? <><span className="online-dot" />Online</> : <><WifiOff size={15} aria-hidden="true" />Offline</>}
+          </span>
+          <button className="theme-button" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
+            {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
+          </button>
+        </div>
+      </header>
+      <nav className="navigation" aria-label="Workspace">
+        {sections.map(({ path, title, icon: Icon }) => (
+          <NavLink key={path} to={path} end>
+            <Icon size={20} aria-hidden="true" /><span>{title}</span>
+          </NavLink>
+        ))}
+      </nav>
+      <main id="main" tabIndex={-1}>
+        <Routes>
+          <Route index element={<Overview />} />
+          {sections.slice(1).map((section) => (
+            <Route key={section.path} path={section.path} element={<SectionPage section={section} />} />
+          ))}
+          <Route path="*" element={
+            <section className="panel">
+              <h1>Page not found</h1>
+              <Link className="button" to="/">Back to overview</Link>
+            </section>
+          } />
+        </Routes>
+      </main>
+    </div>
+  );
+}
+
+createRoot(document.getElementById('root')!).render(
+  <StrictMode><BrowserRouter><App /></BrowserRouter></StrictMode>,
+);
+
+if (import.meta.env.PROD) registerSW();
