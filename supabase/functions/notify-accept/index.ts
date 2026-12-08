@@ -51,7 +51,7 @@ Deno.serve(async (req) => {
     const snap = share.snapshot as { number?: string; projectName?: string; total?: string; business?: { name?: string } };
     const name = String(share.accepted_name || "Your client");
     const number = String(snap.number || "");
-    const link = `https://heyshahid.github.io/Plinthwise/projects/${encodeURIComponent(share.project_id)}/quote`;
+    const link = `https://plinthwise.zotirlabs.com/projects/${encodeURIComponent(share.project_id)}/quote`;
     const when = new Date(share.accepted_at || Date.now()).toUTCString();
     const html = `<div style="font-family:-apple-system,Segoe UI,Arial,sans-serif;color:#1d1d1f;max-width:520px">
   <p style="font-size:13px;color:#6e6e73;margin:0 0 4px">Plinthwise</p>

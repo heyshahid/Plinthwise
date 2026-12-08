@@ -29,7 +29,7 @@ jobs:
       - name: Build
         run: npm run build -w @plinthwise/web
         env:
-          PLINTHWISE_BASE: /Plinthwise/
+          PLINTHWISE_BASE: /
           # Publishable key: safe in the browser, protected by row-level security.
           VITE_SUPABASE_URL: https://gxprkmawrieksbdnrstd.supabase.co
           VITE_SUPABASE_PUBLISHABLE_KEY: sb_publishable_oMDjO_B9WQHdKG3BXYmSuw_yEHc_L4_
