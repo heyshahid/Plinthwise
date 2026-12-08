@@ -230,4 +230,5 @@
 .delete-confirm { position: fixed; z-index: 5; inset: 0; display: grid; align-content: center; justify-items: center; padding: 24px; background: #0009; }
 .delete-confirm > h2, .delete-confirm > p, .delete-confirm > .project-actions { width: min(100%, 420px); background: var(--surface); padding: 12px 24px; }
 .delete-confirm > h2 { margin: 0; border-radius: 18px 18px 0 0; }
+.delete-confirm > p { margin: 0; }
 .delete-confirm > .project-actions { margin: 0; border-radius: 0 0 18px 18px; padding-bottom: 24px; }
