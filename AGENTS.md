@@ -113,10 +113,12 @@ Run the tests and the type check, update this file if a rule or the layout chang
 the commit message what changed and why.
 
 ## Status (2026-12-08)
-- Done on `v3`: region wizard, projects (Dexie + Supabase sync), email magic-link sign-in,
-  estimate screen (slab, steel mesh, brick wall, plaster, tiles, paint, electrical points),
-  quotation page (print / PDF / share), suggestion box (`feedback` table, read in the dashboard).
-- Sign-in is a magic link because Supabase's default email can't be edited without custom SMTP.
-  Default email allows only ~2 emails an hour. Set up custom SMTP (e.g. Brevo) before launch.
-- Still to do before merging `v3` into `main`: import of v2 data, GitHub Pages build workflow,
-  then move the old app to its own branch.
+- v3 is live: `main` = v3, deployed by `.github/workflows/pages.yml` to https://heyshahid.github.io/Plinthwise/
+  (Pages build type: workflow). The old v2.9.1 app is kept unchanged on branch `v2-legacy`.
+- Work on `main` from now on (the `v3` branch is the same commit and can be deleted later).
+- Done: region wizard, projects (Dexie + Supabase sync), email magic-link sign-in, estimate
+  (slab, steel mesh, brick wall, plaster, tiles, paint, electrical points, other work), quotation
+  (print / PDF / share), suggestion box (`feedback`, read in the dashboard), import of v2 projects.
+- Sign-in is a magic link because Supabase's default email can't be edited without custom SMTP,
+  and it allows only ~2 emails an hour. Set up custom SMTP (e.g. Brevo) for real users.
+- Supabase Auth URL Configuration must list https://heyshahid.github.io/Plinthwise/** as a redirect URL.
