@@ -13,6 +13,7 @@ import { Feedback } from './Feedback';
 import { Import } from './Import';
 import { AccountButton, CookieBanner, SignIn } from './Account';
 import { AccountSettings } from './AccountSettings';
+import { AreaConverter, ConstructionCost } from './PlanningTools';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -63,6 +64,8 @@ function Overview() {
               <ArrowRight className="card-arrow" size={18} aria-hidden="true" />
             </Link>
           ))}
+          <Link className="card" to="/tools/area-converter"><span className="tile" aria-hidden="true">m²</span><span>Area converter</span><ArrowRight className="card-arrow" size={18} aria-hidden="true" /></Link>
+          <Link className="card" to="/tools/construction-cost"><span className="tile" aria-hidden="true">PKR</span><span>Construction cost planner</span><ArrowRight className="card-arrow" size={18} aria-hidden="true" /></Link>
         </div>
       </section>
       <footer className="site-footer">
@@ -172,6 +175,8 @@ function App() {
           <Route path="/signin" element={<SignIn startMode="signin" />} />
           <Route path="/signup" element={<SignIn startMode="signup" />} />
           <Route path="/account/*" element={<AccountSettings />} />
+          <Route path="/tools/area-converter" element={<AreaConverter />} />
+          <Route path="/tools/construction-cost" element={<ConstructionCost />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>
