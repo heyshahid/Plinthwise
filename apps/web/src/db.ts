@@ -13,6 +13,9 @@ export type Project = {
   status: 'active' | 'archived';
   createdAt: string;
   updatedAt: string;
+  ownerId?: string;
+  deletedAt?: string | null;
+  dirty?: boolean;
 };
 
 class PlinthwiseDatabase extends Dexie {
@@ -20,6 +23,7 @@ class PlinthwiseDatabase extends Dexie {
   constructor() {
     super('plinthwise');
     this.version(1).stores({ projects: 'id, updatedAt, status' });
+    this.version(2).stores({ projects: 'id, updatedAt, status, ownerId, dirty' });
   }
 }
 

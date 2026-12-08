@@ -1,7 +1,8 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Project } from './db';
 import { getRegion, regions } from '@plinthwise/regions';
+import { supabase, syncProjects } from './sync';
 
 function savedCountry() {
   try {
@@ -12,7 +13,12 @@ function savedCountry() {
 }
 
 export function Projects() {
-  const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().toArray(), []);
+  const [ownerId, setOwnerId] = useState<string | null>(null);
+  const [email, setEmail] = useState('');
+  const [code, setCode] = useState('');
+  const [codeSent, setCodeSent] = useState(false);
+  const [syncMessage, setSyncMessage] = useState('');
+  const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(project => !project.deletedAt && (ownerId ? project.ownerId === ownerId || !project.ownerId : !project.ownerId)).toArray(), [ownerId]);
   const [name, setName] = useState('');
   const [country, setCountry] = useState(savedCountry);
   const [error, setError] = useState('');
@@ -21,6 +27,51 @@ export function Projects() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [savedMessage, setSavedMessage] = useState('');
   const selected = projects?.find(project => project.id === selectedId);
+
+  useEffect(() => {
+    if (!supabase) return;
+    let active = true;
+    void supabase.auth.getSession().then(({ data }) => { if (active) setOwnerId(data.session?.user.id || null); });
+    const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
+      setOwnerId(session?.user.id || null);
+    });
+    return () => { active = false; subscription.unsubscribe(); };
+  }, []);
+
+  useEffect(() => {
+    if (!ownerId) return;
+    const retry = () => { void syncProjects(ownerId).then(() => setSyncMessage('Projects synced.')).catch(() => setSyncMessage('Sync paused. Your projects remain on this device.')); };
+    if (navigator.onLine) retry();
+    window.addEventListener('online', retry);
+    return () => window.removeEventListener('online', retry);
+  }, [ownerId]);
+
+  async function sendCode(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    const { error } = await supabase.auth.signInWithOtp({ email: email.trim() });
+    setSyncMessage(error ? error.message : 'Check your email for the sign-in code.');
+    setCodeSent(!error);
+  }
+
+  async function verifyCode(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (!supabase) return;
+    const { error } = await supabase.auth.verifyOtp({ email: email.trim(), token: code.trim(), type: 'email' });
+    setSyncMessage(error ? error.message : 'Signed in. Syncing projects…');
+    if (!error) { setCode(''); setCodeSent(false); }
+  }
+
+  function queueSync() {
+    if (ownerId && navigator.onLine) void syncProjects(ownerId).then(() => setSyncMessage('Projects synced.')).catch(() => setSyncMessage('Sync paused. Your projects remain on this device.'));
+  }
+
+  async function signOut() {
+    if (!supabase) return;
+    const { error } = await supabase.auth.signOut();
+    if (error) setSyncMessage(error.message);
+    else { setSelectedId(null); setSyncMessage('Signed out. Projects remain on this device for this account.'); }
+  }
 
   function open(project: Project) {
     setSelectedId(project.id);
@@ -37,7 +88,8 @@ export function Projects() {
     const trimmed = editedName.trim();
     if (!trimmed) return;
     try {
-      await db.projects.update(selected.id, { name: trimmed, updatedAt: new Date().toISOString() });
+      await db.projects.update(selected.id, { name: trimmed, updatedAt: new Date().toISOString(), dirty: true });
+      queueSync();
       setError('');
       setSavedMessage('Name saved.');
     } catch { setError('Could not rename this project.'); }
@@ -49,7 +101,9 @@ export function Projects() {
       await db.projects.update(selected.id, {
         status: selected.status === 'archived' ? 'active' : 'archived',
         updatedAt: new Date().toISOString(),
+        dirty: true,
       });
+      queueSync();
       setError('');
     } catch { setError('Could not update this project.'); }
   }
@@ -57,7 +111,9 @@ export function Projects() {
   async function remove() {
     if (!selected) return;
     try {
-      await db.projects.delete(selected.id);
+      const now = new Date().toISOString();
+      await db.projects.update(selected.id, { deletedAt: now, updatedAt: now, dirty: true });
+      queueSync();
       setSelectedId(null);
       setConfirmDelete(false);
       setError('');
@@ -77,7 +133,7 @@ export function Projects() {
       if (saved?.country === country) preferences = saved;
     } catch { /* Region defaults remain available. */ }
     const project: Project = {
-      id: crypto.randomUUID(), name: trimmed, country, status: 'active', createdAt: now, updatedAt: now,
+      id: crypto.randomUUID(), name: trimmed, country, status: 'active', createdAt: now, updatedAt: now, ownerId: ownerId || undefined, dirty: true,
       currency: preferences.currency || region.currency,
       units: preferences.units || region.units,
       taxPercent: preferences.taxPercent ?? region.suggestedTax,
@@ -87,6 +143,7 @@ export function Projects() {
     };
     try {
       await db.projects.add(project);
+      queueSync();
       setName('');
       setError('');
     } catch {
@@ -97,6 +154,17 @@ export function Projects() {
   return <section className="panel projects-page">
     <h1>Projects</h1>
     <p>Create a project and find it here, even when you are offline.</p>
+    {supabase && <div className="project-sync">
+      {ownerId ? <div className="project-sync-actions"><span>Cloud sync is on</span><button className="button" type="button" onClick={queueSync}>Sync now</button><button className="button" type="button" onClick={() => { void signOut(); }}>Sign out</button></div> : <>
+        <p>Sign in to keep your projects on your other devices.</p>
+        <form className="project-sync-actions" onSubmit={codeSent ? verifyCode : sendCode}>
+          <label className="field" htmlFor="sync-email">Email<input id="sync-email" type="email" autoComplete="email" value={email} onChange={event => setEmail(event.target.value)} required /></label>
+          {codeSent && <label className="field" htmlFor="sync-code">Email code<input id="sync-code" inputMode="numeric" autoComplete="one-time-code" value={code} onChange={event => setCode(event.target.value)} required /></label>}
+          <button className="button primary" type="submit">{codeSent ? 'Verify code' : 'Email me a code'}</button>
+        </form>
+      </>}
+      {syncMessage && <p role="status">{syncMessage}</p>}
+    </div>}
     <form className="project-form" onSubmit={create}>
       <div className="field"><label htmlFor="project-name">Project name</label><input id="project-name" value={name} onChange={event => setName(event.target.value)} required maxLength={120} /></div>
       <div className="field"><label htmlFor="project-country">Country</label><select id="project-country" value={country} onChange={event => setCountry(event.target.value)}>{regions.map(region => <option key={region.code} value={region.code}>{region.country}</option>)}</select></div>
