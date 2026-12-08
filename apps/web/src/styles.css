@@ -277,3 +277,37 @@
 .form-buttons .button:not(.primary) { background: var(--surface); border: 1px solid var(--line); }
 .estimate-lines > li.editing { border-color: var(--tape); box-shadow: 0 0 0 2px var(--tape) inset; }
 .form-buttons .button { white-space: nowrap; }
+.quote-link { margin-top: 0 !important; text-decoration: none; border: 0; }
+.quote-page { display: grid; gap: 24px; }
+.quote-fields { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; margin-top: 24px; }
+.quote-notes-field { grid-column: 1 / -1; }
+.field textarea { width: 100%; padding: 10px 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; resize: vertical; }
+.quote-setup .project-actions .button { margin-top: 0; }
+.quote-doc { background: #fff; color: #1d1d1f; border-radius: var(--radius); box-shadow: var(--shadow); padding: clamp(24px, 5vw, 56px); }
+.quote-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; padding-bottom: 20px; border-bottom: 3px solid #ffcc00; }
+.quote-head h2 { margin: 0; font-size: 26px; }
+.quote-head p, .quote-to p { margin: 4px 0 0; color: #6e6e73; }
+.quote-ref { display: grid; gap: 2px; text-align: right; color: #6e6e73; font-size: 14px; }
+.quote-ref strong { color: #1d1d1f; font-size: 18px; letter-spacing: .08em; }
+.quote-to { display: grid; margin: 24px 0; }
+.quote-to span { color: #6e6e73; font-size: 13px; text-transform: uppercase; letter-spacing: .06em; }
+.quote-to strong { font-size: 18px; }
+.quote-table { width: 100%; border-collapse: collapse; font-size: 14px; }
+.quote-table th { text-align: left; padding: 10px 8px; border-bottom: 2px solid #1d1d1f; font-size: 12px; text-transform: uppercase; letter-spacing: .05em; }
+.quote-table td { padding: 12px 8px; border-bottom: 1px solid #d2d2d7; vertical-align: top; }
+.quote-table td small { display: block; color: #6e6e73; margin-top: 2px; }
+.quote-table .num { text-align: right; white-space: nowrap; }
+.quote-totals { color: #1d1d1f; }
+.quote-totals dt { color: #6e6e73; }
+.quote-notes { margin-top: 28px; padding: 16px; border-radius: 10px; background: #f5f5f7; }
+.quote-notes p { margin: 6px 0 0; white-space: pre-wrap; }
+.quote-foot { margin-top: 32px; color: #6e6e73; font-size: 12px; }
+@media (max-width: 600px) { .quote-ref { text-align: left; } .quote-table th:first-child, .quote-table td:first-child { display: none; } }
+@media print {
+  @page { margin: 14mm; }
+  body { background: #fff; }
+  .header, .navigation, .skip, .no-print { display: none !important; }
+  .shell, main { display: block !important; padding: 0 !important; margin: 0 !important; }
+  .quote-doc { box-shadow: none; padding: 0; border-radius: 0; }
+  .quote-table tr { break-inside: avoid; }
+}

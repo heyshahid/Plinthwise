@@ -3,6 +3,7 @@ import './styles.css';
 import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
 import { Estimate } from './Estimate';
+import { Quote } from './Quote';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -133,6 +134,7 @@ function App() {
             <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : <SectionPage section={section} />} />
           ))}
           <Route path="/projects/:id" element={<Estimate />} />
+          <Route path="/projects/:id/quote" element={<Quote />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>

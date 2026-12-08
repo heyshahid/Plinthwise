@@ -36,10 +36,10 @@ function parseBar(code: string | undefined, imperial: boolean): Bar {
   return imperial ? { standard: 'astm', size: 4 } : { standard: 'metric', diameterMm: 12 };
 }
 
-type Line = { item: EstimateItem; qty: number; unit: string; details: string[]; explain: string[] };
+export type Line = { item: EstimateItem; qty: number; unit: string; details: string[]; explain: string[] };
 
 /** Works out one line with the engine and converts it to the project's display units. */
-function calculate(item: EstimateItem, project: Project): Line {
+export function calculate(item: EstimateItem, project: Project): Line {
   const u = projectUnits(project);
   const p = item.params || {};
   const wallArea = Math.max(0, item.lengthM * item.widthM - (item.openingsM2 || 0));
@@ -178,6 +178,7 @@ export function Estimate() {
     <Link className="back-link" to="/projects">← Projects</Link>
     <h1 id="estimate-title">{project.name}</h1>
     <div className="estimate-meta"><p>Estimate in {currency}, sizes in {u.lengthLabel}.</p>
+      {lines.length > 0 && <Link className="button primary quote-link" to={`/projects/${id}/quote`}>Make quotation</Link>}
       <label className="tax-field">Tax %<input inputMode="decimal" key={project.id} defaultValue={taxPct} onBlur={event => { const v = Number(event.target.value); if (Number.isFinite(v) && v >= 0 && v <= 100) void db.projects.update(id, { taxPercent: v, updatedAt: new Date().toISOString(), dirty: true }).then(() => syncIfSignedIn()); else event.target.value = String(taxPct); }} /></label></div>
 
     <form className="estimate-form" onSubmit={save} aria-label={editing ? 'Edit work' : 'Add work'}>

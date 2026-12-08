@@ -12,6 +12,7 @@ type RemoteProject = {
   area_unit: string | null; volume_unit: string | null; money_format: string | null;
   status: 'active' | 'archived'; created_at: string; updated_at: string;
   deleted_at: string | null;
+  client_name: string | null; client_contact: string | null; quote_notes: string | null; quote_valid_days: number | null;
 };
 
 type RemoteItem = {
@@ -28,6 +29,8 @@ const projectMap = {
     volumeUnit: row.volume_unit || undefined, moneyFormat: row.money_format || undefined,
     status: row.status, createdAt: row.created_at, updatedAt: row.updated_at,
     deletedAt: row.deleted_at, dirty: false,
+    clientName: row.client_name || undefined, clientContact: row.client_contact || undefined,
+    quoteNotes: row.quote_notes || undefined, quoteValidDays: row.quote_valid_days ?? undefined,
   }),
   toRemote: (project: Project, ownerId: string): RemoteProject => ({
     id: project.id, owner_id: ownerId, name: project.name, country: project.country,
@@ -36,6 +39,8 @@ const projectMap = {
     volume_unit: project.volumeUnit || null, money_format: project.moneyFormat || null,
     status: project.status, created_at: project.createdAt, updated_at: project.updatedAt,
     deleted_at: project.deletedAt || null,
+    client_name: project.clientName || null, client_contact: project.clientContact || null,
+    quote_notes: project.quoteNotes || null, quote_valid_days: project.quoteValidDays ?? null,
   }),
 };
 

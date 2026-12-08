@@ -11,6 +11,10 @@ export type Project = {
   volumeUnit?: string;
   moneyFormat?: string;
   status: 'active' | 'archived';
+  clientName?: string;
+  clientContact?: string;
+  quoteNotes?: string;
+  quoteValidDays?: number;
   createdAt: string;
   updatedAt: string;
   ownerId?: string;
