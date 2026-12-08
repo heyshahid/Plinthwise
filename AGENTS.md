@@ -10,9 +10,9 @@ accepts on a link. It works offline, on web, iPhone, Android, Windows and Mac.
 
 One line: **"Plans in. Priced quotes out."**
 
-This code lives on the **`v3` branch** of `heyshahid/Plinthwise`. The `main` branch is the live
-v2.9 app (GitHub Pages, local folder `BuildEstimate-Pro`): never push v3 work to `main`. v2.9 stays
-live until this version replaces it. Its audit lives in the plan doc, tab "Purani app ka audit".
+This code lives on the **`main` branch** of `heyshahid/Plinthwise` (v3 replaced v2.9 on `main`;
+the old `v3` branch is the same history and can be deleted). It deploys to
+https://plinthwise.zotirlabs.com. The v2.9 audit lives in the plan doc, tab "Purani app ka audit".
 
 ## Golden rules
 

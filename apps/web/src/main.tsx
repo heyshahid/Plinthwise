@@ -64,7 +64,7 @@ function Overview() {
         </div>
       </section>
       <footer className="site-footer">
-        <span>Plinthwise · <a href="mailto:shahid@zotirlabs.com">shahid@zotirlabs.com</a></span>
+        <span>Plinthwise · Sold by Shahid Akram · Payments by Paddle · <a href="mailto:shahid@zotirlabs.com">shahid@zotirlabs.com</a></span>
         <nav aria-label="Legal"><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link><Link to="/refunds">Refunds</Link></nav>
       </footer>
     </>
