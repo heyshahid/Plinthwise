@@ -5,7 +5,7 @@ import { estimateTotals } from '@plinthwise/engine';
 import { getRegion } from '@plinthwise/regions';
 import { db, type Project } from './db';
 import { formatMoney, formatNumber } from './display';
-import { calculate } from './Estimate';
+import { calculate, kindTitle } from './Estimate';
 import { supabase, syncIfSignedIn } from './sync';
 import { QuoteDoc, type QuoteSnapshot } from './QuoteDoc';
 
@@ -89,7 +89,7 @@ export function Quote() {
     number, date: date(today), validUntil: date(until),
     client: { name: project.clientName || '', contact: project.clientContact || '' },
     projectName: project.name, currency,
-    lines: lines.map(l => ({ label: l.item.label, details: l.details.join(' · '), qty: `${formatNumber(l.qty)} ${l.unit}`, rate: money(l.item.rate), amount: money(l.qty * l.item.rate) })),
+    lines: lines.map(l => ({ label: l.item.label, details: [kindTitle(l.item), ...l.details].filter(Boolean).join(' · '), qty: `${formatNumber(l.qty)} ${l.unit}`, rate: money(l.item.rate), amount: money(l.qty * l.item.rate) })),
     subtotal: money(totals.subtotal),
     tax: taxPct > 0 ? { label: `${taxLabel} (${taxPct}%)`, amount: money(totals.tax) } : undefined,
     total: money(totals.total), terms,
@@ -110,7 +110,7 @@ export function Quote() {
       ['Project', project!.name],
       [],
       head,
-      ...lines.map((l, i) => [i + 1, l.item.label, l.details.join(' · '), Number(l.qty.toFixed(3)), l.unit,
+      ...lines.map((l, i) => [i + 1, l.item.label, [kindTitle(l.item), ...l.details].filter(Boolean).join(' · '), Number(l.qty.toFixed(3)), l.unit,
         { value: l.item.rate, format: '#,##0.00' }, { value: l.qty * l.item.rate, format: '#,##0.00' }]),
       [],
       [null, null, null, null, null, 'Subtotal', { value: totals.subtotal, format: '#,##0.00' }],

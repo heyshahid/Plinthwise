@@ -29,6 +29,13 @@ const KINDS: KindInfo[] = [
 ];
 const GROUPS = [...new Set(KINDS.map(k => k.group))];
 
+/** The kind of work in words, shown under a line whose name says something else (e.g. a person's name). */
+export function kindTitle(item: EstimateItem): string | undefined {
+  if (item.kind === 'custom') return undefined;
+  const title = KINDS.find(k => k.kind === item.kind)?.title;
+  return title && title.toLowerCase() !== item.label.trim().toLowerCase() ? title : undefined;
+}
+
 const METRIC_BARS = [8, 10, 12, 16, 20, 25];
 const ASTM_BARS = [3, 4, 5, 6, 7, 8] as const;
 function parseBar(code: string | undefined, imperial: boolean): Bar {
@@ -238,7 +245,7 @@ export function Estimate() {
       <ul className="estimate-lines">{lines.map(line => <li key={line.item.id} className={editing === line.item.id ? 'editing' : undefined}>
         <div className="line-main">
           <strong>{line.item.label}</strong>
-          <span className="line-details">{line.details.join(' · ')}</span>
+          <span className="line-details">{[kindTitle(line.item), ...line.details].filter(Boolean).join(' · ')}</span>
         </div>
         <div className="line-money">
           <span>{formatNumber(line.qty)} {line.unit} × {money(line.item.rate)}</span>
