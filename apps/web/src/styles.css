@@ -87,8 +87,8 @@
 }
 
 @layer components {
-  .skip { position: fixed; top: 8px; left: 8px; z-index: 3; padding: 10px 16px; background: var(--surface); transform: translateY(-150%); }
-  .skip:focus { transform: none; }
+  .skip { position: fixed; top: 8px; left: 8px; z-index: 3; padding: 10px 16px; background: var(--surface); transform: translateY(-150%); visibility: hidden; }
+  .skip:focus { transform: none; visibility: visible; }
   main:focus { outline: none; }
   .brand, .header-actions, .network, .button { display: flex; align-items: center; gap: 10px; }
   .brand { padding-inline: 18px; width: fit-content; min-height: 44px; font-weight: 700; font-size: 19px; letter-spacing: -.035em; }
@@ -225,3 +225,9 @@
 .project-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .project-actions button { border: 0; cursor: pointer; }
 .project-actions .danger { color: var(--error); }
+.project-actions .button, .project-detail form .button { background: var(--surface); border: 1px solid var(--line); }
+.project-actions .danger { background: var(--error); border-color: var(--error); color: #fff; }
+.delete-confirm { position: fixed; z-index: 5; inset: 0; display: grid; align-content: center; justify-items: center; padding: 24px; background: #0009; }
+.delete-confirm > h2, .delete-confirm > p, .delete-confirm > .project-actions { width: min(100%, 420px); background: var(--surface); padding: 12px 24px; }
+.delete-confirm > h2 { margin: 0; border-radius: 18px 18px 0 0; }
+.delete-confirm > .project-actions { margin: 0; border-radius: 0 0 18px 18px; padding-bottom: 24px; }

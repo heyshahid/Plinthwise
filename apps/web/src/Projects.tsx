@@ -18,12 +18,17 @@ export function Projects() {
   const [error, setError] = useState('');
   const [selectedId, setSelectedId] = useState<string | null>(null);
   const [editedName, setEditedName] = useState('');
+  const [confirmDelete, setConfirmDelete] = useState(false);
+  const [savedMessage, setSavedMessage] = useState('');
   const selected = projects?.find(project => project.id === selectedId);
 
   function open(project: Project) {
     setSelectedId(project.id);
     setEditedName(project.name);
     setError('');
+    setSavedMessage('');
+    requestAnimationFrame(() => document.getElementById('project-detail')?.scrollIntoView({ block: 'start', behavior: 'smooth' }));
+    requestAnimationFrame(() => document.getElementById('project-detail')?.focus({ preventScroll: true }));
   }
 
   async function rename(event: React.FormEvent<HTMLFormElement>) {
@@ -34,6 +39,7 @@ export function Projects() {
     try {
       await db.projects.update(selected.id, { name: trimmed, updatedAt: new Date().toISOString() });
       setError('');
+      setSavedMessage('Name saved.');
     } catch { setError('Could not rename this project.'); }
   }
 
@@ -49,10 +55,11 @@ export function Projects() {
   }
 
   async function remove() {
-    if (!selected || !window.confirm(`Delete "${selected.name}" permanently?`)) return;
+    if (!selected) return;
     try {
       await db.projects.delete(selected.id);
       setSelectedId(null);
+      setConfirmDelete(false);
       setError('');
     } catch { setError('Could not delete this project.'); }
   }
@@ -98,11 +105,13 @@ export function Projects() {
     {error && <p className="error" role="alert">{error}</p>}
     <h2>Saved projects</h2>
     {projects === undefined ? <p>Loading projects…</p> : projects.length === 0 ? <p>No projects yet.</p> : <ul className="project-list">{projects.map(project => <li key={project.id}><button type="button" className="project-open" onClick={() => open(project)}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></button></li>)}</ul>}
-    {selected && <div className="project-detail">
+    {selected && <div id="project-detail" className="project-detail" tabIndex={-1}>
       <h2>{selected.name}</h2>
-      <p>{getRegion(selected.country)?.country || selected.country} · {selected.currency || getRegion(selected.country)?.currency} · {selected.units || getRegion(selected.country)?.units} · {selected.taxPercent ?? getRegion(selected.country)?.suggestedTax}% tax</p>
+      <p>{getRegion(selected.country)?.country || selected.country} · {selected.currency || getRegion(selected.country)?.currency} · {selected.units === 'imperial' ? 'US customary' : 'Metric'} · {selected.taxPercent ?? getRegion(selected.country)?.suggestedTax}% tax</p>
       <form onSubmit={rename} className="field"><label htmlFor="rename-project">Project name</label><input id="rename-project" value={editedName} onChange={event => setEditedName(event.target.value)} required maxLength={120} /><button className="button" type="submit">Save name</button></form>
-      <div className="project-actions"><button className="button" type="button" onClick={toggleArchive}>{selected.status === 'archived' ? 'Restore project' : 'Archive project'}</button><button className="button danger" type="button" onClick={remove}>Delete project</button><button className="button" type="button" onClick={() => setSelectedId(null)}>Close</button></div>
+      {savedMessage && <p role="status">{savedMessage}</p>}
+      <div className="project-actions"><button className="button" type="button" onClick={toggleArchive}>{selected.status === 'archived' ? 'Restore project' : 'Archive project'}</button><button className="button danger" type="button" onClick={() => setConfirmDelete(true)}>Delete project</button><button className="button" type="button" onClick={() => setSelectedId(null)}>Close</button></div>
+      {confirmDelete && <div className="delete-confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-heading" aria-describedby="delete-description"><h2 id="delete-heading">Delete project?</h2><p id="delete-description">Delete {selected.name}? This can’t be undone.</p><div className="project-actions"><button className="button" type="button" autoFocus onClick={() => setConfirmDelete(false)}>Cancel</button><button className="button danger" type="button" onClick={remove}>Delete</button></div></div>}
     </div>}
   </section>;
 }
