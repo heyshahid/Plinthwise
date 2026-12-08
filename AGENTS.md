@@ -72,7 +72,7 @@ Playwright for end-to-end.
 
 ## Supabase (cloud)
 
-- Project "plinthwise", ref `vjbvxotkpffyompbrkqm`, region ap-south-1, **free plan** (keep it free:
+- Project "plinthwise-app", ref `gxprkmawrieksbdnrstd`, region eu-central-1 (Frankfurt), **free plan** (keep it free:
   no paid add-ons). URL and publishable key are in `apps/web/.env` (git-ignored; copy
   `apps/web/.env.example`). Never put the service-role key in the app or the repo.
 - Table `public.projects` mirrors the Dexie `Project` record (snake_case columns) plus `owner_id`

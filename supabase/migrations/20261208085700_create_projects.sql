@@ -1,4 +1,4 @@
--- Applied to Supabase project "plinthwise" (ref vjbvxotkpffyompbrkqm, ap-south-1) on 2026-12-08.
+-- Applied to Supabase project "plinthwise-app" (ref gxprkmawrieksbdnrstd, eu-central-1 Frankfurt) on 2026-12-08.
 create table public.projects (
   id uuid primary key,
   owner_id uuid not null default auth.uid() references auth.users (id) on delete cascade,
