@@ -1,4 +1,4 @@
-import { M2_PER_MARLA, M2_PER_SQFT, M3_PER_YD3, M_PER_FT, M_PER_IN, toCft, toSqft } from '@plinthwise/engine';
+import { M2_PER_MARLA, M2_PER_SQFT, M3_PER_YD3, M_PER_FT, M_PER_IN, toCft, toLb, toSqft } from '@plinthwise/engine';
 import type { Project } from './db';
 
 /** Unit labels and conversions for one project. The engine stays SI; these only translate at the edges. */
@@ -22,6 +22,9 @@ export function projectUnits(project: Project) {
     area: (m2: number) => (area === 'sqft' ? toSqft(m2) : area === 'marla' ? m2 / M2_PER_MARLA : m2),
     volumeLabel: volume === 'cft' ? 'cu ft' : volume === 'yd3' ? 'yd³' : 'm³',
     volume: (m3: number) => (volume === 'cft' ? toCft(m3) : volume === 'yd3' ? m3 / M3_PER_YD3 : m3),
+    weightLabel: imperial ? 'lb' : 'kg',
+    weight: (kg: number) => (imperial ? toLb(kg) : kg),
+    wire: (m: number) => (imperial ? `${formatNumber(m / M_PER_FT, 0)} ft` : `${formatNumber(m, 0)} m`),
     imperial,
   };
 }

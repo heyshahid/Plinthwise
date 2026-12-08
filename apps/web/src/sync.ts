@@ -1,6 +1,6 @@
 import { createClient } from '@supabase/supabase-js';
 import type { Table } from 'dexie';
-import { db, type EstimateItem, type Project } from './db';
+import { db, type EstimateItem, type ItemParams, type Project } from './db';
 
 const url = import.meta.env.VITE_SUPABASE_URL;
 const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY;
@@ -17,7 +17,7 @@ type RemoteProject = {
 type RemoteItem = {
   id: string; owner_id: string; project_id: string; kind: EstimateItem['kind']; label: string;
   length_m: number; width_m: number; thickness_m: number; openings_m2: number | null; coats: number | null;
-  waste_pct: number; rate: number; created_at: string; updated_at: string; deleted_at: string | null;
+  waste_pct: number; rate: number; params: ItemParams | null; created_at: string; updated_at: string; deleted_at: string | null;
 };
 
 const projectMap = {
@@ -44,13 +44,13 @@ const itemMap = {
     id: row.id, ownerId: row.owner_id, projectId: row.project_id, kind: row.kind, label: row.label,
     lengthM: Number(row.length_m), widthM: Number(row.width_m), thicknessM: Number(row.thickness_m),
     openingsM2: row.openings_m2 == null ? undefined : Number(row.openings_m2), coats: row.coats ?? undefined,
-    wastePct: Number(row.waste_pct), rate: Number(row.rate), createdAt: row.created_at, updatedAt: row.updated_at,
+    wastePct: Number(row.waste_pct), rate: Number(row.rate), params: row.params || {}, createdAt: row.created_at, updatedAt: row.updated_at,
     deletedAt: row.deleted_at, dirty: false,
   }),
   toRemote: (item: EstimateItem, ownerId: string): RemoteItem => ({
     id: item.id, owner_id: ownerId, project_id: item.projectId, kind: item.kind, label: item.label,
     length_m: item.lengthM, width_m: item.widthM, thickness_m: item.thicknessM,
-    openings_m2: item.openingsM2 ?? null, coats: item.coats ?? null, waste_pct: item.wastePct, rate: item.rate,
+    openings_m2: item.openingsM2 ?? null, coats: item.coats ?? null, waste_pct: item.wastePct, rate: item.rate, params: item.params || {},
     created_at: item.createdAt, updated_at: item.updatedAt, deleted_at: item.deletedAt || null,
   }),
 };

@@ -276,3 +276,4 @@
 .form-buttons .button { margin-top: 0; border: 0; cursor: pointer; }
 .form-buttons .button:not(.primary) { background: var(--surface); border: 1px solid var(--line); }
 .estimate-lines > li.editing { border-color: var(--tape); box-shadow: 0 0 0 2px var(--tape) inset; }
+.form-buttons .button { white-space: nowrap; }

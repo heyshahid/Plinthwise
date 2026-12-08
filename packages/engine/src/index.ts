@@ -11,3 +11,4 @@ export * from './paint.js';
 export * from './bid.js';
 export * from './takeoff.js';
 export * from './estimate.js';
+export * from './finishes.js';
