@@ -2,6 +2,7 @@ import '@fontsource-variable/inter/wght.css';
 import './styles.css';
 import { RegionSetup } from './RegionSetup';
 import { Projects } from './Projects';
+import { Estimate } from './Estimate';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -70,7 +71,8 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 
 function App() {
   const { pathname } = useLocation();
-  const activeSection = sections.find(({ path }) => path === (pathname.replace(/\/+$/, '').toLowerCase() || '/'));
+  const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
+  const activeSection = sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : undefined);
   const [online, setOnline] = useState(navigator.onLine);
   const [dark, setDark] = useState(() => {
     const saved = document.documentElement.dataset.theme;
@@ -130,6 +132,7 @@ function App() {
           {sections.slice(1).map((section) => (
             <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : <SectionPage section={section} />} />
           ))}
+          <Route path="/projects/:id" element={<Estimate />} />
           <Route path="*" element={
             <section className="panel">
               <h1>Page not found</h1>

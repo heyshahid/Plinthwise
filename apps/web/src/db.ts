@@ -18,12 +18,33 @@ export type Project = {
   dirty?: boolean;
 };
 
+export type EstimateKind = 'slab' | 'wall' | 'paint';
+
+/** One line of a project's estimate. Sizes are stored in metres; the rate is per the project's display unit. */
+export type EstimateItem = {
+  id: string;
+  projectId: string;
+  kind: EstimateKind;
+  label: string;
+  lengthM: number;
+  widthM: number;
+  thicknessM: number;
+  openingsM2?: number;
+  coats?: number;
+  wastePct: number;
+  rate: number;
+  createdAt: string;
+  updatedAt: string;
+};
+
 class PlinthwiseDatabase extends Dexie {
   projects!: Table<Project, string>;
+  items!: Table<EstimateItem, string>;
   constructor() {
     super('plinthwise');
     this.version(1).stores({ projects: 'id, updatedAt, status' });
     this.version(2).stores({ projects: 'id, updatedAt, status, ownerId, dirty' });
+    this.version(3).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt' });
   }
 }
 

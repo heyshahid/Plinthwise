@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Project } from './db';
 import { getRegion, regions } from '@plinthwise/regions';
@@ -169,7 +170,7 @@ export function Projects() {
       <p>{getRegion(selected.country)?.country || selected.country} · {selected.currency || getRegion(selected.country)?.currency} · {selected.units === 'imperial' ? 'US customary' : 'Metric'} · {selected.taxPercent ?? getRegion(selected.country)?.suggestedTax}% tax</p>
       <form onSubmit={rename} className="field"><label htmlFor="rename-project">Project name</label><input id="rename-project" value={editedName} onChange={event => setEditedName(event.target.value)} required maxLength={120} /><button className="button" type="submit">Save name</button></form>
       {savedMessage && <p role="status">{savedMessage}</p>}
-      <div className="project-actions"><button className="button" type="button" onClick={toggleArchive}>{selected.status === 'archived' ? 'Restore project' : 'Archive project'}</button><button className="button danger" type="button" onClick={() => setConfirmDelete(true)}>Delete project</button><button className="button" type="button" onClick={() => setSelectedId(null)}>Close</button></div>
+      <div className="project-actions"><Link className="button primary" to={`/projects/${selected.id}`}>Open estimate</Link><button className="button" type="button" onClick={toggleArchive}>{selected.status === 'archived' ? 'Restore project' : 'Archive project'}</button><button className="button danger" type="button" onClick={() => setConfirmDelete(true)}>Delete project</button><button className="button" type="button" onClick={() => setSelectedId(null)}>Close</button></div>
       {confirmDelete && <div className="delete-confirm" role="alertdialog" aria-modal="true" aria-labelledby="delete-heading" aria-describedby="delete-description"><h2 id="delete-heading">Delete project?</h2><p id="delete-description">Delete {selected.name}? This can’t be undone.</p><div className="project-actions"><button className="button" type="button" autoFocus onClick={() => setConfirmDelete(false)}>Cancel</button><button className="button danger" type="button" onClick={remove}>Delete</button></div></div>}
     </div>}
   </section>;

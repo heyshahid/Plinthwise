@@ -10,3 +10,4 @@ export * from './walls.js';
 export * from './paint.js';
 export * from './bid.js';
 export * from './takeoff.js';
+export * from './estimate.js';

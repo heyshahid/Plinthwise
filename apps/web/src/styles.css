@@ -237,3 +237,38 @@
 .project-sync-actions .field { min-width: min(100%, 220px); }
 .project-sync-actions .button { min-height: 48px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; }
 .project-sync-actions .primary { background: var(--tape); border-color: var(--tape); }
+.project-sync > .project-sync-actions:first-child { margin-top: 0; align-items: center; }
+.project-sync .button { margin-top: 0; }
+.project-sync > p:first-child { margin-top: 0; }
+
+.back-link { display: inline-block; color: var(--muted); font-weight: 600; text-decoration: none; margin-bottom: 12px; }
+.back-link:hover { color: var(--text); }
+.estimate-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); align-items: end; gap: 14px; margin: 28px 0 32px; padding: 20px; border-radius: 14px; background: var(--soft); }
+.estimate-form .estimate-kind { grid-column: span 2; }
+.estimate-form .button { margin-top: 0; border: 0; cursor: pointer; }
+.estimate-form .error { grid-column: 1 / -1; color: var(--error); margin: 0; }
+.optional { color: var(--muted); font-weight: 400; }
+.estimate-page .empty { margin-top: 0; }
+.estimate-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.estimate-lines > li { display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; padding: 16px 18px; border: 1px solid var(--line); border-radius: 12px; }
+.line-main { display: grid; gap: 2px; min-width: 0; }
+.line-details, .line-money span { color: var(--muted); font-size: 14px; }
+.line-money { display: grid; justify-items: end; gap: 2px; text-align: right; }
+.line-money strong { font-size: 17px; }
+.line-actions { grid-column: 1 / -1; display: flex; gap: 16px; }
+.text-button { padding: 4px 0; border: 0; background: none; color: var(--focus); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+.text-button.danger { color: var(--error); }
+.explain { grid-column: 1 / -1; margin: 4px 0 0; padding: 12px 12px 12px 32px; border-radius: 10px; background: var(--soft); font-size: 14px; }
+.estimate-totals { margin: 24px 0 0 auto; max-width: 360px; }
+.estimate-totals div { display: flex; justify-content: space-between; gap: 20px; padding: 8px 0; border-bottom: 1px solid var(--line); }
+.estimate-totals dt { color: var(--muted); }
+.estimate-totals dd { margin: 0; font-weight: 650; }
+.estimate-totals .grand { border-bottom: 0; font-size: 20px; }
+.estimate-totals .grand dt { color: var(--text); font-weight: 700; }
+@media (max-width: 600px) { .estimate-form .estimate-kind { grid-column: auto; } .estimate-lines > li { grid-template-columns: 1fr; } .line-money { justify-items: start; text-align: left; } }
+.project-actions .button.primary { background: var(--tape); border-color: var(--tape); color: var(--ink); text-decoration: none; }
+.estimate-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.estimate-meta p { margin: 0; }
+.tax-field { display: flex; align-items: center; gap: 8px; font-weight: 650; }
+.tax-field input { width: 80px; min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
+.explain .explain-note { list-style: none; margin-left: -20px; color: var(--muted); }
