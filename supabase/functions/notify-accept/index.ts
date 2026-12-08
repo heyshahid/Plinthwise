@@ -44,6 +44,7 @@ Deno.serve(async (req) => {
 
     // Use the account's first active Brevo sender, so no address lives in the code.
     const senders = await fetch("https://api.brevo.com/v3/senders", { headers: { "api-key": apiKey, accept: "application/json" } });
+    if (!senders.ok) throw new Error(`Brevo senders ${senders.status}${senders.status === 401 ? " (BREVO_API_KEY is not a valid API key; an SMTP key will not work)" : ""}`);
     const from = ((await senders.json())?.senders || []).find((s: { active?: boolean }) => s.active);
     if (!from?.email) throw new Error("No active Brevo sender");
 
