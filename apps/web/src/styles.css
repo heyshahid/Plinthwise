@@ -341,3 +341,53 @@
 .import-page > .button { border: 0; cursor: pointer; margin-top: 0; }
 .import-page > .button:disabled { opacity: .5; cursor: not-allowed; }
 .import-message a { color: var(--focus); font-weight: 650; }
+
+/* Quotation letterhead and templates */
+.quote-brand { margin-top: 20px; padding: 4px 18px 18px; border-radius: 14px; background: var(--soft); }
+.quote-brand summary { min-height: 48px; display: flex; align-items: center; font-weight: 650; cursor: pointer; }
+.quote-brand .quote-fields { margin-top: 8px; }
+.field-label { font-weight: 650; }
+.image-pick { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+.image-pick img { max-height: 56px; max-width: 160px; padding: 6px; border-radius: 8px; background: #fff; }
+.image-pick .button { margin-top: 0 !important; }
+.file-button input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+.template-pick { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; border: 0; }
+.template-pick legend { margin-bottom: 8px; }
+.template-option { display: grid; justify-items: center; gap: 6px; padding: 10px; border-radius: 12px; background: var(--surface); font-weight: 600; cursor: pointer; }
+.template-option:has(input:checked) { outline: 2px solid var(--focus); }
+.template-option input { position: absolute; opacity: 0; }
+.template-option:has(input:focus-visible) { outline: 3px solid var(--focus); }
+.template-swatch { display: grid; gap: 4px; width: 96px; height: 64px; padding: 8px; border-radius: 6px; background: #fff; box-shadow: 0 1px 4px #0002; }
+.template-swatch span { display: block; height: 6px; border-radius: 2px; background: #d2d2d7; }
+.tpl-classic .template-swatch span:first-child { background: #1d1d1f; border-bottom: 3px solid #ffcc00; height: 9px; }
+.tpl-bold .template-swatch span:first-child { background: #1d1d1f; height: 16px; box-shadow: inset 0 -3px #ffcc00; }
+.tpl-minimal .template-swatch span:first-child { background: #6e6e73; height: 4px; }
+
+.quote-from { display: grid; gap: 4px; }
+.quote-logo { max-height: 64px; max-width: 220px; object-fit: contain; margin-bottom: 8px; }
+.quote-sign { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px; margin-top: 40px; break-inside: avoid; }
+.quote-sign > div { display: grid; align-content: end; gap: 2px; }
+.quote-sign img { max-height: 60px; max-width: 200px; object-fit: contain; }
+.sign-space { display: block; height: 60px; }
+.sign-line { padding-top: 6px; border-top: 1px solid #1d1d1f; font-weight: 600; }
+.quote-sign small { color: #6e6e73; }
+
+/* Bold: dark letterhead band */
+.quote-doc.tpl-bold { padding-top: 0; overflow: hidden; }
+.tpl-bold .quote-head { margin: 0 calc(-1 * clamp(24px, 5vw, 56px)); padding: clamp(24px, 4vw, 40px) clamp(24px, 5vw, 56px); background: #1d1d1f; color: #fff; border-bottom: 6px solid #ffcc00; }
+.tpl-bold .quote-head p, .tpl-bold .quote-ref { color: #d2d2d7; }
+.tpl-bold .quote-ref strong { color: #ffcc00; }
+.tpl-bold .quote-logo { padding: 6px; border-radius: 8px; background: #fff; }
+.tpl-bold .quote-table th { background: #f5f5f7; border-bottom: 0; }
+.tpl-bold .grand { background: #ffcc00; border-radius: 8px; padding: 6px 10px; }
+/* Minimal: no colour, light rules */
+.tpl-minimal .quote-head { border-bottom: 1px solid #d2d2d7; }
+.tpl-minimal .quote-head h2 { font-weight: 500; letter-spacing: -0.02em; }
+.tpl-minimal .quote-ref strong { font-weight: 500; letter-spacing: .2em; }
+.tpl-minimal .quote-table th { border-bottom: 1px solid #1d1d1f; font-weight: 500; }
+.tpl-minimal .quote-notes { background: none; padding: 0; border-top: 1px solid #d2d2d7; padding-top: 16px; border-radius: 0; }
+@media print {
+  .tpl-bold .quote-head { margin: 0 0 0; padding: 18px 20px; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .tpl-bold .grand, .tpl-bold .quote-table th { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+@media (max-width: 600px) { .quote-sign { grid-template-columns: 1fr; } }

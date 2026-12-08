@@ -36,3 +36,10 @@
 .catalogue-addbox label { width: 100%; font-weight: 650; font-size: 14px; }
 .catalogue-addbox select { min-height: 44px; min-width: 200px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; }
 .catalogue-addbox .button { margin-top: 0; }
+.catalogue-addbox .field { min-width: 220px; }
+.catalogue-tiers { display: flex; flex-wrap: wrap; gap: 12px; margin: 0; padding: 0; border: 0; width: 100%; }
+.catalogue-tiers legend { padding: 0; margin-bottom: 8px; font-weight: 650; font-size: 14px; }
+.catalogue-tier { display: grid; gap: 4px; flex: 1; min-width: 150px; }
+.catalogue-tier label { display: flex; align-items: center; gap: 6px; min-height: 32px; font-size: 14px; font-weight: 600; width: auto; }
+.catalogue-tier input[inputmode] { min-height: 44px; padding: 0 12px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-variant-numeric: tabular-nums; }
+.catalogue-tier small { color: var(--muted); font-size: 12px; }

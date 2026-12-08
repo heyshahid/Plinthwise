@@ -8,7 +8,7 @@ import {
 } from '@plinthwise/engine';
 import { getRegion } from '@plinthwise/regions';
 import { db, type EstimateItem, type EstimateKind, type Project } from './db';
-import { formatMoney, formatNumber, projectUnits } from './display';
+import { catalogueUnitLabel, formatMoney, formatNumber, projectUnits } from './display';
 import { syncIfSignedIn } from './sync';
 
 type KindInfo = {
@@ -108,17 +108,18 @@ export function Estimate() {
     const pu = projectUnits(project);
     const next: EstimateKind = entry.engine ?? 'custom';
     const k = KINDS.find(x => x.kind === next)!;
-    const unit = { m: pu.lengthLabel, m2: pu.areaLabel, m3: pu.volumeLabel, kg: pu.weightLabel, nr: 'each', point: 'point', set: 'set', day: 'day', lot: 'lump sum' }[entry.unit];
+    const unit = catalogueUnitLabel(entry.unit, project);
+    const rate = Number(params.get('rate'));
     setKind(next);
     setEditing(null);
     setError('');
     setForm({
-      ...EMPTY, label: entry.name, waste: k.waste,
+      ...EMPTY, label: entry.name, waste: k.waste, rate: rate > 0 ? String(rate) : '',
       thickness: k.thicknessDefault ? (pu.imperial ? k.thicknessDefault.imperial : k.thicknessDefault.metric) : '',
       ...(next === 'custom' ? { unit, section: entry.category.name } : {}),
     });
     requestAnimationFrame(() => document.getElementById('item-kind')?.scrollIntoView({ block: 'center' }));
-  }, [fromCatalogue, project, setParams]);
+  }, [fromCatalogue, project, params, setParams]);
 
   if (project === undefined || items === undefined) return <section className="panel"><p>Loading estimate…</p></section>;
   if (!project || project.deletedAt) return <section className="panel"><h1>Project not found</h1><Link className="button" to="/projects">Back to projects</Link></section>;

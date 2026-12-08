@@ -2,7 +2,9 @@ import { useMemo, useState } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db } from './db';
+import { db, rateId, type RateEntry } from './db';
+import { catalogueUnitLabel } from './display';
+import { getRegion } from '@plinthwise/regions';
 import { UNIT_LABELS, allItems, catalogue, searchItems, type FlatItem } from '@plinthwise/catalogue';
 
 export function Catalogue() {
@@ -96,22 +98,55 @@ function ItemRow({ item }: { item: FlatItem }) {
   </li>;
 }
 
-/** Pick a project, then open its estimate with this item filled in (see Estimate's ?item= handling). */
+const TIERS = ['economy', 'standard', 'luxury'] as const;
+type Tier = (typeof TIERS)[number];
+const TIER_NAMES: Record<Tier, string> = { economy: 'Economy', standard: 'Standard', luxury: 'Luxury' };
+
+/**
+ * Pick a project, keep your own rates for this item (per tier, in that project's currency and unit),
+ * then open the estimate with this item filled in (see Estimate's ?item= handling).
+ */
 function AddToProject({ item }: { item: FlatItem }) {
   const navigate = useNavigate();
   const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(p => !p.deletedAt).toArray(), []);
   const [projectId, setProjectId] = useState('');
+  const project = projects?.find(p => p.id === projectId) ?? projects?.[0];
+  const currency = project ? project.currency || getRegion(project.country)?.currency || 'USD' : '';
+  const unitLabel = project ? catalogueUnitLabel(item.unit, project) : '';
+  const key = project ? rateId(currency, unitLabel, item.id) : '';
+  const saved = useLiveQuery(() => (key ? db.rates.get(key) : undefined), [key]);
+  const [typed, setTyped] = useState<Partial<Record<Tier, string>>>({});
+  const [tier, setTier] = useState<Tier>('standard');
+
   if (projects === undefined) return null;
-  if (projects.length === 0) return <p className="catalogue-addbox">No projects yet. <Link className="text-button" to="/projects">Create a project</Link> first.</p>;
-  const chosen = projectId || projects[0]!.id;
-  const selectId = `add-${item.id}`;
+  if (!project) return <p className="catalogue-addbox">No projects yet. <Link className="text-button" to="/projects">Create a project</Link> first.</p>;
+  const value = (t: Tier) => typed[t] ?? (saved?.[t] !== undefined ? String(saved[t]) : '');
+  const base = `add-${item.id}`;
+
+  async function go() {
+    const entry: RateEntry = { id: key, itemId: item.id, currency, unitLabel, updatedAt: new Date().toISOString() };
+    for (const t of TIERS) { const v = Number(value(t)); if (value(t).trim() !== '' && Number.isFinite(v) && v >= 0) entry[t] = v; }
+    if (TIERS.some(t => entry[t] !== undefined)) await db.rates.put(entry);
+    const rate = entry[tier];
+    navigate(`/projects/${project!.id}?item=${encodeURIComponent(item.id)}${rate !== undefined ? `&rate=${rate}` : ''}`);
+  }
+
   return <div className="catalogue-addbox">
-    <label htmlFor={selectId}>Project</label>
-    <select id={selectId} value={chosen} onChange={e => setProjectId(e.target.value)}>
-      {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
-    </select>
-    <button type="button" className="button primary" onClick={() => navigate(`/projects/${chosen}?item=${encodeURIComponent(item.id)}`)}>
-      Continue
-    </button>
+    <div className="field">
+      <label htmlFor={`${base}-project`}>Project</label>
+      <select id={`${base}-project`} value={project.id} onChange={e => { setProjectId(e.target.value); setTyped({}); }}>
+        {projects.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
+      </select>
+    </div>
+    <fieldset className="catalogue-tiers">
+      <legend>Your rate per {unitLabel} ({currency}) <span className="optional">— saved for next time</span></legend>
+      {TIERS.map(t => <div key={t} className="catalogue-tier">
+        <label><input type="radio" name={`${base}-tier`} checked={tier === t} onChange={() => setTier(t)} /> {TIER_NAMES[t]}</label>
+        <input aria-label={`${TIER_NAMES[t]} rate`} inputMode="decimal" value={value(t)} placeholder="—"
+          onChange={e => setTyped({ ...typed, [t]: e.target.value })} />
+        {item.spec?.[t] && <small>{item.spec[t]}</small>}
+      </div>)}
+    </fieldset>
+    <button type="button" className="button primary" onClick={() => { void go(); }}>Continue</button>
   </div>;
 }

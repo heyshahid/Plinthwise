@@ -41,3 +41,10 @@ export function formatMoney(project: Project, value: number, currency: string) {
 export function formatNumber(value: number, dp = 2) {
   return new Intl.NumberFormat('en-US', { maximumFractionDigits: dp }).format(value);
 }
+
+/** The label a catalogue unit takes in this project (rates are typed per this label). */
+export function catalogueUnitLabel(unit: string, project: Project) {
+  const u = projectUnits(project);
+  const map: Record<string, string> = { m: u.lengthLabel, m2: u.areaLabel, m3: u.volumeLabel, kg: u.weightLabel, nr: 'each', point: 'point', set: 'set', day: 'day', lot: 'lump sum' };
+  return map[unit] ?? unit;
+}

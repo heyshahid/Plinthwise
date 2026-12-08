@@ -48,15 +48,30 @@ export type EstimateItem = {
   dirty?: boolean;
 };
 
+/** The user's own rate for one catalogue item, per quality tier, in one currency and display unit. Local only for now. */
+export type RateEntry = {
+  id: string; // `${currency}|${unitLabel}|${itemId}`
+  itemId: string;
+  currency: string;
+  unitLabel: string;
+  economy?: number;
+  standard?: number;
+  luxury?: number;
+  updatedAt: string;
+};
+export const rateId = (currency: string, unitLabel: string, itemId: string) => `${currency}|${unitLabel}|${itemId}`;
+
 class PlinthwiseDatabase extends Dexie {
   projects!: Table<Project, string>;
   items!: Table<EstimateItem, string>;
+  rates!: Table<RateEntry, string>;
   constructor() {
     super('plinthwise');
     this.version(1).stores({ projects: 'id, updatedAt, status' });
     this.version(2).stores({ projects: 'id, updatedAt, status, ownerId, dirty' });
     this.version(3).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt' });
     this.version(4).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt, ownerId, dirty' });
+    this.version(5).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt, ownerId, dirty', rates: 'id, itemId' });
   }
 }
 

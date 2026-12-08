@@ -128,4 +128,11 @@ the commit message what changed and why.
   (`aka`: sariya, chowkat, mistri…). The `/catalogue` page lets users search and browse by phase.
   "Add to estimate" on each item: pick a project, its estimate opens with the form filled
   (engine kind, or "Other work" with name, unit and category as section) via `?item=<id>`.
-  Next: labour productivity and spec-tier rates per item.
+  Rate book: in the Add box the user keeps their own Economy / Standard / Luxury rate per item
+  (Dexie table `rates`, key currency|unit label|item; local only, not synced yet) and the chosen
+  tier's rate is passed as `&rate=`. No built-in prices: rates are the user's own (golden rule 6).
+- Quotation: letterhead (logo, signature image, signer name, usual terms) kept in localStorage
+  `plinthwise.business`; 3 designs (Classic, Bold, Minimal); client acceptance block; Excel export
+  with `write-excel-file` (loaded only on click).
+  Next: share link with client Accept (needs a Supabase table + public page), sync the rate book,
+  labour productivity per item (needs real data per region, do not guess).
