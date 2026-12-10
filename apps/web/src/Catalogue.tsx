@@ -2,7 +2,7 @@ import { useMemo, useState } from 'react';
 import { Plus, Search } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { db, rateId, type RateEntry } from './db';
+import { db, rateId, type Project, type RateEntry } from './db';
 import { catalogueUnitLabel } from './display';
 import { syncIfSignedIn } from './sync';
 import { getRegion } from '@plinthwise/regions';
@@ -11,6 +11,8 @@ import { UNIT_LABELS, allItems, catalogue, searchItems, type FlatItem } from '@p
 export function Catalogue() {
   const [query, setQuery] = useState('');
   const [phaseId, setPhaseId] = useState('all');
+  const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(p => !p.deletedAt).toArray(), []);
+  const activeProject = projects?.[0];
 
   const found = useMemo(() => {
     const ids = new Set(searchItems(query).map(item => item.id));
@@ -70,7 +72,7 @@ export function Catalogue() {
               {subs.map(({ sub, items }) => (
                 <div key={sub.id} className="catalogue-sub">
                   <h3>{sub.name}</h3>
-                  <ul>{items.map(item => <ItemRow key={item.id} item={item} />)}</ul>
+                  <ul>{items.map(item => <ItemRow key={item.id} item={item} activeProject={activeProject} />)}</ul>
                 </div>
               ))}
             </details>
@@ -81,16 +83,17 @@ export function Catalogue() {
   </section>;
 }
 
-function ItemRow({ item }: { item: FlatItem }) {
+function ItemRow({ item, activeProject }: { item: FlatItem; activeProject?: Project }) {
   const [adding, setAdding] = useState(false);
   const tiers = item.spec ? Object.entries(item.spec) : [];
+  const unitDisplay = activeProject ? `per ${catalogueUnitLabel(item.unit, activeProject)}` : UNIT_LABELS[item.unit];
   return <li className="catalogue-item">
     <div className="catalogue-item-main">
       <span>{item.name}</span>
       {item.aka?.length ? <span className="catalogue-aka">Also: {item.aka.join(', ')}</span> : null}
       {tiers.length ? <span className="catalogue-aka">{tiers.map(([tier, text]) => `${tier.charAt(0).toUpperCase()}${tier.slice(1)}: ${text}`).join(' · ')}</span> : null}
     </div>
-    <span className="catalogue-unit">{UNIT_LABELS[item.unit]}</span>
+    <span className="catalogue-unit">{unitDisplay}</span>
     {item.engine ? <span className="badge-calc" title="Quantities and materials are worked out for you">Auto quantity</span> : null}
     <button type="button" className="text-button catalogue-add" aria-expanded={adding} onClick={() => setAdding(!adding)}>
       <Plus size={16} aria-hidden="true" />Add to estimate

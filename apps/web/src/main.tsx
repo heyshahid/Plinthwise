@@ -13,10 +13,11 @@ import { Feedback } from './Feedback';
 import { Import } from './Import';
 import { AccountButton, CookieBanner, SignIn } from './Account';
 import { AccountSettings } from './AccountSettings';
+import { Overview } from './Overview';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { ArrowRight, BadgeDollarSign, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, Sun, WifiOff } from 'lucide-react';
+import { BadgeDollarSign, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, Sun, WifiOff } from 'lucide-react';
 import { registerSW } from 'virtual:pwa-register';
 
 const sections = [
@@ -32,46 +33,6 @@ const sections = [
   { path: '/settings', title: 'Settings', icon: Globe2,
     description: 'Country, units, currency and tax preferences will be available here.' },
 ];
-
-function Overview() {
-  return (
-    <>
-      <section className="hero">
-        <div className="hero-copy">
-          <h1>Plans in.<br />Priced quotes out.</h1>
-          <p>Your workspace for construction estimates and client quotes.</p>
-          <Link className="button primary" to="/projects">
-            View projects <ArrowRight size={18} aria-hidden="true" />
-          </Link>
-        </div>
-        <div className="plan" aria-hidden="true">
-          <div className="plan-frame">
-            <div className="plan-room" />
-            <div className="plan-room" />
-            <div className="plan-room" />
-            <div className="plan-room" />
-          </div>
-        </div>
-      </section>
-      <section className="tools" aria-labelledby="workspace-title">
-        <h2 id="workspace-title">Workspace</h2>
-        <div className="cards">
-          {sections.slice(1).map(({ path, title, icon: Icon }) => (
-            <Link className="card" key={path} to={path}>
-              <span className="tile"><Icon size={22} aria-hidden="true" /></span>
-              <span>{title}</span>
-              <ArrowRight className="card-arrow" size={18} aria-hidden="true" />
-            </Link>
-          ))}
-        </div>
-      </section>
-      <footer className="site-footer">
-        <span>Plinthwise · Sold by Shahid Akram · Payments by Paddle · <a href="mailto:shahid@zotirlabs.com">shahid@zotirlabs.com</a></span>
-        <nav aria-label="Legal"><Link to="/pricing">Pricing</Link><Link to="/terms">Terms</Link><Link to="/privacy">Privacy</Link><Link to="/refunds">Refunds</Link></nav>
-      </footer>
-    </>
-  );
-}
 
 function SectionPage({ section }: { section: (typeof sections)[number] }) {
   const Icon = section.icon;

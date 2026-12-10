@@ -15,17 +15,22 @@ export interface EstimateResult extends Explained {
   total: number;
 }
 
-/** Totals for an estimate. Money stays unrounded; round only for display. */
+const roundMoney = (v: number) => Math.round((v + Number.EPSILON) * 100) / 100;
+
+/**
+ * Totals for an estimate. Each line amount and tax are rounded to 2 decimal places
+ * so printed line items always add up to Subtotal, and Subtotal + Tax always equals Total.
+ */
 export function estimateTotals(lines: EstimateLineInput[], taxPct = 0): EstimateResult {
   const priced = lines.map(line => {
     const qty = safe(line.qty);
     const rate = safe(line.rate);
-    return { label: line.label, qty, rate, amount: qty * rate };
+    return { label: line.label, qty, rate, amount: roundMoney(qty * rate) };
   });
-  const subtotal = priced.reduce((sum, line) => sum + line.amount, 0);
+  const subtotal = roundMoney(priced.reduce((sum, line) => sum + line.amount, 0));
   const pct = safe(taxPct);
-  const tax = subtotal * (pct / 100);
-  const total = subtotal + tax;
+  const tax = roundMoney(subtotal * (pct / 100));
+  const total = roundMoney(subtotal + tax);
   return {
     lines: priced,
     subtotal,
