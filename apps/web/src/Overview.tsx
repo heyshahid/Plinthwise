@@ -1,16 +1,20 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  ArrowRight, BadgeDollarSign, FileText, FolderOpen, Globe2, Layers, LibraryBig, Plus, Sparkles,
+  ArrowRight, BadgeDollarSign, Compass, FileText, FolderOpen, Globe2, Layers, LibraryBig, Plus, Sparkles, Wrench,
 } from 'lucide-react';
 import { allItems } from '@plinthwise/catalogue';
-import { db } from './db';
+import { wholeHouseTemplate } from '@plinthwise/engine';
+import { db, type EstimateItem } from './db';
+import { syncIfSignedIn } from './sync';
 
 const workspaceCards = [
   { path: '/projects', title: 'Projects', subtitle: 'Create & manage active builds', icon: FolderOpen },
+  { path: '/takeoff', title: 'Drawing Takeoff (CAD)', subtitle: 'Measure blueprints & floor plans', icon: Compass },
   { path: '/catalogue', title: 'Catalogue', subtitle: '137+ construction work items', icon: LibraryBig },
-  { path: '/quotes', title: 'Quotes', subtitle: 'Branded PDF & client approval', icon: FileText },
+  { path: '/quotes', title: 'Quotes & Proposals', subtitle: 'Branded PDF, Excel & client links', icon: FileText },
+  { path: '/tools', title: 'Field Tools & Manual', subtitle: 'Unit converter, suppliers & formulas', icon: Wrench },
   { path: '/pricing', title: 'Pricing', subtitle: 'Free & Pro plans', icon: BadgeDollarSign },
   { path: '/settings', title: 'Settings', subtitle: 'Country, units, currency & tax', icon: Globe2 },
 ];
@@ -41,6 +45,8 @@ function useCountUp(target: number, durationMs = 550): number {
 }
 
 export function Overview() {
+  const navigate = useNavigate();
+  const [loadingDemo, setLoadingDemo] = useState(false);
   const projects = useLiveQuery(
     () => db.projects.orderBy('updatedAt').reverse().filter(p => !p.deletedAt).toArray(),
     [],
@@ -61,6 +67,66 @@ export function Overview() {
 
   const recentProjects = activeProjects.slice(0, 3);
   const firstProjectId = recentProjects[0]?.id;
+
+  async function loadSampleVilla() {
+    setLoadingDemo(true);
+    try {
+      const now = new Date().toISOString();
+      const projId = crypto.randomUUID();
+      await db.projects.add({
+        id: projId,
+        name: 'Sample 10 Marla Modern Villa (Demo)',
+        country: 'PK',
+        currency: 'PKR',
+        units: 'metric',
+        areaUnit: 'sqft',
+        volumeUnit: 'cft',
+        moneyFormat: 'lakh-crore',
+        taxPercent: 0,
+        status: 'active',
+        clientName: 'Mr. Tariq Mahmood',
+        quoteValidDays: 14,
+        createdAt: now,
+        updatedAt: now,
+        dirty: true,
+      });
+      const gen = wholeHouseTemplate({
+        footprintM2: 150,
+        coveredAreaM2: 310,
+        hasBasement: false,
+        scope: 'turnkey',
+        tier: 'standard',
+        country: 'PK',
+        imperial: false,
+      });
+      const base = Date.now();
+      const rows: EstimateItem[] = gen.items.map((g, idx) => {
+        const ts = new Date(base + idx * 10).toISOString();
+        return {
+          id: crypto.randomUUID(),
+          projectId: projId,
+          kind: g.kind,
+          label: `${g.label} (est.)`,
+          lengthM: g.lengthM,
+          widthM: g.widthM,
+          thicknessM: g.thicknessM,
+          openingsM2: g.openingsM2,
+          coats: g.coats,
+          params: g.params,
+          wastePct: g.wastePct,
+          rate: g.indicativeRate,
+          createdAt: ts,
+          updatedAt: ts,
+          dirty: true,
+        };
+      });
+      await db.items.bulkAdd(rows);
+      void syncIfSignedIn();
+      navigate(`/projects/${projId}`);
+    } finally {
+      setLoadingDemo(false);
+    }
+  }
 
   return (
     <div className="overview-stack">
@@ -96,6 +162,16 @@ export function Overview() {
               <span>View Projects</span>
               <ArrowRight className="btn-arrow" size={16} aria-hidden="true" />
             </Link>
+            <button
+              type="button"
+              className="button hero-ghost btn-kinetic-subtle"
+              disabled={loadingDemo}
+              onClick={() => { void loadSampleVilla(); }}
+              style={{ cursor: 'pointer' }}
+            >
+              <Sparkles size={15} aria-hidden="true" />
+              <span>{loadingDemo ? 'Loading Demo…' : 'Load Sample Villa'}</span>
+            </button>
           </div>
         </div>
         <div className="hero-studio-tag" aria-hidden="true">

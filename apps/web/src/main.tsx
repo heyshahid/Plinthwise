@@ -14,6 +14,9 @@ import { Import } from './Import';
 import { AccountButton, CookieBanner, SignIn } from './Account';
 import { AccountSettings } from './AccountSettings';
 import { Overview } from './Overview';
+import { QuotesHub } from './QuotesHub';
+import { Takeoff } from './Takeoff';
+import { ToolsManual } from './ToolsManual';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
@@ -49,7 +52,7 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 function App() {
   const { pathname, hash } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account' };
+  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account', '/takeoff': 'Drawing Takeoff', '/tools': 'Field Tools & Manual' };
   const titlePath = cleanPath.startsWith('/account') ? '/account' : cleanPath;
   const activeSection = extraTitles[titlePath] ? { title: extraTitles[titlePath] } as (typeof sections)[number] : sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
@@ -121,8 +124,10 @@ function App() {
         <Routes>
           <Route index element={<Overview />} />
           {sections.slice(1).map((section) => (
-            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : section.path === '/catalogue' ? <Catalogue /> : section.path === '/pricing' ? <Pricing /> : <SectionPage section={section} />} />
+            <Route key={section.path} path={section.path} element={section.path === '/settings' ? <RegionSetup /> : section.path === '/projects' ? <Projects /> : section.path === '/catalogue' ? <Catalogue /> : section.path === '/quotes' ? <QuotesHub /> : section.path === '/pricing' ? <Pricing /> : <SectionPage section={section} />} />
           ))}
+          <Route path="/takeoff" element={<Takeoff />} />
+          <Route path="/tools" element={<ToolsManual />} />
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />
           <Route path="/feedback" element={<Feedback />} />
