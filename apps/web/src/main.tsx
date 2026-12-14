@@ -65,8 +65,6 @@ const navGroups: { label: string; items: { path: string; title: string; short?: 
     { path: '/saved', title: 'Saved estimates', icon: History },
   ] },
   { label: 'More', items: [
-    { path: '/tools', title: 'Field tools', icon: Wrench },
-    { path: '/get-app', title: 'Get the app', icon: Download },
     { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign },
   ] },
 ];
@@ -75,7 +73,7 @@ const navGroups: { label: string; items: { path: string; title: string; short?: 
 function MorePage() {
   return <div className="calc-page">
     <header className="calc-head"><h1>Menu</h1></header>
-    {[...navGroups, { label: 'Account', items: [{ path: '/account/profile', title: 'Account', icon: UserRound }, { path: '/signin', title: 'Sign in or create account', icon: LogIn }, { path: '/settings', title: 'Region and units', icon: Globe2 }] }].map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
+    {[...navGroups, { label: 'Help and app', items: [{ path: '/tools', title: 'Field tools', icon: Wrench }, { path: '/get-app', title: 'Get the app', icon: Download }] }, { label: 'Account', items: [{ path: '/account/profile', title: 'Account', icon: UserRound }, { path: '/signin', title: 'Sign in or create account', icon: LogIn }, { path: '/settings', title: 'Region and units', icon: Globe2 }] }].map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
       <div className="more-list">{g.items.map(({ path, title, icon: Icon }) => <Link key={path} to={path}><Icon size={20} aria-hidden="true" /><span>{title}</span></Link>)}</div>
     </section>)}
   </div>;
