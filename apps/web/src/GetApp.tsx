@@ -13,9 +13,9 @@ function device(): 'ios' | 'android' | 'mac' | 'windows' | 'other' {
 }
 
 const STEPS: { id: ReturnType<typeof device>; title: string; icon: typeof Apple; steps: string[] }[] = [
-  { id: 'android', title: 'Android phone or tablet', icon: Smartphone, steps: ['Open this page in Chrome.', 'Tap Install app below, or the ⋮ menu → Install app.', 'Plinthwise appears on your home screen.'] },
-  { id: 'ios', title: 'iPhone or iPad', icon: Apple, steps: ['Open this page in Safari.', 'Tap the Share button (square with an arrow).', 'Choose Add to Home Screen, then Add.'] },
-  { id: 'windows', title: 'Windows computer', icon: Monitor, steps: ['Open this page in Chrome or Edge.', 'Click Install app below, or the install icon in the address bar.', 'Plinthwise opens in its own window and in the Start menu.'] },
+  { id: 'android', title: 'Android', icon: Smartphone, steps: ['Open this page in Chrome.', 'Tap Install app below, or the ⋮ menu → Install app.', 'Plinthwise appears on your home screen.'] },
+  { id: 'ios', title: 'iPhone / iPad', icon: Apple, steps: ['Open this page in Safari.', 'Tap the Share button (square with an arrow).', 'Choose Add to Home Screen, then Add.'] },
+  { id: 'windows', title: 'Windows', icon: Monitor, steps: ['Open this page in Chrome or Edge.', 'Click Install app below, or the install icon in the address bar.', 'Plinthwise opens in its own window and in the Start menu.'] },
   { id: 'mac', title: 'Mac', icon: Laptop, steps: ['In Chrome or Edge: click Install app below.', 'In Safari: File → Add to Dock.', 'Plinthwise opens from the Dock like any app.'] },
 ];
 
