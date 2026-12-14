@@ -1511,3 +1511,9 @@ small, .field small, .calc-hint, .set-fine, .kpi-sub, .kpi-label { font-size: 12
 .app-card-head { flex-wrap: nowrap; min-height: 36px; }
 .app-card-head h2 { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .app-card-head .tag { white-space: nowrap; flex-shrink: 0; padding: 2px 8px; font-size: 11px; }
+/* Dark mode: dark result panels need their own edge on a dark page */
+:root[data-theme="dark"] .result-card, :root[data-theme="dark"] .app-hero { background: #26262a; border: 1px solid #3a3a40; box-shadow: none; }
+:root[data-theme="dark"] .result-card select { background: #1c1c1f; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .result-card, :root:not([data-theme="light"]) .app-hero { background: #26262a; border: 1px solid #3a3a40; box-shadow: none; }
+}

@@ -206,7 +206,7 @@ export function Takeoff() {
         ...prev,
         {
           id: crypto.randomUUID(),
-          label: labelInput.trim() || `Linear Run ${prev.length + 1}`,
+          label: labelInput.trim() || `Length ${prev.length + 1}`,
           kind: 'length',
           points: draftPoints,
           value: Math.round(val * 100) / 100,
@@ -234,7 +234,7 @@ export function Takeoff() {
 
   function exportCsv() {
     const rows = [
-      ['Label', 'Type', 'Measured Quantity', 'Unit'],
+      ['Label', 'Type', 'Measured quantity', 'Unit'],
       ...measurements.map(m => [m.label, m.kind, String(m.value), m.unit]),
     ];
     const csv = rows.map(r => r.map(v => `"${v.replace(/"/g, '""')}"`).join(',')).join('\n');
@@ -253,7 +253,7 @@ export function Takeoff() {
     <section className="panel takeoff-page" aria-labelledby="takeoff-title">
       <div className="section-head">
         <div>
-          <h1 id="takeoff-title">Drawing Takeoff (CAD)</h1>
+          <h1 id="takeoff-title">Drawing takeoff</h1>
           <p>Calibrate any architectural floor plan, trace areas & walls, and push quantities straight to your estimate.</p>
         </div>
         <div className="takeoff-top-actions">
@@ -280,10 +280,10 @@ export function Takeoff() {
         <div className="whole-house-floors" role="group" aria-label="Measurement tool">
           {(
             [
-              ['calibrate', 'Calibrate Scale'],
-              ['polygon', 'Area Polygon'],
-              ['line', 'Linear Run'],
-              ['count', 'Count Stamp'],
+              ['calibrate', 'Set scale'],
+              ['polygon', 'Area'],
+              ['line', 'Length'],
+              ['count', 'Count'],
             ] as [ToolMode, string][]
           ).map(([m, title]) => (
             <button

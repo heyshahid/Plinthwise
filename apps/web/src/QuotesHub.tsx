@@ -25,15 +25,15 @@ export function QuotesHub() {
     <section className="panel quotes-hub" aria-labelledby="quotes-title">
       <div className="section-head">
         <div>
-          <h1 id="quotes-title">Quotes & Proposals</h1>
+          <h1 id="quotes-title">Quotes</h1>
           <p>Open any project quotation to customize letterhead, export PDF / Excel, or send a client approval link.</p>
         </div>
-        <Link className="button primary btn-sm" to="/projects">New Project</Link>
+        <Link className="button primary btn-sm" to="/projects">New project</Link>
       </div>
 
       {projects.length === 0 ? (
         <div className="catalogue-empty" style={{ marginTop: 24 }}>
-          <p>No projects yet. Create a project or load the Sample Villa from Overview to generate your first quotation.</p>
+          <p>No projects yet. Create a project or try the sample house from Overview to generate your first quotation.</p>
           <Link className="button primary" to="/projects">Go to Projects</Link>
         </div>
       ) : (
@@ -75,12 +75,12 @@ export function QuotesHub() {
                   {ready ? (
                     <Link className="button primary btn-sm btn-kinetic" to={`/projects/${project.id}/quote`}>
                       <FileText size={15} aria-hidden="true" />
-                      <span>Open Quotation</span>
+                      <span>Open quotation</span>
                       <ArrowRight className="btn-arrow" size={14} aria-hidden="true" />
                     </Link>
                   ) : null}
                   <Link className="button btn-sm" to={`/projects/${project.id}`}>
-                    {ready ? 'Edit Estimate' : 'Add Work Items'}
+                    {ready ? 'Edit estimate' : 'Add work'}
                   </Link>
                 </div>
               </article>

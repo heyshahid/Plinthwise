@@ -227,12 +227,12 @@ export function Estimate() {
   // Arriving from Drawing Takeoff with ?takeoffQty=
   useEffect(() => {
     if (!takeoffQty || !project) return;
-    const label = params.get('takeoffLabel') || 'Drawing Takeoff Item';
+    const label = params.get('takeoffLabel') || 'Measured on plan';
     const unit = params.get('takeoffUnit') || projectUnits(project).areaLabel;
     setParams({}, { replace: true });
     setKind('custom');
     setEditing(null);
-    setForm({ ...EMPTY, label, qty: takeoffQty, unit, section: 'Drawing Takeoff' });
+    setForm({ ...EMPTY, label, qty: takeoffQty, unit, section: 'Drawing takeoff' });
     requestAnimationFrame(() => document.getElementById('item-kind')?.scrollIntoView({ block: 'center' }));
   }, [takeoffQty, project, params, setParams]);
 
@@ -305,7 +305,7 @@ export function Estimate() {
   }
 
   function exportMaterialsCsv() {
-    const rows: [string, string, string][] = [['Material', 'Required Quantity', 'Unit']];
+    const rows: [string, string, string][] = [['Material', 'Quantity', 'Unit']];
     if (materials.concreteM3 > 0) rows.push(['Concrete (Gross)', formatNumber(u.volume(materials.concreteM3)), u.volumeLabel]);
     if (materials.cementBags > 0) rows.push(['OPC Cement (50kg)', String(materials.cementBags), 'bags']);
     if (materials.sandM3 > 0) rows.push(['River Sand', formatNumber(u.volume(materials.sandM3)), u.volumeLabel]);
@@ -456,9 +456,9 @@ export function Estimate() {
     <div className="estimate-meta">
       <p>Estimate in {currency}, sizes in {u.lengthLabel}.</p>
       <button type="button" className="button" onClick={() => setShowWizard(v => !v)} aria-expanded={showWizard}>
-        {showWizard ? 'Close 12-phase builder' : 'Generate 12-phase house BOQ'}
+        {showWizard ? 'Close' : 'Whole-house BOQ'}
       </button>
-      <Link className="button" to={`/takeoff?project=${id}`}>Drawing Takeoff (CAD)</Link>
+      <Link className="button" to={`/takeoff?project=${id}`}>Drawing takeoff</Link>
       <button type="button" className="button" onClick={() => { void saveSnapshot(id!, `Version of ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`).then(v => setVersionNote(v ? 'Version saved.' : '')); }}>Save version</button>
       {versionNote && <span className="calc-ok" role="status">{versionNote} <Link to="/saved">See all versions</Link></span>}
       {lines.length > 0 && <Link className="button primary quote-link" to={`/projects/${id}/quote`}>Make quotation</Link>}
@@ -474,10 +474,10 @@ export function Estimate() {
     </div>
 
     {(showWizard || lines.length === 0) && (
-      <form className="whole-house-card" onSubmit={generateWholeHouse} aria-label="12-phase whole-house BOQ generator">
+      <form className="whole-house-card" onSubmit={generateWholeHouse} aria-label="Whole-house BOQ">
         <div className="whole-house-head">
           <div>
-            <h2>12-Phase Whole-House BOQ Generator</h2>
+            <h2>Whole-house BOQ in one step</h2>
             <p>Generate a complete base-to-finishing starter estimate in one click, then refine any line or rate.</p>
           </div>
         </div>
@@ -489,9 +489,9 @@ export function Estimate() {
           <div className="field">
             <label htmlFor="wiz-scope">Construction scope</label>
             <select id="wiz-scope" value={wizScope} onChange={e => setWizScope(e.target.value as HouseScope)}>
-              <option value="turnkey">Full Turnkey (Base to End Finishing)</option>
-              <option value="grey">Grey Structure Only (Phases 00–05)</option>
-              <option value="finishing">Finishing Only (Phases 06–12)</option>
+              <option value="turnkey">Full job (foundation to finishing)</option>
+              <option value="grey">Grey structure only</option>
+              <option value="finishing">Finishing only</option>
             </select>
           </div>
           <div className="field">
@@ -521,7 +521,7 @@ export function Estimate() {
 
         <div className="form-buttons">
           <button type="submit" className="button primary" disabled={wizBusy}>
-            {wizBusy ? 'Generating…' : 'Generate 12-phase BOQ'}
+            {wizBusy ? 'Generating…' : 'Make the BOQ'}
           </button>
         </div>
       </form>
@@ -536,7 +536,7 @@ export function Estimate() {
       {info.thickness && field('thickness', `Thickness (${u.thicknessLabel})`, { required: true })}
       {info.mix && (
         <div className="field">
-          <label htmlFor="item-mixRatio">Nominal Mix Ratio (1.54 Dry Factor)</label>
+          <label htmlFor="item-mixRatio">Mix ratio</label>
           <select id="item-mixRatio" value={form.mixRatio} onChange={set('mixRatio')}>
             {Object.entries(MIX_RATIOS).map(([k, v]) => <option key={k} value={k}>{v.label}</option>)}
           </select>
@@ -568,12 +568,12 @@ export function Estimate() {
       {error && <p className="error" role="alert">{error}</p>}
     </form>
 
-    {lines.length === 0 ? <p className="empty">No work added yet. Use the 12-phase generator above or add a single item.</p> : <>
+    {lines.length === 0 ? <p className="empty">No work added yet. Use the whole-house BOQ above, or add one item below.</p> : <>
       {materials.hasAny && (
         <section className="material-summary" aria-label="Consolidated material purchase summary">
           <div className="section-head">
-            <h2>Material Purchase Summary (All Lines Combined)</h2>
-            <button type="button" className="button btn-sm" onClick={exportMaterialsCsv}>Export Order CSV</button>
+            <h2>Materials to buy</h2>
+            <button type="button" className="button btn-sm" onClick={exportMaterialsCsv}>Export order list</button>
           </div>
           <div className="material-grid">
             {materials.concreteM3 > 0 && <div className="material-stat"><span>Concrete (gross)</span><strong>{formatNumber(u.volume(materials.concreteM3))} {u.volumeLabel}</strong></div>}
@@ -618,22 +618,22 @@ export function Estimate() {
       <section className="bid-drawer" aria-label="Contractor bid and profit margin calculator">
         <div className="section-head">
           <div>
-            <h2>Contractor Bid, Profit Margin & Milestones</h2>
+            <h2>Bid, profit and payment stages</h2>
             <p className="muted-note">Add crew labour, equipment, contingency & toggle Markup on Cost vs Margin on Price.</p>
           </div>
           <button type="button" className="button btn-sm" onClick={() => setShowBid(v => !v)} aria-expanded={showBid}>
-            {showBid ? 'Hide bid panel' : 'Open Bid & Margin Calculator'}
+            {showBid ? 'Hide bid panel' : 'Open bid and profit'}
           </button>
         </div>
 
         {showBid && (
           <div className="bid-body">
             <div className="whole-house-grid">
-              <div className="field"><label htmlFor="bid-hrs">Extra Labour Hours</label><input id="bid-hrs" inputMode="decimal" value={bidLabourHrs} onChange={e => setBidLabourHrs(e.target.value)} /></div>
+              <div className="field"><label htmlFor="bid-hrs">Extra labour hours</label><input id="bid-hrs" inputMode="decimal" value={bidLabourHrs} onChange={e => setBidLabourHrs(e.target.value)} /></div>
               <div className="field"><label htmlFor="bid-lrate">Hourly Crew Rate ({currency})</label><input id="bid-lrate" inputMode="decimal" value={bidLabourRate} onChange={e => setBidLabourRate(e.target.value)} /></div>
               <div className="field"><label htmlFor="bid-subs">Subcontractors ({currency})</label><input id="bid-subs" inputMode="decimal" value={bidSubs} onChange={e => setBidSubs(e.target.value)} /></div>
               <div className="field"><label htmlFor="bid-equip">Equipment & Freight ({currency})</label><input id="bid-equip" inputMode="decimal" value={bidEquip} onChange={e => setBidEquip(e.target.value)} /></div>
-              <div className="field"><label htmlFor="bid-cont">Contingency Buffer (%)</label><input id="bid-cont" inputMode="decimal" value={bidContingency} onChange={e => setBidContingency(e.target.value)} /></div>
+              <div className="field"><label htmlFor="bid-cont">Reserve for surprises (%)</label><input id="bid-cont" inputMode="decimal" value={bidContingency} onChange={e => setBidContingency(e.target.value)} /></div>
               <div className="field">
                 <label htmlFor="bid-profit">Profit % ({bidProfitMode === 'margin' ? 'Margin on Price' : 'Markup on Cost'})</label>
                 <input id="bid-profit" inputMode="decimal" value={bidProfitPct} onChange={e => setBidProfitPct(e.target.value)} />
@@ -650,14 +650,14 @@ export function Estimate() {
             </div>
 
             <div className="bid-summary-grid">
-              <div className="material-stat"><span>Direct Job Cost</span><strong>{money(bidResult.directCost)}</strong></div>
+              <div className="material-stat"><span>Job cost</span><strong>{money(bidResult.directCost)}</strong></div>
               <div className="material-stat"><span>Contingency ({bidContingency}%)</span><strong>+{money(bidResult.contingency)}</strong></div>
               <div className="material-stat"><span>Contractor Profit ({formatNumber(bidResult.effectiveMarginPct, 1)}% eff.)</span><strong>+{money(bidResult.profit)}</strong></div>
-              <div className="material-stat bid-total-stat"><span>Client Proposal Total (incl. Tax)</span><strong>{money(bidResult.total)}</strong></div>
+              <div className="material-stat bid-total-stat"><span>Price to client (with tax)</span><strong>{money(bidResult.total)}</strong></div>
             </div>
 
             <div className="milestone-list">
-              <h3>Milestone Draw Schedule (30 / 30 / 30 / 10)</h3>
+              <h3>Payment stages (30 / 30 / 30 / 10)</h3>
               <div className="material-grid">
                 {bidMilestones.map(m => (
                   <div key={m.name} className="material-stat">

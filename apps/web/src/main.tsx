@@ -20,12 +20,13 @@ import { ToolsManual } from './ToolsManual';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { BadgeDollarSign, Calculator, Compass, Download, FileText, FolderOpen, Globe2, HardHat, History, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, MoreHorizontal, PaintRoller, Sun, WifiOff, Wrench } from 'lucide-react';
+import { BadgeDollarSign, Calculator, Compass, Download, FileText, Truck, FolderOpen, Globe2, HardHat, History, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, MoreHorizontal, PaintRoller, Sun, WifiOff, Wrench } from 'lucide-react';
 import { Paint } from './Paint';
 import { CostEstimator } from './CostEstimator';
 import { LabourEquipment } from './LabourEquipment';
 import { SavedEstimates } from './SavedEstimates';
 import { GetApp } from './GetApp';
+import { Suppliers } from './Suppliers';
 import { registerSW } from 'virtual:pwa-register';
 
 const sections = [
@@ -57,12 +58,13 @@ const navGroups: { label: string; items: { path: string; title: string; short?: 
   { label: 'Rates', items: [
     { path: '/catalogue', title: 'Catalogue & rates', icon: LibraryBig },
     { path: '/labour', title: 'Labour & equipment', icon: HardHat },
+    { path: '/suppliers', title: 'Suppliers', icon: Truck },
   ] },
   { label: 'Records', items: [
     { path: '/saved', title: 'Saved estimates', icon: History },
   ] },
   { label: 'More', items: [
-    { path: '/tools', title: 'Field tools & manual', icon: Wrench },
+    { path: '/tools', title: 'Field tools', icon: Wrench },
     { path: '/get-app', title: 'Get the app', icon: Download },
     { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign },
     { path: '/settings', title: 'Settings', icon: Globe2 },
@@ -94,7 +96,7 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 function App() {
   const { pathname, hash } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account', '/takeoff': 'Drawing Takeoff', '/tools': 'Field Tools & Manual', '/paint': 'Paint', '/cost': 'Cost estimator', '/labour': 'Labour and equipment', '/saved': 'Saved estimates', '/get-app': 'Get the app', '/more': 'Menu' };
+  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account', '/takeoff': 'Drawing takeoff', '/tools': 'Field tools', '/suppliers': 'Suppliers', '/paint': 'Paint', '/cost': 'Cost estimator', '/labour': 'Labour and equipment', '/saved': 'Saved estimates', '/get-app': 'Get the app', '/more': 'Menu' };
   const titlePath = cleanPath.startsWith('/account') ? '/account' : cleanPath;
   const activeSection = extraTitles[titlePath] ? { title: extraTitles[titlePath] } as (typeof sections)[number] : sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
@@ -179,6 +181,7 @@ function App() {
           <Route path="/labour" element={<LabourEquipment />} />
           <Route path="/saved" element={<SavedEstimates />} />
           <Route path="/get-app" element={<GetApp />} />
+          <Route path="/suppliers" element={<Suppliers />} />
           <Route path="/more" element={<MorePage />} />
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />

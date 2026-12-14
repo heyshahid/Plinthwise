@@ -10,13 +10,13 @@ import { db, type EstimateItem } from './db';
 import { syncIfSignedIn } from './sync';
 
 const workspaceCards = [
-  { path: '/projects', title: 'Projects', subtitle: 'Create & manage active builds', icon: FolderOpen },
-  { path: '/takeoff', title: 'Drawing Takeoff (CAD)', subtitle: 'Measure blueprints & floor plans', icon: Compass },
-  { path: '/catalogue', title: 'Catalogue', subtitle: '137+ construction work items', icon: LibraryBig },
-  { path: '/quotes', title: 'Quotes & Proposals', subtitle: 'Branded PDF, Excel & client links', icon: FileText },
-  { path: '/tools', title: 'Field Tools & Manual', subtitle: 'Unit converter, suppliers & formulas', icon: Wrench },
-  { path: '/pricing', title: 'Pricing', subtitle: 'Free & Pro plans', icon: BadgeDollarSign },
-  { path: '/settings', title: 'Settings', subtitle: 'Country, units, currency & tax', icon: Globe2 },
+  { path: '/projects', title: 'Projects', subtitle: 'Your jobs in one place', icon: FolderOpen },
+  { path: '/takeoff', title: 'Drawing takeoff', subtitle: 'Measure on your plans', icon: Compass },
+  { path: '/catalogue', title: 'Catalogue', subtitle: 'Every kind of building work', icon: LibraryBig },
+  { path: '/quotes', title: 'Quotes', subtitle: 'Branded PDF and client links', icon: FileText },
+  { path: '/tools', title: 'Field tools and manual', subtitle: 'Unit converter and formulas', icon: Wrench },
+  { path: '/pricing', title: 'Pricing', subtitle: 'Free and Pro plans', icon: BadgeDollarSign },
+  { path: '/settings', title: 'Settings', subtitle: 'Country, units, currency and tax', icon: Globe2 },
 ];
 
 /** Smoothly animates an integer from 0 to target (respects prefers-reduced-motion). */
@@ -142,7 +142,7 @@ export function Overview() {
         <div className="hero-copy">
           <span className="hero-eyebrow">
             <Layers size={14} aria-hidden="true" />
-            Architectural Studio · 12-Phase Engine
+            Estimates for builders
           </span>
           <h1>Plans in.<br />Priced quotes out.</h1>
           <p>
@@ -155,11 +155,11 @@ export function Overview() {
             >
               <span className="btn-sheen" aria-hidden="true" />
               <Plus size={18} aria-hidden="true" />
-              <span>{firstProjectId ? 'New 12-Phase Estimate' : 'Start 12-Phase Estimate'}</span>
+              <span>{firstProjectId ? 'New estimate' : 'Start an estimate'}</span>
               <ArrowRight className="btn-arrow" size={18} aria-hidden="true" />
             </Link>
             <Link className="button hero-ghost btn-kinetic-subtle" to="/projects">
-              <span>View Projects</span>
+              <span>View projects</span>
               <ArrowRight className="btn-arrow" size={16} aria-hidden="true" />
             </Link>
             <button
@@ -169,35 +169,35 @@ export function Overview() {
               onClick={() => { void loadSampleVilla(); }}
               style={{ cursor: 'pointer' }}
             >
-              <span>{loadingDemo ? 'Loading Demo…' : 'Load Sample Villa'}</span>
+              <span>{loadingDemo ? 'Loading sample…' : 'Try the sample house'}</span>
             </button>
           </div>
         </div>
         <div className="hero-studio-tag" aria-hidden="true">
           <span className="pin-dot" />
-          <span>Base to End Finishing · Offline Ready</span>
+          <span>Foundation to finishing · Works offline</span>
         </div>
       </section>
 
       {/* 4 Live Animated KPI Cards */}
       <section className="kpi-strip" aria-label="Workspace metrics">
         <Link to="/projects" className="kpi-card" style={{ '--stagger': 0 } as React.CSSProperties}>
-          <span className="kpi-label">Active Projects</span>
+          <span className="kpi-label">Active projects</span>
           <strong className="kpi-value">{projectCount}</strong>
-          <span className="kpi-sub">Synced offline & cloud</span>
+          <span className="kpi-sub">On this device and your account</span>
         </Link>
         <Link to="/projects" className="kpi-card" style={{ '--stagger': 1 } as React.CSSProperties}>
-          <span className="kpi-label">Estimated Work Lines</span>
+          <span className="kpi-label">Work lines</span>
           <strong className="kpi-value">{lineCount}</strong>
-          <span className="kpi-sub">Engine-verified math</span>
+          <span className="kpi-sub">Every figure shows its working</span>
         </Link>
         <Link to="/catalogue" className="kpi-card" style={{ '--stagger': 2 } as React.CSSProperties}>
-          <span className="kpi-label">Saved Rate Cards</span>
+          <span className="kpi-label">Your rates</span>
           <strong className="kpi-value">{rateCount}</strong>
-          <span className="kpi-sub">Your local market rates</span>
+          <span className="kpi-sub">Saved in your rate book</span>
         </Link>
         <Link to="/catalogue" className="kpi-card" style={{ '--stagger': 3 } as React.CSSProperties}>
-          <span className="kpi-label">Work Catalogue</span>
+          <span className="kpi-label">Work catalogue</span>
           <strong className="kpi-value">{catalogueCount}</strong>
           <span className="kpi-sub">5 phases · 21 trades</span>
         </Link>
@@ -207,7 +207,7 @@ export function Overview() {
       {recentProjects.length > 0 && (
         <section className="recent-section" aria-labelledby="recent-title">
           <div className="section-head">
-            <h2 id="recent-title">Recent Projects</h2>
+            <h2 id="recent-title">Recent projects</h2>
             <Link className="text-button" to="/projects">
               View all <ArrowRight size={15} aria-hidden="true" />
             </Link>
@@ -235,7 +235,7 @@ export function Overview() {
                   </div>
                   <div className="recent-actions">
                     <Link className="button primary btn-sm btn-kinetic" to={`/projects/${proj.id}`}>
-                      <span>Open Estimate</span>
+                      <span>Open estimate</span>
                       <ArrowRight className="btn-arrow" size={14} aria-hidden="true" />
                     </Link>
                     {count > 0 && (
