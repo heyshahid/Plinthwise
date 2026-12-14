@@ -13,6 +13,8 @@ import { db, type EstimateItem, type EstimateKind, type Project } from './db';
 import { catalogueUnitLabel, formatMoney, formatNumber, projectUnits } from './display';
 import { syncIfSignedIn } from './sync';
 import { saveSnapshot } from './snapshots';
+import { EmptyState, Loading } from './ui';
+import { Ruler } from 'lucide-react';
 
 type KindInfo = {
   kind: EstimateKind; title: string; hint: string; group: string;
@@ -258,7 +260,7 @@ export function Estimate() {
     requestAnimationFrame(() => document.getElementById('item-kind')?.scrollIntoView({ block: 'center' }));
   }, [fromCatalogue, project, params, setParams]);
 
-  if (project === undefined || items === undefined) return <section className="panel"><p>Loading estimate…</p></section>;
+  if (project === undefined || items === undefined) return <Loading label="Loading estimate…" rows={4} />;
   if (!project || project.deletedAt) return <section className="panel"><h1>Project not found</h1><Link className="button" to="/projects">Back to projects</Link></section>;
 
   const u = projectUnits(project);
@@ -473,7 +475,12 @@ export function Estimate() {
       </label>
     </div>
 
-    {(showWizard || lines.length === 0) && (
+    {lines.length === 0 && !showWizard && <EmptyState icon={Ruler} title="No work in this estimate yet" text="Make the whole house in one step, or add one piece of work at a time.">
+      <button type="button" className="button primary" onClick={() => setShowWizard(true)}>Whole-house BOQ</button>
+      <button type="button" className="button" onClick={() => document.getElementById('item-kind')?.focus()}>Add one item</button>
+    </EmptyState>}
+
+    {showWizard && (
       <form className="whole-house-card" onSubmit={generateWholeHouse} aria-label="Whole-house BOQ">
         <div className="whole-house-head">
           <div>
@@ -568,7 +575,7 @@ export function Estimate() {
       {error && <p className="error" role="alert">{error}</p>}
     </form>
 
-    {lines.length === 0 ? <p className="empty">No work added yet. Use the whole-house BOQ above, or add one item below.</p> : <>
+    {lines.length === 0 ? null : <>
       {materials.hasAny && (
         <section className="material-summary" aria-label="Consolidated material purchase summary">
           <div className="section-head">

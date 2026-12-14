@@ -1,3 +1,4 @@
+import { EmptyState, Loading } from './ui';
 import { Link } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import { ArrowRight, FileText } from 'lucide-react';
@@ -18,7 +19,7 @@ export function QuotesHub() {
   );
 
   if (projects === undefined || allItems === undefined) {
-    return <section className="panel"><p>Loading quotes…</p></section>;
+    return <Loading label="Loading quotes…" />;
   }
 
   return (
@@ -26,16 +27,16 @@ export function QuotesHub() {
       <div className="section-head">
         <div>
           <h1 id="quotes-title">Quotes</h1>
-          <p>Open any project quotation to customize letterhead, export PDF / Excel, or send a client approval link.</p>
+          <p>Open a project's quote to print it, save a PDF or send your client a link to accept.</p>
         </div>
         <Link className="button primary btn-sm" to="/projects">New project</Link>
       </div>
 
       {projects.length === 0 ? (
-        <div className="catalogue-empty" style={{ marginTop: 24 }}>
-          <p>No projects yet. Create a project or try the sample house from Overview to generate your first quotation.</p>
-          <Link className="button primary" to="/projects">Go to Projects</Link>
-        </div>
+        <EmptyState icon={FileText} title="No quotes yet" text="A quote comes from a project's estimate. Create a project, add the work, then make the quote.">
+          <Link className="button primary" to="/projects">Create a project</Link>
+          <Link className="button" to="/">Try the sample house</Link>
+        </EmptyState>
       ) : (
         <div className="quotes-grid">
           {projects.map(project => {

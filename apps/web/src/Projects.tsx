@@ -4,6 +4,8 @@ import { useLiveQuery } from 'dexie-react-hooks';
 import { db, type Project } from './db';
 import { getRegion, regions } from '@plinthwise/regions';
 import { supabase, syncProjects } from './sync';
+import { EmptyState } from './ui';
+import { FolderOpen } from 'lucide-react';
 
 function savedCountry() {
   try {
@@ -150,7 +152,7 @@ export function Projects() {
     </form>
     {error && <p className="error" role="alert">{error}</p>}
     <h2>Saved projects</h2>
-    {projects === undefined ? <p>Loading projects…</p> : projects.length === 0 ? <p>No projects yet.</p> : <ul className="project-list">{projects.map(project => <li key={project.id}><button type="button" className="project-open" onClick={() => open(project)}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></button></li>)}</ul>}
+    {projects === undefined ? <p className="muted-note">Loading projects…</p> : projects.length === 0 ? <EmptyState icon={FolderOpen} title="No projects yet" text="Type a name above and press Create project. Each job gets its own estimate and quote." /> : <ul className="project-list">{projects.map(project => <li key={project.id}><button type="button" className="project-open" onClick={() => open(project)}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></button></li>)}</ul>}
     {selected && <div id="project-detail" className="project-detail" tabIndex={-1}>
       <h2>{selected.name}</h2>
       <p>{getRegion(selected.country)?.country || selected.country} · {selected.currency || getRegion(selected.country)?.currency} · {selected.units === 'imperial' ? 'US customary' : 'Metric'} · {selected.taxPercent ?? getRegion(selected.country)?.suggestedTax}% tax</p>

@@ -254,11 +254,11 @@ export function Takeoff() {
       <div className="section-head">
         <div>
           <h1 id="takeoff-title">Drawing takeoff</h1>
-          <p>Calibrate any architectural floor plan, trace areas & walls, and push quantities straight to your estimate.</p>
+          <p>Measure rooms, walls and items on your plan, then send the quantities to an estimate.</p>
         </div>
         <div className="takeoff-top-actions">
           <label className="button btn-sm" style={{ cursor: 'pointer' }}>
-            Upload Plan (Image)
+            Upload plan
             <input type="file" accept="image/*" onChange={handleUpload} hidden />
           </label>
           <button
@@ -266,7 +266,7 @@ export function Takeoff() {
             className="button btn-sm"
             onClick={() => { setBgImage(null); setUsingSample(true); setMetresPerPixel(40 * M_PER_FT / 520); }}
           >
-            Load Sample Villa Plan
+            Sample plan
           </button>
           {measurements.length > 0 && (
             <button type="button" className="button primary btn-sm" onClick={exportCsv}>
@@ -351,10 +351,10 @@ export function Takeoff() {
 
       <section className="material-summary" aria-label="Sheet takeoff summary">
         <div className="section-head">
-          <h2>Sheet Takeoff Summary ({measurements.length})</h2>
+          <h2>Measured on this plan ({measurements.length})</h2>
           {selectedProject && (
             <div className="takeoff-meta-controls">
-              <label htmlFor="takeoff-proj">Push to:</label>
+              <label htmlFor="takeoff-proj">Send to:</label>
               <select id="takeoff-proj" value={selectedProject.id} onChange={e => setProjectId(e.target.value)}>
                 {projects?.map(p => <option key={p.id} value={p.id}>{p.name}</option>)}
               </select>
@@ -362,7 +362,7 @@ export function Takeoff() {
           )}
         </div>
         {measurements.length === 0 ? (
-          <p className="muted-note">Click on the blueprint above to measure areas, wall runs, or counts.</p>
+          <p className="muted-note">Nothing measured yet. Pick Set scale first, then Area, Length or Count, and tap on the plan.</p>
         ) : (
           <ul className="estimate-lines">
             {measurements.map(m => (

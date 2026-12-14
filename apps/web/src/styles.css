@@ -1517,3 +1517,39 @@ small, .field small, .calc-hint, .set-fine, .kpi-sub, .kpi-label { font-size: 12
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) .result-card, :root:not([data-theme="light"]) .app-hero { background: #26262a; border: 1px solid #3a3a40; box-shadow: none; }
 }
+
+/* Empty and loading states: one look everywhere */
+.empty-state-box { display: grid; justify-items: center; gap: 6px; margin: 16px 0; padding: 32px 20px; border: 1px dashed var(--line); border-radius: var(--radius); text-align: center; }
+.empty-state-box h2 { margin: 6px 0 0 !important; font-size: 16px !important; }
+.empty-state-box p { margin: 0 !important; max-width: 46ch; color: var(--muted); font-size: 14px; }
+.empty-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--soft); color: var(--text); }
+.empty-actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 10px; }
+.loading-box { display: grid; gap: 12px; }
+.skeleton { display: block; height: 14px; border-radius: 6px; background: linear-gradient(90deg, var(--soft) 25%, color-mix(in srgb, var(--soft) 60%, var(--surface)) 50%, var(--soft) 75%); background-size: 200% 100%; }
+.skeleton.title { width: 40%; height: 24px; margin-bottom: 6px; }
+@media (prefers-reduced-motion: no-preference) { .skeleton { animation: shimmer 1.2s linear infinite; } @keyframes shimmer { to { background-position: -200% 0; } } }
+
+/* Phones: lighter estimate and takeoff */
+@media (max-width: 720px) {
+  .estimate-meta { gap: 8px !important; }
+  .estimate-meta > p { flex-basis: 100%; }
+  .estimate-meta .button { min-height: 40px !important; padding: 6px 12px !important; font-size: 13px !important; }
+  .whole-house-card, .material-summary, .estimate-form { padding: 14px !important; margin: 14px 0 !important; border-radius: 12px !important; }
+  .estimate-form { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .estimate-form > .field:has(select), .estimate-form .estimate-kind, .estimate-form > .field:has(#item-label), .estimate-form .form-buttons, .estimate-form .error, .estimate-form > small, .estimate-form > p { grid-column: 1 / -1 !important; }
+  .estimate-form .form-buttons .button, .whole-house-card .form-buttons .button { width: 100%; justify-content: center; }
+  .whole-house-grid { grid-template-columns: 1fr 1fr !important; gap: 10px !important; }
+  .whole-house-grid > .field:first-child { grid-column: 1 / -1; }
+  .takeoff-page .section-head, .takeoff-head { flex-direction: column; align-items: stretch !important; gap: 10px; }
+  .takeoff-top-actions { display: grid !important; grid-template-columns: 1fr 1fr; }
+  .takeoff-top-actions .button { justify-content: center; min-height: 40px !important; font-size: 13px !important; }
+  .takeoff-meta-controls { display: grid !important; grid-template-columns: 1fr 1fr; gap: 8px; width: 100%; }
+  .takeoff-meta-controls > *:last-child { grid-column: 1 / -1; justify-self: start; }
+  .takeoff-canvas-wrap { margin-inline: -4px; }
+  .empty-state-box { padding: 24px 16px; }
+}
+@media (max-width: 720px) {
+  .takeoff-meta-controls input { width: 100% !important; min-width: 0; }
+  .quotes-hub .section-head, .panel > .section-head { flex-direction: column; align-items: flex-start !important; gap: 10px; }
+  .quotes-hub .section-head .button { white-space: nowrap; }
+}
