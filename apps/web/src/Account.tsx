@@ -58,12 +58,13 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
 
   function say(text: string, error = false) { setMessage(text); setIsError(error); }
 
-  async function oauth(provider: 'google' | 'github' | 'apple') {
+  async function oauth(provider: 'google' | 'github' | 'azure') {
     if (!supabase) return;
     setBusy(true);
-    const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: back } });
+    // Microsoft (azure) needs the email scope, or Supabase gets no email address back.
+    const { error } = await supabase.auth.signInWithOAuth({ provider, options: { redirectTo: back, scopes: provider === 'azure' ? 'email' : undefined } });
     setBusy(false);
-    const name = provider === 'google' ? 'Google' : provider === 'github' ? 'GitHub' : 'Apple';
+    const name = provider === 'google' ? 'Google' : provider === 'github' ? 'GitHub' : 'Microsoft';
     if (error) say(`${name} sign-in is not switched on yet. Please use your email for now.`, true);
   }
 
@@ -133,7 +134,7 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
             <div className="auth-or"><span>or continue with</span></div>
             <div className="auth-providers">
               <button className="auth-provider" type="button" onClick={() => { void oauth('google'); }} disabled={busy}><GoogleMark /> Google</button>
-              <button className="auth-provider" type="button" onClick={() => { void oauth('apple'); }} disabled={busy}><AppleMark /> Apple</button>
+              <button className="auth-provider" type="button" onClick={() => { void oauth('azure'); }} disabled={busy}><MicrosoftMark /> Microsoft</button>
               <button className="auth-provider" type="button" onClick={() => { void oauth('github'); }} disabled={busy}><GithubMark /> GitHub</button>
             </div>
           </> : <form className="auth-form" onSubmit={verify}>
@@ -167,8 +168,8 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
   </div>;
 }
 
-function AppleMark() {
-  return <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M16.37 12.6c-.02-2.13 1.74-3.16 1.82-3.21-1-1.45-2.54-1.65-3.08-1.67-1.31-.13-2.56.77-3.22.77-.67 0-1.69-.75-2.78-.73-1.43.02-2.75.83-3.48 2.11-1.49 2.58-.38 6.39 1.07 8.48.71 1.02 1.55 2.17 2.65 2.13 1.07-.04 1.47-.69 2.75-.69 1.29 0 1.65.69 2.77.67 1.15-.02 1.87-1.04 2.57-2.07.81-1.18 1.14-2.33 1.16-2.39-.03-.01-2.22-.85-2.24-3.39zM14.25 6.34c.59-.71.98-1.7.87-2.69-.84.03-1.86.56-2.47 1.27-.54.62-1.02 1.63-.89 2.6.94.07 1.9-.48 2.49-1.18z" /></svg>;
+function MicrosoftMark() {
+  return <svg width="16" height="16" viewBox="0 0 23 23" aria-hidden="true"><path fill="#f35325" d="M1 1h10v10H1z" /><path fill="#81bc06" d="M12 1h10v10H12z" /><path fill="#05a6f0" d="M1 12h10v10H1z" /><path fill="#ffba08" d="M12 12h10v10H12z" /></svg>;
 }
 function GithubMark() {
   return <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.29-1.69-1.29-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.42-2.7 5.39-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z" /></svg>;
