@@ -132,6 +132,8 @@ function App() {
 
   // A client's share link: a page of its own, without the builder's workspace around it.
   if (cleanPath.startsWith('/q/')) return <Routes><Route path="/q/:token" element={<ClientQuote />} /></Routes>;
+  // Sign-in and sign-up: a page of their own, without the menu around them.
+  if (cleanPath === '/signin' || cleanPath === '/signup') return <><SignIn startMode={cleanPath === '/signup' ? 'signup' : 'signin'} /><CookieBanner /></>;
 
   return (
     <div className="shell">
