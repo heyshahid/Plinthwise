@@ -14,3 +14,5 @@ export * from './estimate.js';
 export * from './finishes.js';
 export * from './wholeHouse.js';
 export * from './materials.js';
+export * from './feasibility.js';
+export * from './labour.js';

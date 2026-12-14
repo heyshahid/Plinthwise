@@ -20,7 +20,12 @@ import { ToolsManual } from './ToolsManual';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { BadgeDollarSign, FileText, FolderOpen, Globe2, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, Sun, WifiOff } from 'lucide-react';
+import { BadgeDollarSign, Calculator, Compass, Download, FileText, FolderOpen, Globe2, HardHat, History, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, MoreHorizontal, PaintRoller, Sun, WifiOff, Wrench } from 'lucide-react';
+import { Paint } from './Paint';
+import { CostEstimator } from './CostEstimator';
+import { LabourEquipment } from './LabourEquipment';
+import { SavedEstimates } from './SavedEstimates';
+import { GetApp } from './GetApp';
 import { registerSW } from 'virtual:pwa-register';
 
 const sections = [
@@ -37,6 +42,43 @@ const sections = [
     description: 'Country, units, currency and tax preferences will be available here.' },
 ];
 
+/** Left menu, in groups. On phones only the items marked mobile show, plus More. */
+const navGroups: { label: string; items: { path: string; title: string; short?: string; icon: typeof LayoutGrid; mobile?: boolean }[] }[] = [
+  { label: 'Work', items: [
+    { path: '/', title: 'Overview', icon: LayoutGrid, mobile: true },
+    { path: '/projects', title: 'Projects', icon: FolderOpen, mobile: true },
+    { path: '/takeoff', title: 'Drawing takeoff', short: 'Takeoff', icon: Compass, mobile: true },
+    { path: '/quotes', title: 'Quotes', icon: FileText, mobile: true },
+  ] },
+  { label: 'Calculators', items: [
+    { path: '/paint', title: 'Paint', icon: PaintRoller },
+    { path: '/cost', title: 'Cost estimator', icon: Calculator },
+  ] },
+  { label: 'Rates', items: [
+    { path: '/catalogue', title: 'Catalogue & rates', icon: LibraryBig },
+    { path: '/labour', title: 'Labour & equipment', icon: HardHat },
+  ] },
+  { label: 'Records', items: [
+    { path: '/saved', title: 'Saved estimates', icon: History },
+  ] },
+  { label: 'More', items: [
+    { path: '/tools', title: 'Field tools & manual', icon: Wrench },
+    { path: '/get-app', title: 'Get the app', icon: Download },
+    { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign },
+    { path: '/settings', title: 'Settings', icon: Globe2 },
+  ] },
+];
+
+/** Phones: everything in the menu, as one list. */
+function MorePage() {
+  return <div className="calc-page">
+    <header className="calc-head"><h1>Menu</h1></header>
+    {navGroups.map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
+      <div className="more-list">{g.items.map(({ path, title, icon: Icon }) => <Link key={path} to={path}><Icon size={20} aria-hidden="true" /><span>{title}</span></Link>)}</div>
+    </section>)}
+  </div>;
+}
+
 function SectionPage({ section }: { section: (typeof sections)[number] }) {
   const Icon = section.icon;
   return (
@@ -52,7 +94,7 @@ function SectionPage({ section }: { section: (typeof sections)[number] }) {
 function App() {
   const { pathname, hash } = useLocation();
   const cleanPath = pathname.replace(/\/+$/, '').toLowerCase() || '/';
-  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account', '/takeoff': 'Drawing Takeoff', '/tools': 'Field Tools & Manual' };
+  const extraTitles: Record<string, string> = { '/terms': 'Terms', '/privacy': 'Privacy', '/refunds': 'Refunds', '/signin': 'Sign in', '/signup': 'Create account', '/account': 'Account', '/takeoff': 'Drawing Takeoff', '/tools': 'Field Tools & Manual', '/paint': 'Paint', '/cost': 'Cost estimator', '/labour': 'Labour and equipment', '/saved': 'Saved estimates', '/get-app': 'Get the app', '/more': 'Menu' };
   const titlePath = cleanPath.startsWith('/account') ? '/account' : cleanPath;
   const activeSection = extraTitles[titlePath] ? { title: extraTitles[titlePath] } as (typeof sections)[number] : sections.find(({ path }) => path === cleanPath) ?? (cleanPath.startsWith('/projects/') ? sections.find(({ path }) => path === '/projects') : cleanPath === '/feedback' ? { title: 'Suggestion box' } as (typeof sections)[number] : cleanPath === '/import' ? { title: 'Import' } as (typeof sections)[number] : undefined);
   const [online, setOnline] = useState(navigator.onLine);
@@ -114,11 +156,15 @@ function App() {
         </div>
       </header>
       <nav className="navigation" aria-label="Workspace">
-        {sections.map(({ path, title, icon: Icon }) => (
-          <NavLink key={path} to={path} end>
-            <Icon size={20} aria-hidden="true" /><span>{title}</span>
-          </NavLink>
-        ))}
+        {navGroups.map(g => <div key={g.label} className="nav-group">
+          <span className="nav-label">{g.label}</span>
+          {g.items.map(({ path, title, short, icon: Icon, mobile }) => (
+            <NavLink key={path} to={path} end={path === '/'} className={mobile ? 'nav-mobile' : undefined}>
+              <Icon size={18} aria-hidden="true" /><span className="nav-full">{title}</span>{short && <span className="nav-short">{short}</span>}
+            </NavLink>
+          ))}
+        </div>)}
+        <NavLink to="/more" className="nav-more"><MoreHorizontal size={18} aria-hidden="true" /><span>More</span></NavLink>
       </nav>
       <main id="main" tabIndex={-1}>
         <Routes>
@@ -128,6 +174,12 @@ function App() {
           ))}
           <Route path="/takeoff" element={<Takeoff />} />
           <Route path="/tools" element={<ToolsManual />} />
+          <Route path="/paint" element={<Paint />} />
+          <Route path="/cost" element={<CostEstimator />} />
+          <Route path="/labour" element={<LabourEquipment />} />
+          <Route path="/saved" element={<SavedEstimates />} />
+          <Route path="/get-app" element={<GetApp />} />
+          <Route path="/more" element={<MorePage />} />
           <Route path="/projects/:id" element={<Estimate />} />
           <Route path="/projects/:id/quote" element={<Quote />} />
           <Route path="/feedback" element={<Feedback />} />

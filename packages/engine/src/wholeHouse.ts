@@ -15,7 +15,7 @@ export interface WholeHouseInput {
   scope: HouseScope;
   /** Quality specification tier. */
   tier: HouseTier;
-  /** Country code for indicative native-currency starter rates (labeled "estimate"). */
+  /** Country code of the project (for units and wording). */
   country: string;
   /** Whether display/pricing uses imperial units (sq ft, yd³, lb). */
   imperial: boolean;
@@ -41,8 +41,6 @@ export interface GeneratedBoqItem {
   openingsM2?: number;
   coats?: number;
   wastePct: number;
-  /** Indicative regional benchmark rate in the project's pricing unit (labeled "estimate"). */
-  indicativeRate: number;
   params?: {
     tileLengthM?: number;
     tileWidthM?: number;
@@ -63,149 +61,6 @@ export interface WholeHouseResult extends Explained {
   footprintM2: number;
 }
 
-const TIER_MULT: Record<HouseTier, number> = {
-  economy: 0.78,
-  standard: 1.0,
-  luxury: 1.42,
-};
-
-/**
- * Native indicative benchmark rates per country in each region's own currency.
- * Never converted via exchange rates (Golden Rule 5) and labeled "estimate" in UI (Golden Rule 6).
- */
-interface RegionalBenchmarks {
-  slabPerUnit: number;     // per yd³ (imperial) or per m³ (metric) or per cft (PK/IN)
-  steelPerUnit: number;    // per lb (imperial) or per kg (metric)
-  wallPerArea: number;     // per sq ft (US/PK/IN) or per m² (metric)
-  plasterPerArea: number;
-  tilesPerArea: number;
-  paintPerArea: number;
-  electricPerPoint: number;
-  /** Per m² of covered area (converted cleanly to lump or area unit) */
-  approvalsPerM2: number;
-  excavationPerM3: number;
-  foundationExtraPerM2: number;
-  waterproofingPerM2: number;
-  plumbingRoughPerM2: number;
-  doorsWoodPerM2: number;
-  windowsPerM2: number;
-  ceilingPerM2: number;
-  sanitaryPerM2: number;
-  metalworkPerM2: number;
-  labourPerM2: number;
-}
-
-const BENCHMARKS: Record<string, RegionalBenchmarks> = {
-  // Pakistan (PKR): area in sq ft, volume in cft, weight in kg
-  PK: {
-    slabPerUnit: 520,        // PKR / cft RCC
-    steelPerUnit: 270,       // PKR / kg Grade-60
-    wallPerArea: 460,        // PKR / sq ft 9" masonry
-    plasterPerArea: 115,     // PKR / sq ft
-    tilesPerArea: 420,       // PKR / sq ft supply + bond
-    paintPerArea: 95,        // PKR / sq ft
-    electricPerPoint: 3200,  // PKR / point incl. conduit & cable
-    approvalsPerM2: 1400,
-    excavationPerM3: 1150,
-    foundationExtraPerM2: 6500,
-    waterproofingPerM2: 1850,
-    plumbingRoughPerM2: 1750,
-    doorsWoodPerM2: 6200,
-    windowsPerM2: 2450,
-    ceilingPerM2: 1550,
-    sanitaryPerM2: 3300,
-    metalworkPerM2: 1950,
-    labourPerM2: 9600,
-  },
-  // India (INR): area in sq ft, volume in cft, weight in kg
-  IN: {
-    slabPerUnit: 210,
-    steelPerUnit: 72,
-    wallPerArea: 185,
-    plasterPerArea: 48,
-    tilesPerArea: 165,
-    paintPerArea: 38,
-    electricPerPoint: 1250,
-    approvalsPerM2: 600,
-    excavationPerM3: 450,
-    foundationExtraPerM2: 2600,
-    waterproofingPerM2: 750,
-    plumbingRoughPerM2: 720,
-    doorsWoodPerM2: 2400,
-    windowsPerM2: 980,
-    ceilingPerM2: 680,
-    sanitaryPerM2: 1350,
-    metalworkPerM2: 780,
-    labourPerM2: 3800,
-  },
-  // UAE (AED): metric m², m³, kg
-  AE: {
-    slabPerUnit: 460,
-    steelPerUnit: 3.1,
-    wallPerArea: 135,
-    plasterPerArea: 42,
-    tilesPerArea: 165,
-    paintPerArea: 32,
-    electricPerPoint: 240,
-    approvalsPerM2: 120,
-    excavationPerM3: 65,
-    foundationExtraPerM2: 420,
-    waterproofingPerM2: 145,
-    plumbingRoughPerM2: 180,
-    doorsWoodPerM2: 420,
-    windowsPerM2: 210,
-    ceilingPerM2: 135,
-    sanitaryPerM2: 260,
-    metalworkPerM2: 165,
-    labourPerM2: 680,
-  },
-  // United States (USD): imperial sq ft, yd³, lb
-  US: {
-    slabPerUnit: 175,
-    steelPerUnit: 1.15,
-    wallPerArea: 18,
-    plasterPerArea: 6.5,
-    tilesPerArea: 14,
-    paintPerArea: 3.8,
-    electricPerPoint: 185,
-    approvalsPerM2: 48,
-    excavationPerM3: 42,
-    foundationExtraPerM2: 165,
-    waterproofingPerM2: 52,
-    plumbingRoughPerM2: 78,
-    doorsWoodPerM2: 185,
-    windowsPerM2: 95,
-    ceilingPerM2: 58,
-    sanitaryPerM2: 115,
-    metalworkPerM2: 68,
-    labourPerM2: 390,
-  },
-  // United Kingdom (GBP): metric m², m³, kg
-  GB: {
-    slabPerUnit: 165,
-    steelPerUnit: 1.45,
-    wallPerArea: 115,
-    plasterPerArea: 28,
-    tilesPerArea: 85,
-    paintPerArea: 18,
-    electricPerPoint: 110,
-    approvalsPerM2: 42,
-    excavationPerM3: 38,
-    foundationExtraPerM2: 155,
-    waterproofingPerM2: 48,
-    plumbingRoughPerM2: 68,
-    doorsWoodPerM2: 165,
-    windowsPerM2: 88,
-    ceilingPerM2: 52,
-    sanitaryPerM2: 98,
-    metalworkPerM2: 60,
-    labourPerM2: 340,
-  },
-};
-
-function getBenchmark(country: string): RegionalBenchmarks {
-  return BENCHMARKS[country] ?? BENCHMARKS.US!;
-}
 
 const r2 = (v: number) => Math.round(v * 100) / 100;
 
@@ -218,8 +73,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
   const footprintM2 = Math.max(10, safe(input.footprintM2));
   const coveredAreaM2 = Math.max(footprintM2, safe(input.coveredAreaM2));
   const hasBasement = Boolean(input.hasBasement);
-  const mult = TIER_MULT[input.tier];
-  const b = getBenchmark(input.country);
 
   const includeGrey = input.scope === 'turnkey' || input.scope === 'grey';
   const includeFinish = input.scope === 'turnkey' || input.scope === 'finishing';
@@ -243,7 +96,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.approvalsPerM2 * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '00 Pre-Construction & Approvals' },
     });
 
@@ -260,7 +112,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.excavationPerM3),
       params: { qty: excVolM3, unitLabel: 'm³', section: '01 Excavation & Earthwork' },
     });
 
@@ -275,7 +126,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.foundationExtraPerM2 * (hasBasement ? 1.55 : 1) * footprintM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '02 Foundation & Plinth' },
     });
 
@@ -288,7 +138,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: sideM,
       thicknessM: 0.15,
       wastePct: 5,
-      indicativeRate: r2(b.slabPerUnit),
     });
 
     // Phase 03: Superstructure — Steel Rebar Mesh (uses Plinthwise rebar engine)
@@ -300,7 +149,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: sideM,
       thicknessM: 0,
       wastePct: 5,
-      indicativeRate: r2(b.steelPerUnit),
       params: {
         bar: input.imperial ? 'astm:4' : 'metric:12',
         spacingM: 0.15,
@@ -318,7 +166,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       thicknessM: 0.2286, // 9 inch standard wall
       openingsM2,
       wastePct: 5,
-      indicativeRate: r2(b.wallPerArea),
     });
 
     // Phase 04: Plaster & Roof Waterproofing
@@ -331,7 +178,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       thicknessM: 0.012,
       openingsM2: r2(openingsM2 * 1.9),
       wastePct: 5,
-      indicativeRate: r2(b.plasterPerArea),
     });
 
     items.push({
@@ -342,7 +188,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.waterproofingPerM2 * footprintM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '04 Plaster & Waterproofing' },
     });
 
@@ -355,7 +200,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.plumbingRoughPerM2 * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '05 MEP Rough-In' },
     });
   }
@@ -371,7 +215,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: tileSideM,
       thicknessM: 0,
       wastePct: 10,
-      indicativeRate: r2(b.tilesPerArea * mult),
       params: { tileLengthM: 0.6, tileWidthM: 0.6, perBox: 4 },
     });
 
@@ -384,7 +227,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.doorsWoodPerM2 * mult * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '07 Doors, Windows & Woodwork' },
     });
 
@@ -396,7 +238,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.windowsPerM2 * mult * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '07 Doors, Windows & Woodwork' },
     });
 
@@ -409,7 +250,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.ceilingPerM2 * mult * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '08 False Ceiling' },
     });
 
@@ -424,7 +264,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       openingsM2: r2(openingsM2 * 2),
       coats: input.tier === 'luxury' ? 3 : 2,
       wastePct: 5,
-      indicativeRate: r2(b.paintPerArea * mult),
     });
 
     // Phase 10: Final MEP Fixtures (Electrical uses Plinthwise electric engine)
@@ -436,7 +275,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 5,
-      indicativeRate: r2(b.electricPerPoint * mult),
       params: { points },
     });
 
@@ -448,7 +286,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.sanitaryPerM2 * mult * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '10 Final MEP Fixtures' },
     });
 
@@ -461,7 +298,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
       widthM: 0,
       thicknessM: 0,
       wastePct: 0,
-      indicativeRate: r2(b.metalworkPerM2 * mult * coveredAreaM2),
       params: { qty: 1, unitLabel: 'lump sum', section: '11 External & Handover' },
     });
   }
@@ -476,7 +312,6 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
     widthM: 0,
     thicknessM: 0,
     wastePct: 0,
-    indicativeRate: r2(b.labourPerM2 * labourFactor * coveredAreaM2),
     params: { qty: 1, unitLabel: 'lump sum', section: '12 Labour & Supervision' },
   });
 
@@ -486,8 +321,8 @@ export function wholeHouseTemplate(input: WholeHouseInput): WholeHouseResult {
     footprintM2,
     explain: [
       `Footprint = ${n(footprintM2)} m², total covered area = ${n(coveredAreaM2)} m²`,
-      `Scope = ${input.scope}, quality tier = ${input.tier} (×${n(mult, 2)}), basement = ${hasBasement ? 'yes' : 'no'}`,
-      `Generated ${items.length} structured BOQ lines across all active phases with indicative ${input.country} estimate rates.`,
+      `Scope = ${input.scope}, quality tier = ${input.tier}, basement = ${hasBasement ? 'yes' : 'no'}`,
+      `Generated ${items.length} structured BOQ lines across all active phases (quantities only; add your own rates).`,
     ],
   };
 }

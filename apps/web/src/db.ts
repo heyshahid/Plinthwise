@@ -77,12 +77,28 @@ export type RateEntry = {
   deletedAt?: string | null;
   dirty?: boolean;
 };
+/** A frozen copy of a project's estimate at one moment, kept on this device. */
+export type Snapshot = {
+  id: string;
+  projectId: string;
+  projectName: string;
+  name: string;
+  createdAt: string;
+  currency: string;
+  itemCount: number;
+  subtotal: number;
+  tax: number;
+  total: number;
+  items: EstimateItem[];
+};
+
 export const rateId = (currency: string, unitLabel: string, itemId: string) => `${currency}|${unitLabel}|${itemId}`;
 
 class PlinthwiseDatabase extends Dexie {
   projects!: Table<Project, string>;
   items!: Table<EstimateItem, string>;
   rates!: Table<RateEntry, string>;
+  snapshots!: Table<Snapshot, string>;
   constructor() {
     super('plinthwise');
     this.version(1).stores({ projects: 'id, updatedAt, status' });
@@ -90,6 +106,7 @@ class PlinthwiseDatabase extends Dexie {
     this.version(3).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt' });
     this.version(4).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt, ownerId, dirty' });
     this.version(5).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt, ownerId, dirty', rates: 'id, itemId' });
+    this.version(6).stores({ projects: 'id, updatedAt, status, ownerId, dirty', items: 'id, projectId, updatedAt, ownerId, dirty', rates: 'id, itemId', snapshots: 'id, projectId, createdAt' });
   }
 }
 

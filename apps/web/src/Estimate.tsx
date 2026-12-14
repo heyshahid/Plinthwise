@@ -12,6 +12,7 @@ import { getRegion } from '@plinthwise/regions';
 import { db, type EstimateItem, type EstimateKind, type Project } from './db';
 import { catalogueUnitLabel, formatMoney, formatNumber, projectUnits } from './display';
 import { syncIfSignedIn } from './sync';
+import { saveSnapshot } from './snapshots';
 
 type KindInfo = {
   kind: EstimateKind; title: string; hint: string; group: string;
@@ -180,6 +181,7 @@ const EMPTY = {
 };
 
 export function Estimate() {
+  const [versionNote, setVersionNote] = useState('');
   const { id = '' } = useParams();
   const project = useLiveQuery(() => db.projects.get(id), [id]);
   const items = useLiveQuery(async () => (await db.items.where('projectId').equals(id).sortBy('createdAt')).filter(item => !item.deletedAt), [id]);
@@ -197,7 +199,6 @@ export function Estimate() {
   const [wizFloors, setWizFloors] = useState({ basement: false, ground: true, first: true, second: false, mumty: true });
   const [wizScope, setWizScope] = useState<HouseScope>('turnkey');
   const [wizTier, setWizTier] = useState<HouseTier>('standard');
-  const [wizUseRates, setWizUseRates] = useState(true);
   const [wizBusy, setWizBusy] = useState(false);
 
   // Contractor Bid & Markup vs Margin panel state (powered by @plinthwise/engine bid() + milestones())
@@ -361,7 +362,7 @@ export function Estimate() {
           id: crypto.randomUUID(),
           projectId: id,
           kind: g.kind,
-          label: wizUseRates ? `${g.label} (est.)` : g.label,
+          label: g.label,
           lengthM: g.lengthM,
           widthM: g.widthM,
           thicknessM: g.thicknessM,
@@ -369,7 +370,7 @@ export function Estimate() {
           coats: g.coats,
           params: g.params,
           wastePct: g.wastePct,
-          rate: wizUseRates ? g.indicativeRate : 0,
+          rate: 0,
           createdAt: ts,
           updatedAt: ts,
           dirty: true,
@@ -458,6 +459,8 @@ export function Estimate() {
         {showWizard ? 'Close 12-phase builder' : 'Generate 12-phase house BOQ'}
       </button>
       <Link className="button" to={`/takeoff?project=${id}`}>Drawing Takeoff (CAD)</Link>
+      <button type="button" className="button" onClick={() => { void saveSnapshot(id!, `Version of ${new Date().toLocaleDateString(undefined, { day: 'numeric', month: 'short' })}`).then(v => setVersionNote(v ? 'Version saved.' : '')); }}>Save version</button>
+      {versionNote && <span className="calc-ok" role="status">{versionNote} <Link to="/saved">See all versions</Link></span>}
       {lines.length > 0 && <Link className="button primary quote-link" to={`/projects/${id}/quote`}>Make quotation</Link>}
       <label className="tax-field">
         Tax %
@@ -514,10 +517,7 @@ export function Estimate() {
           ))}
         </div>
 
-        <label className="whole-house-check">
-          <input type="checkbox" checked={wizUseRates} onChange={e => setWizUseRates(e.target.checked)} />
-          <span>Pre-fill indicative {project.country} benchmark rates (labeled <strong>est.</strong> — replace with your supplier rates)</span>
-        </label>
+        <p className="muted-note">Quantities only. Add your own rates after, or fill them from your Rate book.</p>
 
         <div className="form-buttons">
           <button type="submit" className="button primary" disabled={wizBusy}>
