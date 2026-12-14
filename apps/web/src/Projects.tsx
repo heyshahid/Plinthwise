@@ -5,6 +5,7 @@ import { db, type Project } from './db';
 import { getRegion, regions } from '@plinthwise/regions';
 import { supabase, syncProjects } from './sync';
 import { EmptyState } from './ui';
+import { FREE, useLimits } from './limits';
 import { FolderOpen } from 'lucide-react';
 
 function savedCountry() {
@@ -16,6 +17,7 @@ function savedCountry() {
 }
 
 export function Projects() {
+  const limits = useLimits();
   const [ownerId, setOwnerId] = useState<string | null>(null);
   const [syncMessage, setSyncMessage] = useState('');
   const projects = useLiveQuery(() => db.projects.orderBy('updatedAt').reverse().filter(project => !project.deletedAt && (ownerId ? project.ownerId === ownerId || !project.ownerId : !project.ownerId)).toArray(), [ownerId]);
@@ -106,6 +108,8 @@ export function Projects() {
 
   async function create(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault();
+    const activeCount = (projects || []).filter(p => p.status === 'active').length;
+    if (!limits.canAddProject(activeCount)) { setError(`The Free plan has up to ${FREE.activeProjects} active projects. Archive one, or upgrade to Pro for unlimited projects.`); return; }
     const trimmed = name.trim();
     if (!trimmed) return;
     const now = new Date().toISOString();
@@ -150,7 +154,7 @@ export function Projects() {
       <div className="field"><label htmlFor="project-country">Country</label><select id="project-country" value={country} onChange={event => setCountry(event.target.value)}>{regions.map(region => <option key={region.code} value={region.code}>{region.country}</option>)}</select></div>
       <button className="button primary" type="submit">Create project</button>
     </form>
-    {error && <p className="error" role="alert">{error}</p>}
+    {error && <p className="error" role="alert">{error}{limits.limited && error.includes('Free plan') && <> <Link to="/pricing">See Pro</Link></>}</p>}
     <h2>Saved projects</h2>
     {projects === undefined ? <p className="muted-note">Loading projects…</p> : projects.length === 0 ? <EmptyState icon={FolderOpen} title="No projects yet" text="Type a name above and press Create project. Each job gets its own estimate and quote." /> : <ul className="project-list">{projects.map(project => <li key={project.id}><button type="button" className="project-open" onClick={() => open(project)}><strong>{project.name}</strong><span>{regions.find(region => region.code === project.country)?.country || project.country}</span><span>{project.currency || getRegion(project.country)?.currency}</span><span>{project.status === 'active' ? 'Active' : 'Archived'}</span></button></li>)}</ul>}
     {selected && <div id="project-detail" className="project-detail" tabIndex={-1}>

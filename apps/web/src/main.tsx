@@ -27,6 +27,7 @@ import { LabourEquipment } from './LabourEquipment';
 import { SavedEstimates } from './SavedEstimates';
 import { GetApp } from './GetApp';
 import { Suppliers } from './Suppliers';
+import { Rail } from './Rail';
 import { registerSW } from 'virtual:pwa-register';
 
 const sections = [
@@ -141,6 +142,7 @@ function App() {
   return (
     <div className="shell">
       <a className="skip" href="#main">Skip to content</a>
+      <Rail />
       <header className="header">
         <Link className="brand" to="/">
           <img src={`${import.meta.env.BASE_URL}icon.svg`} width="36" height="36" alt="" /> Plinthwise

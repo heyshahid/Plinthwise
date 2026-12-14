@@ -7,11 +7,13 @@ import { db, type Project } from './db';
 import { formatMoney, formatNumber } from './display';
 import { calculate, kindTitle } from './Estimate';
 import { supabase, syncIfSignedIn } from './sync';
+import { useLimits } from './limits';
 import { QuoteDoc, type QuoteSnapshot } from './QuoteDoc';
 import { contactLine, loadBusiness, readImage, storeBusiness, TEMPLATES, type Business } from './business';
 
 export function Quote() {
   const { id = '' } = useParams();
+  const limits = useLimits();
   const project = useLiveQuery(() => db.projects.get(id), [id]);
   const items = useLiveQuery(async () => (await db.items.where('projectId').equals(id).sortBy('createdAt')).filter(item => !item.deletedAt), [id]);
   const [business, setBusiness] = useState(loadBusiness);
@@ -143,14 +145,15 @@ export function Quote() {
       </details>
       <div className="project-actions">
         <button className="button primary" type="button" onClick={() => window.print()}>Print or save as PDF</button>
-        <button className="button" type="button" disabled={lines.length === 0} onClick={() => { void exportExcel().catch(() => setStatus('Excel file could not be made. Try again.')); }}>Download Excel</button>
+        {limits.excel ? <button className="button" type="button" disabled={lines.length === 0} onClick={() => { void exportExcel().catch(() => setStatus('Excel file could not be made. Try again.')); }}>Download Excel</button> : <Link className="button" to="/pricing" title="Excel export is part of Pro">Download Excel · Pro</Link>}
         <button className="button" type="button" onClick={() => { void share(); }}>Share</button>
       </div>
       {status && <p role="status">{status}</p>}
-      <ShareLinks projectId={id} doc={doc} validUntil={validUntilIso} canShare={lines.length > 0} />
+      {limits.clientLinks ? <ShareLinks projectId={id} doc={doc} validUntil={validUntilIso} canShare={lines.length > 0} /> : <div className="quote-share upsell"><h2>Send for acceptance</h2><p>Send your client a link to read and accept this quote, and get an email when they do. This is part of Pro.</p><Link className="button primary" to="/pricing">See Pro</Link></div>}
+      {limits.watermark && <p className="calc-hint">Free plan quotes carry a small Plinthwise mark. <Link to="/pricing">Remove it with Pro</Link></p>}
     </div>
 
-    <QuoteDoc doc={doc} />
+    <QuoteDoc doc={doc} watermark={limits.watermark} />
   </section>;
 }
 

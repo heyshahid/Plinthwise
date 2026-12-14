@@ -169,7 +169,7 @@ export function AccountButton() {
       {plan && <span className={pro ? 'plan-badge pro' : 'plan-badge'}>{pro ? 'Pro' : 'Free'}</span>}
     </button>
     {open && <div className="account-pop">
-      <p><strong>{first}</strong><br />{email}</p>
+      <div className="pop-head"><strong>{first}</strong><span title={email}>{email}</span></div>
       {!pro && plan && <Link className="account-upgrade" to="/pricing" onClick={() => setOpen(false)}>Upgrade to Pro</Link>}
       <Link to="/account/profile" onClick={() => setOpen(false)}>Account settings</Link>
       <Link to="/account/business" onClick={() => setOpen(false)}>Business details</Link>

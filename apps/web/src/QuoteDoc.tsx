@@ -19,9 +19,9 @@ export type QuoteSnapshot = {
   terms: string;
 };
 
-export function QuoteDoc({ doc, accepted }: { doc: QuoteSnapshot; accepted?: { name: string; at: string } }) {
+export function QuoteDoc({ doc, accepted, watermark }: { doc: QuoteSnapshot; accepted?: { name: string; at: string }; watermark?: boolean }) {
   const b = doc.business;
-  return <article className={`quote-doc tpl-${b.template}`} aria-label="Quotation">
+  return <article className={`quote-doc tpl-${b.template}${watermark ? ' has-watermark' : ''}`} aria-label="Quotation" data-watermark={watermark ? 'Made with Plinthwise Free' : undefined}>
     <header className="quote-head">
       <div className="quote-from">
         {b.logo && <img className="quote-logo" src={b.logo} alt="" />}
