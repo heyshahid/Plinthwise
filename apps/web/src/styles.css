@@ -1440,3 +1440,71 @@ form .set-row:last-of-type { border-bottom: 1px solid var(--line); }
   .split-list li { grid-template-columns: 1fr 84px 36px; }
 }
 @media (max-width: 720px) { .navigation .nav-more { font-size: 11px !important; font-weight: 550 !important; } }
+
+/* =====================================================================
+   One design system for every page (last, unlayered: it wins).
+   Compact sizes; same type scale, buttons, inputs and cards everywhere.
+   ===================================================================== */
+:root { --radius: 14px; --gap: 16px; }
+body { font-size: 14px; line-height: 1.5; }
+
+/* Frame */
+.shell { grid-template-columns: 208px minmax(0, 1fr) !important; grid-template-rows: 56px 1fr !important; }
+.header { grid-template-columns: 208px 1fr auto !important; padding-right: 16px !important; }
+.brand { font-size: 16px !important; padding-inline: 16px !important; gap: 8px !important; }
+.brand img { width: 28px; height: 28px; }
+.page-label { font-size: 14px; padding-left: 20px !important; }
+.header-actions { gap: 8px !important; }
+.theme-button, .feedback-button { min-width: 38px !important; min-height: 38px !important; width: 38px; height: 38px; }
+.header-signin, .account-chip { min-height: 38px !important; }
+.account-chip .account-avatar { width: 30px; height: 30px; font-size: 13px; }
+.navigation { padding: 12px 10px !important; }
+.nav-group { margin-bottom: 10px !important; }
+.navigation .nav-group a { min-height: 34px !important; font-size: 13.5px !important; padding: 5px 10px !important; }
+main { width: min(100%, 1180px) !important; padding: 24px 28px 48px !important; }
+
+/* Type scale: one size per level, on every page */
+h1, .panel h1, .setup h1, .calc-head h1, .set-card h1 { font-size: 24px !important; line-height: 1.2 !important; letter-spacing: -.02em !important; font-weight: 700 !important; }
+.hero h1, .hero-studio h1, .app-hero h1 { font-size: clamp(28px, 3.2vw, 40px) !important; letter-spacing: -.03em !important; }
+h2, .panel h2, .calc-card h2, .set-card h2, .section-head h2 { font-size: 16px !important; line-height: 1.3 !important; letter-spacing: -.01em !important; }
+h3 { font-size: 15px; }
+.panel > p, .calc-head p, .set-intro, .muted-note { font-size: 14px !important; }
+small, .field small, .calc-hint, .set-fine, .kpi-sub, .kpi-label { font-size: 12.5px !important; }
+
+/* Surfaces */
+.panel, .calc-card, .set-card, .card, .kpi-card, .recent-card, .whole-house-card, .result-card, .app-hero, .hero { border-radius: var(--radius) !important; }
+.panel { padding: 24px !important; }
+.calc-card, .set-card { padding: 20px 22px !important; }
+.hero, .hero-studio { min-height: 260px !important; padding: 28px 32px !important; }
+.kpi-value { font-size: 26px !important; }
+.calc-page, .account-layout { gap: var(--gap) !important; }
+
+/* Buttons: one shape, no outlines */
+.button, .btn-sm { min-height: 38px !important; padding: 7px 15px !important; font-size: 13.5px !important; font-weight: 600 !important; border: 0 !important; border-radius: 100px !important; box-shadow: none; cursor: pointer; }
+.button.small { min-height: 32px !important; padding: 5px 12px !important; font-size: 13px !important; }
+.button:not(.primary):not(.danger):not(.danger-soft) { background: var(--soft) !important; color: var(--text) !important; }
+.hero .button:not(.primary), .hero-studio .button:not(.primary) { background: rgba(255,255,255,.14) !important; color: #fff !important; }
+.panel .button, .hero .button { margin-top: 0; }
+.whole-house-floors button, .floor-chip, .takeoff-toolbar button { min-height: 34px !important; padding: 5px 13px !important; border: 0 !important; border-radius: 100px !important; font-size: 13px !important; font-weight: 600 !important; }
+
+/* Inputs: one height */
+.field input, .field select, .field textarea, .calc-card select, .unit-in, .set-control > input, .tax-field input, input[type="search"] { font-size: 14px !important; }
+.field input, .field select, .calc-card select, .unit-in, .set-control > input, .tax-field input { min-height: 38px !important; }
+.field { gap: 6px !important; font-size: 13.5px; }
+
+/* Touch screens keep 44px targets */
+@media (pointer: coarse) {
+  .button, .btn-sm, .field input, .field select, .calc-card select, .unit-in, .set-control > input, .whole-house-floors button, .floor-chip, .theme-button, .feedback-button, .header-signin, .account-chip { min-height: 44px !important; }
+  .navigation .nav-group a { min-height: 44px !important; }
+}
+
+/* Phones */
+@media (max-width: 720px) {
+  .shell { grid-template-columns: minmax(0, 1fr) !important; grid-template-rows: 56px 1fr !important; }
+  .header { grid-template-columns: 1fr auto !important; padding-right: 12px !important; }
+  main { padding: 16px 14px calc(88px + env(safe-area-inset-bottom)) !important; }
+  .panel { padding: 18px !important; }
+  .hero, .hero-studio { min-height: 220px !important; padding: 22px !important; }
+  h1, .panel h1, .calc-head h1, .set-card h1 { font-size: 22px !important; }
+  .navigation .nav-group a { min-height: 52px !important; font-size: 11px !important; padding: 4px 2px !important; }
+}

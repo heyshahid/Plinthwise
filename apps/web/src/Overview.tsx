@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
 import {
-  ArrowRight, BadgeDollarSign, Compass, FileText, FolderOpen, Globe2, Layers, LibraryBig, Plus, Sparkles, Wrench,
+  ArrowRight, BadgeDollarSign, Compass, FileText, FolderOpen, Globe2, Layers, LibraryBig, Plus, Wrench,
 } from 'lucide-react';
 import { allItems } from '@plinthwise/catalogue';
 import { wholeHouseTemplate } from '@plinthwise/engine';
@@ -169,7 +169,6 @@ export function Overview() {
               onClick={() => { void loadSampleVilla(); }}
               style={{ cursor: 'pointer' }}
             >
-              <Sparkles size={15} aria-hidden="true" />
               <span>{loadingDemo ? 'Loading Demo…' : 'Load Sample Villa'}</span>
             </button>
           </div>
@@ -257,7 +256,7 @@ export function Overview() {
         <div className="section-head">
           <h2 id="workspace-title">Workspace</h2>
           <span className="workspace-hint">
-            <Sparkles size={14} aria-hidden="true" /> Offline-ready PWA
+            Works offline
           </span>
         </div>
         <div className="cards">
