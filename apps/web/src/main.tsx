@@ -20,7 +20,7 @@ import { ToolsManual } from './ToolsManual';
 import { StrictMode, useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Link, NavLink, Route, Routes, useLocation } from 'react-router-dom';
-import { BadgeDollarSign, Calculator, Compass, Download, FileText, Truck, FolderOpen, Globe2, HardHat, History, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, MoreHorizontal, PaintRoller, Sun, WifiOff, Wrench } from 'lucide-react';
+import { BadgeDollarSign, Calculator, Compass, Download, FileText, Truck, FolderOpen, Globe2, HardHat, History, LayoutGrid, LibraryBig, MessageSquarePlus, Moon, LogIn, MoreHorizontal, PaintRoller, UserRound, Sun, WifiOff, Wrench } from 'lucide-react';
 import { Paint } from './Paint';
 import { CostEstimator } from './CostEstimator';
 import { LabourEquipment } from './LabourEquipment';
@@ -68,7 +68,6 @@ const navGroups: { label: string; items: { path: string; title: string; short?: 
     { path: '/tools', title: 'Field tools', icon: Wrench },
     { path: '/get-app', title: 'Get the app', icon: Download },
     { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign },
-    { path: '/settings', title: 'Settings', icon: Globe2 },
   ] },
 ];
 
@@ -76,7 +75,7 @@ const navGroups: { label: string; items: { path: string; title: string; short?: 
 function MorePage() {
   return <div className="calc-page">
     <header className="calc-head"><h1>Menu</h1></header>
-    {navGroups.map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
+    {[...navGroups, { label: 'Account', items: [{ path: '/account/profile', title: 'Account', icon: UserRound }, { path: '/signin', title: 'Sign in or create account', icon: LogIn }, { path: '/settings', title: 'Region and units', icon: Globe2 }] }].map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
       <div className="more-list">{g.items.map(({ path, title, icon: Icon }) => <Link key={path} to={path}><Icon size={20} aria-hidden="true" /><span>{title}</span></Link>)}</div>
     </section>)}
   </div>;
@@ -156,7 +155,7 @@ function App() {
           <button className="theme-button" type="button" aria-label={dark ? 'Switch to light mode' : 'Switch to dark mode'} onClick={toggleTheme}>
             {dark ? <Sun size={19} aria-hidden="true" /> : <Moon size={19} aria-hidden="true" />}
           </button>
-          <AccountButton />
+          <span className="header-account"><AccountButton /></span>
         </div>
       </header>
       <nav className="navigation" aria-label="Workspace">

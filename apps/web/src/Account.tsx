@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import type { Session } from '@supabase/supabase-js';
 import { supabase } from './sync';
+import { User } from 'lucide-react';
 import { usePlan } from './plan';
 import { loadBusiness, storeBusiness } from './business';
 
@@ -147,9 +148,17 @@ export function SignIn({ startMode = 'signin' }: { startMode?: 'signin' | 'signu
 }
 
 /** Top-right header control: Sign in button, or the signed-in email with Sign out. */
-export function AccountButton() {
+export function AccountButton({ variant = 'header' }: { variant?: 'header' | 'rail' }) {
   const session = useSession();
   const [open, setOpen] = useState(false);
+  const rail = variant === 'rail';
+  useEffect(() => {
+    if (!open) return;
+    const close = (e: MouseEvent) => { if (!(e.target as HTMLElement).closest('.account-menu')) setOpen(false); };
+    const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false); };
+    document.addEventListener('mousedown', close); document.addEventListener('keydown', esc);
+    return () => { document.removeEventListener('mousedown', close); document.removeEventListener('keydown', esc); };
+  }, [open]);
   const plan = usePlan(session ? 1 : 0);
   useEffect(() => {
     // On a new device, bring in the business details saved with the account (images stay per device).
@@ -158,22 +167,34 @@ export function AccountButton() {
     if (saved && typeof saved === 'object' && !local.name && !local.contact) storeBusiness({ ...local, ...saved, logo: local.logo, signature: local.signature });
   }, [session]);
   if (!supabase || session === undefined) return null;
-  if (!session) return <Link className="button primary header-signin" to="/signin">Sign in</Link>;
+  if (!session && !rail) return <Link className="button primary header-signin" to="/signin">Sign in</Link>;
+  if (!session) return <div className="account-menu acct-rail">
+    <button type="button" className="rail-icon rail-user" aria-expanded={open} onClick={() => setOpen(!open)} title="Sign in or create account" aria-label="Sign in or create account"><User size={18} aria-hidden="true" /></button>
+    {open && <div className="account-pop">
+      <div className="pop-head"><strong>Your account</strong><span>Keep projects on all your devices</span></div>
+      <Link className="account-upgrade" to="/signin" onClick={() => setOpen(false)}>Sign in</Link>
+      <Link to="/signup" onClick={() => setOpen(false)}>Create account</Link>
+      <Link to="/settings" onClick={() => setOpen(false)}>Region and units</Link>
+      <Link to="/pricing" onClick={() => setOpen(false)}>Plans</Link>
+    </div>}
+  </div>;
   const email = session.user.email || '';
   const first = displayName(session);
   const pro = !!plan?.pro;
-  return <div className="account-menu">
+  return <div className={rail ? 'account-menu acct-rail' : 'account-menu'}>
+    {rail ? <button type="button" className="rail-avatar" aria-expanded={open} onClick={() => setOpen(!open)} title={`${first} · ${email}`} aria-label={`${first}, ${pro ? 'Pro' : 'Free'} plan. Account menu`}>{first[0]?.toUpperCase()}</button> :
     <button type="button" className="account-chip" aria-expanded={open} onClick={() => setOpen(!open)} title={email} aria-label={`${first}, ${pro ? 'Pro' : 'Free'} plan. Account menu`}>
       <span className="account-avatar" aria-hidden="true">{first[0]?.toUpperCase()}</span>
       <span className="account-email">{first}</span>
       {plan && <span className={pro ? 'plan-badge pro' : 'plan-badge'}>{pro ? 'Pro' : 'Free'}</span>}
-    </button>
+    </button>}
     {open && <div className="account-pop">
-      <div className="pop-head"><strong>{first}</strong><span title={email}>{email}</span></div>
+      <div className="pop-head"><strong>{first} {plan && <span className={pro ? 'plan-badge pro' : 'plan-badge'}>{pro ? 'Pro' : 'Free'}</span>}</strong><span title={email}>{email}</span></div>
       {!pro && plan && <Link className="account-upgrade" to="/pricing" onClick={() => setOpen(false)}>Upgrade to Pro</Link>}
       <Link to="/account/profile" onClick={() => setOpen(false)}>Account settings</Link>
       <Link to="/account/business" onClick={() => setOpen(false)}>Business details</Link>
       <Link to="/account/plan" onClick={() => setOpen(false)}>Plan and billing</Link>
+      <Link to="/settings" onClick={() => setOpen(false)}>Region and units</Link>
       <button type="button" onClick={() => { setOpen(false); void supabase?.auth.signOut(); }}>Sign out</button>
     </div>}
   </div>;
