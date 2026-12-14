@@ -1,6 +1,6 @@
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useLiveQuery } from 'dexie-react-hooks';
-import { Download, HelpCircle, Plus, Settings } from 'lucide-react';
+import { BadgeDollarSign, Download, HelpCircle, Plus, Settings } from 'lucide-react';
 import { picSrc, useProjectPics } from './projectPics';
 import { db } from './db';
 import { AccountButton } from './Account';
@@ -20,6 +20,7 @@ export function Rail() {
       <Link className="rail-item rail-add" to="/projects" title="New project" aria-label="New project"><Plus size={16} aria-hidden="true" /></Link>
     </div>
     <div className="rail-foot">
+      <NavLink className="rail-icon" to="/pricing" title="Pricing" aria-label="Pricing"><BadgeDollarSign size={18} aria-hidden="true" /></NavLink>
       <NavLink className="rail-icon" to="/get-app" title="Get the app" aria-label="Get the app"><Download size={18} aria-hidden="true" /></NavLink>
       <NavLink className="rail-icon" to="/tools" title="Field tools and help" aria-label="Field tools and help"><HelpCircle size={18} aria-hidden="true" /></NavLink>
       <NavLink className="rail-icon" to="/settings" title="Region and units" aria-label="Region and units"><Settings size={18} aria-hidden="true" /></NavLink>

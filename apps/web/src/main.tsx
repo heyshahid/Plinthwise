@@ -45,10 +45,10 @@ const sections = [
 ];
 
 /** Left menu, in groups. On phones only the items marked mobile show, plus More. */
-const navGroups: { label: string; items: { path: string; title: string; short?: string; icon: typeof LayoutGrid; mobile?: boolean }[] }[] = [
+const navGroups: { label: string; items: { path: string; title: string; short?: string; icon: typeof LayoutGrid; mobile?: boolean; phoneOnly?: boolean }[] }[] = [
   { label: 'Work', items: [
     { path: '/', title: 'Overview', icon: LayoutGrid, mobile: true },
-    { path: '/projects', title: 'Projects', icon: FolderOpen, mobile: true },
+    { path: '/projects', title: 'Projects', icon: FolderOpen, mobile: true, phoneOnly: true },
     { path: '/takeoff', title: 'Drawing takeoff', short: 'Takeoff', icon: Compass, mobile: true },
     { path: '/quotes', title: 'Quotes', icon: FileText, mobile: true },
   ] },
@@ -64,16 +64,13 @@ const navGroups: { label: string; items: { path: string; title: string; short?: 
   { label: 'Records', items: [
     { path: '/saved', title: 'Saved estimates', icon: History },
   ] },
-  { label: 'More', items: [
-    { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign },
-  ] },
 ];
 
 /** Phones: everything in the menu, as one list. */
 function MorePage() {
   return <div className="calc-page">
     <header className="calc-head"><h1>Menu</h1></header>
-    {[...navGroups, { label: 'Help and app', items: [{ path: '/tools', title: 'Field tools', icon: Wrench }, { path: '/get-app', title: 'Get the app', icon: Download }] }, { label: 'Account', items: [{ path: '/account/profile', title: 'Account', icon: UserRound }, { path: '/signin', title: 'Sign in or create account', icon: LogIn }, { path: '/settings', title: 'Region and units', icon: Globe2 }] }].map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
+    {[...navGroups, { label: 'Help and app', items: [{ path: '/tools', title: 'Field tools', icon: Wrench }, { path: '/get-app', title: 'Get the app', icon: Download }, { path: '/pricing', title: 'Pricing', icon: BadgeDollarSign }] }, { label: 'Account', items: [{ path: '/account/profile', title: 'Account', icon: UserRound }, { path: '/signin', title: 'Sign in or create account', icon: LogIn }, { path: '/settings', title: 'Region and units', icon: Globe2 }] }].map(g => <section key={g.label} className="more-group"><h2>{g.label}</h2>
       <div className="more-list">{g.items.map(({ path, title, icon: Icon }) => <Link key={path} to={path}><Icon size={20} aria-hidden="true" /><span>{title}</span></Link>)}</div>
     </section>)}
   </div>;
@@ -159,8 +156,8 @@ function App() {
       <nav className="navigation" aria-label="Workspace">
         {navGroups.map(g => <div key={g.label} className="nav-group">
           <span className="nav-label">{g.label}</span>
-          {g.items.map(({ path, title, short, icon: Icon, mobile }) => (
-            <NavLink key={path} to={path} end={path === '/'} className={mobile ? 'nav-mobile' : undefined}>
+          {g.items.map(({ path, title, short, icon: Icon, mobile, phoneOnly }) => (
+            <NavLink key={path} to={path} end={path === '/'} className={[mobile ? 'nav-mobile' : '', phoneOnly ? 'phone-only' : ''].join(' ').trim() || undefined}>
               <Icon size={18} aria-hidden="true" /><span className="nav-full">{title}</span>{short && <span className="nav-short">{short}</span>}
             </NavLink>
           ))}

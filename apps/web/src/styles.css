@@ -1611,3 +1611,4 @@ small, .field small, .calc-hint, .set-fine, .kpi-sub, .kpi-label { font-size: 12
 .pic-site input { flex: 1; min-width: 0; min-height: 32px; padding: 5px 10px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--text); font: inherit; font-size: 13.5px; }
 .file-button { position: relative; overflow: hidden; }
 .file-button input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+@media (min-width: 721px) { .navigation a.phone-only { display: none !important; } }
